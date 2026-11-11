@@ -1,0 +1,25 @@
+/*
+ * CSS chính của child theme (nạp sau style của Woodmart).
+ * Đặt tiền tố class "tmdt-" cho phần tự viết để không đè nhầm class của Woodmart.
+ */
+
+:root {
+	/* Biến màu/khoảng cách dùng chung - sửa ở đây cho cả site. */
+	--tmdt-color-primary: #000;
+	--tmdt-radius: 8px;
+}
+
+/* ===== Chung ===== */
+
+/* ===== Header ===== */
+
+/* ===== Trang chủ ===== */
+
+/* ===== Footer ===== */
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 768px) {
+}
