@@ -1,0 +1,40 @@
+# Ghi chép quyết định thiết kế và kỹ thuật
+
+> File này ghi lại các quyết định đã chốt trong quá trình làm dự án, kèm lý do, để sau này (hoặc khi trình bày với giảng viên) giải thích được vì sao làm như vậy.
+
+**Ngày lập:** 2026-11-12
+
+---
+
+## Nội dung
+
+| Ngày | Quyết định | Lý do | Thay cho |
+|---|---|---|---|
+| 11/11 | Code giao diện trong child theme `woodmart-child`, không dùng kéo thả | Người dùng muốn tự code; child theme không bị ghi đè khi Woodmart cập nhật; plugin vẫn hoạt động nếu giữ `wp_head()`, `wp_footer()`, The Loop | Page builder (Elementor/WPBakery) |
+| 11/11 | Không cài Elementor dù Woodmart nhắc | Giao diện tự code, không cần page builder | — |
+| 11/11 | Phạm vi: đồ án cho giảng viên, chỉ dùng plugin thanh toán, làm sau cùng | Bối cảnh môn học | Spec bản 0.3 hướng tới nhà đầu tư, đề xuất Next.js |
+| 11/11 | Màn nghiệp vụ (chat, ví, nạp…) chỉ làm giao diện với dữ liệu mẫu | Chức năng thật (WebSocket, sổ cái, KYC) vượt phạm vi đồ án | — |
+| 11/11 | Không bắt buộc WooCommerce | Sản phẩm là dịch vụ thuê theo giờ, không có giỏ hàng | — |
+| 11/11 | Header/footer riêng (`header-tmdt.php`, `footer-tmdt.php`) và gỡ CSS/JS của Woodmart trên trang giao diện mới | Style của Woodmart đè giao diện và làm trang nặng | Override `header.php` của Woodmart |
+| 11/11 | Font tiêu đề: bỏ Russo One | Không có dấu tiếng Việt | — |
+| 11/11 | Đổi từ nền tối + tím neon sang **nền sáng + xanh chanh** | PlayerDuo, E-Pal dùng tím; nền tối + neon là kiểu giao diện AI hay sinh ra (impeccable); việc chính của người thuê là đọc và so sánh | Bản dark ban đầu |
+| 11/11 | Font Bricolage Grotesque (tiêu đề) + Be Vietnam Pro (nội dung) | Có nét riêng, đủ dấu tiếng Việt | Exo 2 + Chakra Petch |
+| 11/11 | Không dùng phong cách 3D/WebGL do UI UX Pro Max gợi ý | Spec yêu cầu tải < 2,5 giây trên 4G, mobile-first | — |
+| 11/11 | Hero là "sàn" (thanh tìm + bảng đang online) | Người dùng vào là thấy người có thể thuê ngay | Banner quảng cáo + số liệu |
+| 11/11 | Bỏ số liệu "500+ Provider, 12.400 đơn" | Số tự đặt, không có thật | — |
+| 11/11 | Thẻ Partner có ảnh lớn 4:5, thứ tự ảnh → tên → mô tả → giá → nút Nhắn tin | Yêu cầu của người dùng: người thuê thấy đủ thông tin cần chọn | Thẻ avatar nhỏ |
+| 11/11 | 6 ảnh minh họa dùng lại cho nhiều người, căn theo khuôn mặt | Ảnh gốc là hình toàn thân; chỉ có 6 ảnh | Avatar chữ cái |
+| 12/11 | Nội dung quản lý trong admin: Provider (post type), Game, Dịch vụ (taxonomy), menu, Tùy biến | Giảng viên kiểm tra admin; theme đúng chuẩn WordPress | Dữ liệu viết cứng trong `inc/demo-data.php` |
+| 12/11 | Tạo dữ liệu bằng script dòng lệnh, không thêm nút trong admin | Người dùng không muốn có nút lạ mà WordPress gốc không có | Trang "Thiết lập dữ liệu mẫu" có nút bấm |
+| 12/11 | Cho phép AI ghi database qua hàm WordPress | Cần tạo trang, menu, Provider | Quy tắc cấm ghi database trước đó |
+| 12/11 | Bỏ lọc theo game ở trang Thuê Partner; chỉ Coach và Highlight lọc theo game. Editor được gắn game | Partner thuê theo giờ, chơi game gì do hai bên trao đổi qua chat (spec mục 13) | Thanh lọc game ở cả 3 trang danh sách |
+| 12/11 | Gỡ toàn bộ code giao diện v1, giữ phần admin | Người dùng muốn làm lại giao diện khác | Giao diện v1 (nền sáng, xanh chanh) |
+| 12/11 | Giao diện v2 dựng theo bố cục ảnh chụp PlayDuo; màu gom ở `:root` | Người dùng gửi ảnh PlayDuo, muốn giống bố cục rồi tự đổi màu | Tự thiết kế lại theo impeccable |
+| 12/11 | Thêm menu "Tài khoản" (2 cấp) và game cha Game PC / Game Mobile | Cột trái khu tài khoản và cột game phải sửa được trong admin | Viết cứng danh sách trong PHP |
+| 12/11 | `docs/` theo cấu trúc mẫu của MCP `agents-mcp-server` | Thống nhất với công cụ người dùng đang dùng | `docs/README.md` tự đặt |
+
+## Còn để ngỏ
+- Tên thương hiệu chính thức (đang tạm là DuoHub, đổi trong Tùy biến).
+- Dark mode (spec có yêu cầu; màu đã viết bằng biến nên thêm được).
+- Ảnh được phép dùng nếu đưa web lên mạng.
+- Mức phí đăng ký Provider và tỷ giá rút (spec mục 13).

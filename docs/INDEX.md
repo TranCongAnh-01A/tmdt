@@ -1,0 +1,75 @@
+# INDEX — Bản đồ Tài liệu Dự án
+
+> File này là **mục lục trung tâm**, giúp AI (và người mới) nắm nhanh toàn bộ cấu trúc tài liệu của dự án.
+> ⚠️ File nằm trong danh sách ngoại lệ (G.2) — **luôn ghi đè/cập nhật trực tiếp**, không đính kèm ngày tháng.
+
+**Cập nhật lần cuối:** 2026-11-12
+
+---
+
+## 1. Tài liệu Cốt lõi (luôn phải đọc khi bootstrap)
+| File | Mô tả | Link |
+|---|---|---|
+| Bối cảnh dự án | Mục tiêu, tech stack, kiến trúc, ràng buộc, tiến độ module | [./PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) |
+| Rule cục bộ | Rule riêng, ưu tiên cao nhất (bản đầy đủ: `CLAUDE.md` ở gốc site) | [./LOCAL_RULE.md](./LOCAL_RULE.md) |
+| Onboarding | Tài liệu cho thành viên mới | [./ONBOARDING.md](./ONBOARDING.md) |
+| Cài đặt & chạy | Laragon, tạo dữ liệu mẫu, git, debug, công cụ thiết kế | [./tmdt_setup.md](./tmdt_setup.md) |
+| Hướng dẫn bộ docs | Ý nghĩa từng file/thư mục, quy ước đặt tên | [./INTRO.md](./INTRO.md) |
+| Brief dự án | Thông tin dự án theo từng giai đoạn (ý tưởng → kiểm thử) | [./brief/project_brief.md](./brief/project_brief.md) |
+| Quy trình làm việc với AI | Cách phối hợp với AI, công cụ, cách kiểm tra | [./brief/ai_role_workflow.md](./brief/ai_role_workflow.md) |
+| Quyết định thiết kế | Bảng các quyết định đã chốt kèm lý do, việc còn để ngỏ | [./misc/quyet_dinh_thiet_ke.md](./misc/quyet_dinh_thiet_ke.md) |
+
+## 2. Rule Con theo Module (docs/local_instructions/rules/)
+| File | Phạm vi áp dụng | Link |
+|---|---|---|
+| `woodmart_child_rule.md` | Toàn bộ child theme `woodmart-child`: cấu trúc file, cách thêm màn hình, những thứ cấm | [./local_instructions/rules/woodmart_child_rule.md](./local_instructions/rules/woodmart_child_rule.md) |
+
+## 3. Tài liệu có ngày (không ghi đè)
+| File | Ngày tạo | Ghi chú | Link |
+|---|---|---|---|
+| `spec/nen_tang_thue_game_spec_20261111.md` | 2026-11-11 | Spec ý tưởng sản phẩm, bản 0.4 (triển khai trên WordPress cho đồ án) | [./spec/nen_tang_thue_game_spec_20261111.md](./spec/nen_tang_thue_game_spec_20261111.md) |
+| `plan/giao_dien_plan_20261111.md` | 2026-11-11 | Hệ thống thiết kế, danh sách 30 màn hình, thứ tự làm, tiến độ, nội dung nào sửa ở đâu trong admin | [./plan/giao_dien_plan_20261111.md](./plan/giao_dien_plan_20261111.md) |
+| `plan/tinh_chinh_giao_dien_plan_20261116.md` | 2026-11-16 | Lộ trình tinh chỉnh / tạo giao diện chia 7 phiên: thứ tự, file, model, cách kiểm tra, câu mở đầu phiên | [./plan/tinh_chinh_giao_dien_plan_20261116.md](./plan/tinh_chinh_giao_dien_plan_20261116.md) |
+| `log/log_20261111.md` | 2026-11-11 | Khảo sát, CLAUDE.md, khung theme, spec 0.4, giao diện bản tối rồi bản sáng, gắn ảnh | [./log/log_20261111.md](./log/log_20261111.md) |
+| `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
+| `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
+| `log/log_20261116.md` | 2026-11-16 | Lập lộ trình tinh chỉnh giao diện theo phiên | [./log/log_20261116.md](./log/log_20261116.md) |
+
+## 4. Cấu trúc Thư mục Tổng quan
+```
+docs/
+├── audit/                  # Báo cáo kiểm toán (Trigger: #audit) — chưa có
+├── brief/                  # Brief dự án, quy trình làm việc với AI
+│   ├── project_brief.md
+│   └── ai_role_workflow.md
+├── explain/                # Giải thích logic code (Trigger: #explain) — chưa có
+├── local_instructions/     # Tùy biến hành vi AI (agent, scripts, skills, workflows: file mẫu, chưa dùng)
+│   ├── agent/
+│   ├── rules/woodmart_child_rule.md
+│   ├── scripts/
+│   ├── skills/
+│   └── workflows/
+├── log/                    # Nhật ký hằng ngày (Trigger: #log)
+│   ├── log_20261111.md
+│   ├── log_20261112.md
+│   ├── log_20261115.md
+│   └── log_20261116.md
+├── misc/                   # Tài liệu khác
+│   └── quyet_dinh_thiet_ke.md
+├── plan/                   # Kế hoạch (Trigger: #plan)
+│   ├── giao_dien_plan_20261111.md
+│   └── tinh_chinh_giao_dien_plan_20261116.md
+├── review/                 # Báo cáo code review (Trigger: #review) — chưa có
+├── spec/                   # Đặc tả yêu cầu (Trigger: #spec)
+│   └── nen_tang_thue_game_spec_20261111.md
+├── INDEX.md                # [CORE] Mục lục này
+├── INTRO.md                # Hướng dẫn dùng bộ docs
+├── LOCAL_RULE.md           # [CORE] Quy tắc riêng của dự án
+├── ONBOARDING.md           # [CORE] Cẩm nang cho thành viên mới
+├── PROJECT_CONTEXT.md      # [CORE] Bối cảnh, tech stack, tiến độ (Trigger: #sync)
+└── tmdt_setup.md           # Cài đặt và chạy dự án
+```
+
+## 5. Ghi chú
+- Mỗi khi tạo file tài liệu mới có đính kèm ngày tháng, **bắt buộc** thêm dòng liên kết vào mục 3 ở trên.
+- Nếu phát hiện mục lục này lỗi thời, hãy chạy `#sync` để cập nhật lại.
