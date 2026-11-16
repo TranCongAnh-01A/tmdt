@@ -211,17 +211,17 @@ Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Template 
 
 | Nội dung | Chỗ sửa trong admin | Code đọc ở đâu |
 |---|---|---|
-| Menu header, 2 cột menu ở footer | Giao diện → Thiết lập Menu (vị trí "DuoHub: Menu chính", "Chân trang, cột 1/2") | `tmdt_menu()` trong `inc/setup.php` |
-| Các màn hình | Trang. Mỗi trang gán một template "DuoHub: …" | `page-templates/template-*.php` |
+| Menu header, 2 cột menu ở footer | Giao diện → Thiết lập Menu (vị trí "GGStudio: Menu chính", "Chân trang, cột 1/2") | `tmdt_menu()` trong `inc/setup.php` |
+| Các màn hình | Trang. Mỗi trang gán một template "GGStudio: …" | `page-templates/template-*.php` |
 | Partner / Coach / Editor | Provider (thanh bên). Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
 | Game | Provider → Game. Ô "Mô tả" của game là tên viết tắt (LMHT, VAL…) | `tmdt_get_games()` |
 | Loại dịch vụ | Provider → Dịch vụ (đường dẫn tĩnh phải là `partner`, `coach`, `editor`) | `tmdt_get_providers( $type )` |
-| Tên thương hiệu, tiêu đề và mô tả ở hero, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → DuoHub | `tmdt_option()` trong `inc/customizer.php` |
+| Tên thương hiệu, tiêu đề và mô tả ở hero, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → GGStudio | `tmdt_option()` trong `inc/customizer.php` |
 | Trang chủ | Cài đặt → Đọc: trang chủ tĩnh = "Trang chủ" | `front-page.php` |
 
 Template trang hiện có:
-- `DuoHub: Danh sách Partner / Coach / Editor`: lọc theo game bằng `?game=<slug>`, tìm bằng `?q=<từ khóa>`.
-- `DuoHub: Trang nội dung`: trang chữ, soạn trong trình soạn thảo.
+- `GGStudio: Danh sách Partner / Coach / Editor`: lọc theo game bằng `?game=<slug>`, tìm bằng `?q=<từ khóa>`.
+- `GGStudio: Trang nội dung`: trang chữ, soạn trong trình soạn thảo.
 - `single-tmdt_provider.php`: hồ sơ Provider (bản cơ bản).
 
 Dữ liệu mẫu được tạo bằng `tools/seed-demo.php` (chỉ chạy bằng dòng lệnh, chạy lại không tạo trùng, chỉ thêm chứ không xoá). Phải dùng bản PHP 8.3.30 của Laragon vì bản 8.3.36 chưa bật MySQL:
@@ -234,7 +234,7 @@ Còn viết cứng trong code (chưa đưa vào admin): bảng so sánh 3 dịch
 
 ## Giao diện v2 (bố cục PlayDuo)
 
-| Ảnh mẫu | Màn hình DuoHub | File |
+| Ảnh mẫu | Màn hình GGStudio | File |
 |---|---|---|
 | Trang-chủ, thanh-cuộn-bên-trái | Trang chủ | `front-page.php`, `template-parts/game-sidebar.php`, `card-provider.php` |
 | (không có ảnh, dùng chung bố cục trang chủ) | Thuê Partner / Coach / Highlight | `template-partners.php`, `template-coaches.php`, `template-editors.php` → `template-parts/list-page.php` |
@@ -250,16 +250,16 @@ Còn viết cứng trong code (chưa đưa vào admin): bảng so sánh 3 dịch
 | trang-hồ-sơ-lịch-sử-ví | Lịch sử ví | `template-wallet-history.php` |
 | (không có ảnh) | Nạp kim cương, Tin nhắn, Đăng nhập, Đăng ký, trang chữ | `template-topup.php`, `template-chat.php`, `template-login.php` / `template-register.php` → `template-parts/auth.php`, `template-content.php` |
 
-Khác với ảnh mẫu (vì nghiệp vụ DuoHub khác PlayDuo):
+Khác với ảnh mẫu (vì nghiệp vụ GGStudio khác PlayDuo):
 - Không có Story, Donate, Tặng quà, Xu Gấu, Cửa hàng, Túi. "Story mới" thành hàng **Đang online**; "Donate / Tặng quà" thành **Đặt đơn / Nhắn tin**; "Xu Gấu" thành **kim cương nhận được** của Provider.
 - Khối VIP / NEW / HOT thành **Nổi bật** (điểm cao), **Mới tham gia**, **Được thuê nhiều**.
-- Logo, tên, hình là của DuoHub; game chưa có logo nên dùng ô màu có tên viết tắt.
+- Logo, tên, hình là của GGStudio; game chưa có logo nên dùng ô màu có tên viết tắt.
 
 Quản lý trong admin (thêm ở v2):
-- **Menu "Tài khoản"** (vị trí *DuoHub: Menu tài khoản*): mục cấp 1 là nhóm (liên kết `#`), mục cấp 2 là trang. Dùng cho cột trái khu tài khoản và lưới trong menu avatar.
+- **Menu "Tài khoản"** (vị trí *GGStudio: Menu tài khoản*): mục cấp 1 là nhóm (liên kết `#`), mục cấp 2 là trang. Dùng cho cột trái khu tài khoản và lưới trong menu avatar.
 - **Nhóm game**: Provider → Game có game cha "Game PC", "Game Mobile"; game con thuộc nhóm nào thì hiện trong nhóm đó ở cột trái. Nhóm "Hot" tự lấy các game có nhiều Provider nhất.
 - **"Trang chủ"** được thêm lên đầu Menu chính (nút đầu tiên trên header).
-- Tùy biến → DuoHub: thêm ô **Chân trang: đoạn giới thiệu**.
+- Tùy biến → GGStudio: thêm ô **Chân trang: đoạn giới thiệu**.
 - Trang mới: Thông tin cá nhân (`/thong-tin-ca-nhan/`), Danh sách theo dõi (`/theo-doi/`), Lịch sử ví (`/lich-su-vi/`).
 
 Đổi màu: sửa các biến đầu file `assets/css/main.css` (`--tmdt-primary`, `--tmdt-grad*`, `--tmdt-bg*`...).

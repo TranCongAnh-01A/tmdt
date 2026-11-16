@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Thông tin cá nhân
+ * Template Name: GGStudio: Thông tin cá nhân
  *
  * Sửa thông tin tài khoản (minh họa: chưa lưu lên máy chủ).
  *

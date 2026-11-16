@@ -1,5 +1,5 @@
 /**
- * JS giao diện DuoHub v2 (không phụ thuộc jQuery).
+ * JS giao diện GGStudio v2 (không phụ thuộc jQuery).
  * Các tương tác chỉ chạy trên trình duyệt: chưa gửi dữ liệu lên máy chủ.
  */
 (function () {
@@ -47,6 +47,30 @@
 			var end = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
 			box.scrollBy({ left: end ? -box.scrollWidth : box.clientWidth * 0.8, behavior: 'smooth' });
 		});
+	});
+
+	/* Khối "Nổi bật" trang chủ: lọc Tất cả / Coach / Partner, hiện tối đa 4 thẻ. */
+	$$('[data-feature]').forEach(function (box) {
+		var buttons = $$('[data-feature-filter]', box);
+		var cards = $$('[data-groups]', box);
+		var show = function (key) {
+			var n = 0;
+			cards.forEach(function (card) {
+				var ok = n < 4 && (' ' + card.getAttribute('data-groups') + ' ').indexOf(' ' + key + ' ') > -1;
+				card.hidden = !ok;
+				if (ok) { n++; }
+			});
+			buttons.forEach(function (b) {
+				var on = b.getAttribute('data-feature-filter') === key;
+				b.classList.toggle('is-active', on);
+				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+		};
+		buttons.forEach(function (b) {
+			b.addEventListener('click', function () { show(b.getAttribute('data-feature-filter')); });
+		});
+		show('all');
+		box.classList.add('is-ready');
 	});
 
 	/* Hộp trò chuyện */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Tổng quan (Kênh Provider)
+ * Template Name: GGStudio: Tổng quan (Kênh Provider)
  *
  * Tổng quan tài khoản Provider: xếp hạng, thu nhập theo khoảng thời gian (số liệu minh họa).
  *

@@ -52,8 +52,6 @@ $games = array(
 	'lmht' => array( 'Liên Minh Huyền Thoại', 'LMHT' ),
 	'val'  => array( 'Valorant', 'VAL' ),
 	'lq'   => array( 'Liên Quân Mobile', 'LQ' ),
-	'pubg' => array( 'PUBG', 'PUBG' ),
-	'ff'   => array( 'Free Fire', 'FF' ),
 	'cs2'  => array( 'Counter-Strike 2', 'CS2' ),
 );
 
@@ -79,7 +77,7 @@ foreach ( $games as $slug => $game ) {
 // Chỉ gán game cha cho game chưa thuộc nhóm nào.
 $game_groups = array(
 	'game-pc'     => array( 'Game PC', array( 'lmht', 'val', 'cs2' ) ),
-	'game-mobile' => array( 'Game Mobile', array( 'lq', 'pubg', 'ff' ) ),
+	'game-mobile' => array( 'Game Mobile', array( 'lq' ) ),
 );
 
 foreach ( $game_groups as $slug => $group ) {
@@ -170,10 +168,10 @@ $providers = array(
 	array( 'seed' => 'p101', 'type' => 'partner', 'photo' => 1, 'name' => 'Mây Lười', 'online' => 1, 'game' => 'lmht', 'rank' => 'Kim Cương II', 'role' => 'Hỗ trợ', 'price' => 120, 'rating' => 4.9, 'reviews' => 312, 'bio' => 'Chơi hỗ trợ, nói nhiều, thua vẫn cười. Hợp với ai muốn leo rank mà không căng thẳng.' ),
 	array( 'seed' => 'p102', 'type' => 'partner', 'photo' => 2, 'name' => 'Vy Jett', 'online' => 1, 'game' => 'val', 'rank' => 'Immortal 1', 'role' => 'Duelist', 'price' => 180, 'rating' => 4.8, 'reviews' => 204, 'bio' => 'Chuyên mở đường và kéo rank. Chơi nghiêm túc, gọi thông tin rõ ràng từng round.' ),
 	array( 'seed' => 'p103', 'type' => 'partner', 'photo' => 3, 'name' => 'Bống Bống', 'online' => 1, 'game' => 'lq', 'rank' => 'Cao Thủ', 'role' => 'Trợ thủ', 'price' => 90, 'rating' => 4.9, 'reviews' => 451, 'bio' => 'Vừa chơi vừa tám chuyện. Buồn thì vào trận, mình nghe bạn kể.' ),
-	array( 'seed' => 'p104', 'type' => 'partner', 'photo' => 4, 'name' => 'Thỏ Sniper', 'online' => 1, 'game' => 'pubg', 'rank' => 'Ace', 'role' => 'Sniper', 'price' => 150, 'rating' => 4.7, 'reviews' => 133, 'bio' => 'Bắn tỉa giữ khoảng cách, dẫn đội vào bo an toàn. Nhận kéo rank theo giờ.' ),
+	array( 'seed' => 'p104', 'type' => 'partner', 'photo' => 4, 'name' => 'Thỏ Sniper', 'online' => 1, 'game' => 'cs2', 'rank' => 'Faceit 8', 'role' => 'AWPer', 'price' => 150, 'rating' => 4.7, 'reviews' => 133, 'bio' => 'Bắn tỉa giữ khoảng cách, dẫn đội vào bo an toàn. Nhận kéo rank theo giờ.' ),
 	array( 'seed' => 'p105', 'type' => 'partner', 'photo' => 5, 'name' => 'Na Na', 'online' => 1, 'game' => 'val', 'rank' => 'Diamond 3', 'role' => 'Controller', 'price' => 110, 'rating' => 4.8, 'reviews' => 178, 'bio' => 'Đặt khói chuẩn, giao tiếp nhiều. Chơi vui là chính nhưng vẫn muốn thắng.' ),
 	array( 'seed' => 'p106', 'type' => 'partner', 'photo' => 6, 'name' => 'Miu Rừng', 'online' => 1, 'game' => 'lmht', 'rank' => 'Cao Thủ', 'role' => 'Đi rừng', 'price' => 200, 'rating' => 5.0, 'reviews' => 89, 'bio' => 'Đi rừng gánh đội, kiểm soát rồng và baron. Ít nói, tập trung vào trận.' ),
-	array( 'seed' => 'p107', 'type' => 'partner', 'photo' => 1, 'name' => 'Mít Ướt', 'online' => 0, 'game' => 'ff', 'rank' => 'Huyền Thoại', 'role' => 'Rusher', 'price' => 80, 'rating' => 4.6, 'reviews' => 97, 'bio' => 'Lao lên đầu tiên, chơi nhanh và vui. Hợp với nhóm thích đánh nhau liên tục.' ),
+	array( 'seed' => 'p107', 'type' => 'partner', 'photo' => 1, 'name' => 'Mít Ướt', 'online' => 0, 'game' => 'lq', 'rank' => 'Cao Thủ', 'role' => 'Đi rừng', 'price' => 80, 'rating' => 4.6, 'reviews' => 97, 'bio' => 'Lao lên đầu tiên, chơi nhanh và vui. Hợp với nhóm thích đánh nhau liên tục.' ),
 	array( 'seed' => 'p108', 'type' => 'partner', 'photo' => 2, 'name' => 'Sam AWP', 'online' => 0, 'game' => 'cs2', 'rank' => 'Faceit 9', 'role' => 'AWPer', 'price' => 160, 'rating' => 4.8, 'reviews' => 66, 'bio' => 'Cầm AWP giữ góc, chơi nghiêm túc theo chiến thuật đội.' ),
 
 	array( 'seed' => 'c201', 'type' => 'coach', 'photo' => 3, 'name' => 'Coach Minh Thư', 'online' => 1, 'verified' => 1, 'game' => 'lmht', 'rank' => 'Thách Đấu', 'role' => 'Đường giữa', 'price' => 450, 'rating' => 5.0, 'reviews' => 142, 'bio' => 'Cựu tuyển thủ, 6 mùa Thách Đấu. Tập trung sửa lỗi kiểm soát đợt lính và tư duy đổi đường.' ),
@@ -182,7 +180,7 @@ $providers = array(
 	array( 'seed' => 'c204', 'type' => 'coach', 'photo' => 6, 'name' => 'Coach Linh IGL', 'online' => 1, 'verified' => 1, 'game' => 'cs2', 'rank' => 'Faceit 10', 'role' => 'IGL', 'price' => 350, 'rating' => 4.8, 'reviews' => 57, 'bio' => '3.200 ELO Faceit, 8 năm thi đấu bán chuyên. Chuyên về gọi chiến thuật và dùng lựu đạn.' ),
 
 	array( 'seed' => 'e301', 'type' => 'editor', 'photo' => 2, 'name' => 'Kai Montage', 'online' => 1, 'game' => array( 'val', 'cs2' ), 'styles' => 'Montage, Cinematic', 'works' => 140, 'rating' => 4.9, 'reviews' => 76, 'bio' => 'Dựng montage FPS nhịp nhanh, đồng bộ nhạc theo từng pha bắn.' ),
-	array( 'seed' => 'e302', 'type' => 'editor', 'photo' => 1, 'name' => 'Mèo Dựng Clip', 'online' => 1, 'game' => array( 'lq', 'ff' ), 'styles' => 'Meme, Short video', 'works' => 320, 'rating' => 4.8, 'reviews' => 121, 'bio' => 'Clip ngắn TikTok/Reels hài hước, phụ đề tiếng Việt, giao nhanh.' ),
+	array( 'seed' => 'e302', 'type' => 'editor', 'photo' => 1, 'name' => 'Mèo Dựng Clip', 'online' => 1, 'game' => array( 'lq', 'val' ), 'styles' => 'Meme, Short video', 'works' => 320, 'rating' => 4.8, 'reviews' => 121, 'bio' => 'Clip ngắn TikTok/Reels hài hước, phụ đề tiếng Việt, giao nhanh.' ),
 	array( 'seed' => 'e303', 'type' => 'editor', 'photo' => 5, 'name' => 'Quạ Replay', 'online' => 0, 'game' => array( 'lmht' ), 'styles' => 'Phân tích, Cinematic', 'works' => 85, 'rating' => 4.9, 'reviews' => 48, 'bio' => 'Video phân tích trận đấu có vẽ minh họa và lồng tiếng.' ),
 );
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Danh sách theo dõi
+ * Template Name: GGStudio: Danh sách theo dõi
  *
  * Tab "Theo dõi" và "Người hâm mộ" (minh họa).
  *

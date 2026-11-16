@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Tin nhắn
+ * Template Name: GGStudio: Tin nhắn
  *
  * Trang Tin nhắn: hộp trò chuyện đầy đủ (?voi=<slug Provider> để mở sẵn một cuộc trò chuyện).
  *

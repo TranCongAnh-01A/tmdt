@@ -1,8 +1,8 @@
 <?php
 /**
- * Template Name: DuoHub: Trở thành Provider
+ * Template Name: GGStudio: Trở thành Provider
  *
- * Chọn dịch vụ muốn cung cấp (phí đăng ký sửa ở Giao diện → Tùy biến → DuoHub), đồng ý điều khoản rồi gửi (minh họa).
+ * Chọn dịch vụ muốn cung cấp (phí đăng ký sửa ở Giao diện → Tùy biến → GGStudio), đồng ý điều khoản rồi gửi (minh họa).
  *
  * @package woodmart-child
  */

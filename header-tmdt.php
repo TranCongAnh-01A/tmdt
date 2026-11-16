@@ -1,8 +1,9 @@
 <?php
 /**
- * Header của giao diện DuoHub. Gọi bằng get_header( 'tmdt' ).
+ * Header của giao diện GGStudio. Gọi bằng get_header( 'tmdt' ).
  *
  * Không ghi đè header.php của Woodmart. Giữ đủ wp_head(), body_class(), wp_body_open().
+ * Logo: Tùy biến → Nhận diện site → Logo. Menu: Giao diện → Thiết lập Menu.
  *
  * @package woodmart-child
  */
@@ -32,32 +33,53 @@ $tmdt_user    = tmdt_demo_user();
 
 <header class="tmdt-header">
 	<div class="tmdt-header__inner">
-		<a class="tmdt-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-			<span class="tmdt-logo__mark" aria-hidden="true"><?php echo esc_html( mb_substr( tmdt_brand_name(), 0, 1 ) ); ?></span>
-			<span class="tmdt-logo__text"><?php echo esc_html( tmdt_brand_name() ); ?></span>
-		</a>
+		<?php echo tmdt_logo(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
 		<?php if ( $tmdt_items ) : ?>
 			<nav class="tmdt-nav" aria-label="<?php esc_attr_e( 'Menu chính', 'woodmart-child' ); ?>">
 				<?php foreach ( $tmdt_items as $tmdt_item ) : ?>
 					<a class="tmdt-nav__item<?php echo $tmdt_item['current'] ? ' is-current' : ''; ?>" href="<?php echo esc_url( $tmdt_item['url'] ); ?>" title="<?php echo esc_attr( $tmdt_item['title'] ); ?>"<?php echo $tmdt_item['current'] ? ' aria-current="page"' : ''; ?>>
-						<span class="tmdt-nav__icon"><?php echo tmdt_icon( tmdt_menu_icon( $tmdt_item['url'] ), 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						<span class="tmdt-nav__icon"><?php echo tmdt_icon( tmdt_menu_icon( $tmdt_item['url'] ), 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						<span class="tmdt-nav__label"><?php echo esc_html( $tmdt_item['title'] ); ?></span>
 					</a>
 				<?php endforeach; ?>
 			</nav>
 		<?php endif; ?>
 
+		<form class="tmdt-search" role="search" action="<?php echo esc_url( tmdt_url( 'partners' ) ); ?>" method="get">
+			<label class="screen-reader-text" for="tmdt-search-q"><?php esc_html_e( 'Tìm Provider', 'woodmart-child' ); ?></label>
+			<?php echo tmdt_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<input id="tmdt-search-q" type="search" name="tim" placeholder="<?php esc_attr_e( 'Tìm Partner, Coach, Editor…', 'woodmart-child' ); ?>">
+		</form>
+
 		<div class="tmdt-tools">
-			<form class="tmdt-search" role="search" action="<?php echo esc_url( tmdt_url( 'partners' ) ); ?>" method="get">
-				<label class="screen-reader-text" for="tmdt-search-q"><?php esc_html_e( 'Tìm Provider', 'woodmart-child' ); ?></label>
-				<?php echo tmdt_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<input id="tmdt-search-q" type="search" name="tim" placeholder="<?php esc_attr_e( 'Tìm kiếm', 'woodmart-child' ); ?>">
-			</form>
+			<a class="tmdt-balance" href="<?php echo esc_url( tmdt_url( 'topup' ) ); ?>" title="<?php esc_attr_e( 'Nạp kim cương', 'woodmart-child' ); ?>">
+				<?php echo tmdt_diamonds( $tmdt_user['balance'], 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="tmdt-balance__label"><?php esc_html_e( 'Kim cương', 'woodmart-child' ); ?></span>
+				<span class="tmdt-balance__plus" aria-hidden="true"><?php echo tmdt_icon( 'plus', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Nạp kim cương', 'woodmart-child' ); ?></span>
+			</a>
+
+			<a class="tmdt-iconbtn tmdt-hide-sm" href="<?php echo esc_url( tmdt_url( 'orders' ) ); ?>" title="<?php esc_attr_e( 'Thông báo đơn', 'woodmart-child' ); ?>">
+				<?php echo tmdt_icon( 'bell', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="tmdt-iconbtn__dot tmdt-iconbtn__dot--alert" aria-hidden="true"></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Thông báo đơn', 'woodmart-child' ); ?></span>
+			</a>
+			<button class="tmdt-iconbtn" type="button" data-chat-open title="<?php esc_attr_e( 'Trò chuyện', 'woodmart-child' ); ?>">
+				<?php echo tmdt_icon( 'message', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="tmdt-iconbtn__dot" aria-hidden="true"></span>
+				<span class="screen-reader-text"><?php esc_html_e( 'Mở hộp trò chuyện', 'woodmart-child' ); ?></span>
+			</button>
+
+			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-header__cta" href="<?php echo esc_url( tmdt_url( 'apply' ) ); ?>">
+				<?php echo tmdt_icon( 'bolt', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span><?php esc_html_e( 'Trở thành Provider', 'woodmart-child' ); ?></span>
+			</a>
 
 			<div class="tmdt-usermenu" data-dropdown>
 				<button class="tmdt-avatar-btn" type="button" aria-expanded="false" aria-controls="tmdt-userpanel" data-dropdown-toggle>
 					<span class="tmdt-photo tmdt-photo--empty tmdt-avatar" aria-hidden="true"><?php echo esc_html( $tmdt_user['initials'] ); ?></span>
+					<span class="tmdt-avatar-btn__dot" aria-hidden="true"></span>
 					<span class="screen-reader-text"><?php esc_html_e( 'Mở menu tài khoản', 'woodmart-child' ); ?></span>
 				</button>
 
@@ -89,21 +111,6 @@ $tmdt_user    = tmdt_demo_user();
 					<?php endif; ?>
 				</div>
 			</div>
-
-			<a class="tmdt-balance" href="<?php echo esc_url( tmdt_url( 'topup' ) ); ?>" title="<?php esc_attr_e( 'Nạp kim cương', 'woodmart-child' ); ?>">
-				<?php echo tmdt_diamonds( $tmdt_user['balance'], 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="tmdt-balance__plus" aria-hidden="true"><?php echo tmdt_icon( 'plus', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-				<span class="screen-reader-text"><?php esc_html_e( 'Nạp kim cương', 'woodmart-child' ); ?></span>
-			</a>
-
-			<a class="tmdt-iconbtn tmdt-hide-sm" href="<?php echo esc_url( tmdt_url( 'rules' ) ); ?>" title="<?php esc_attr_e( 'Quy tắc cộng đồng', 'woodmart-child' ); ?>">
-				<?php echo tmdt_icon( 'shield', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Quy tắc cộng đồng', 'woodmart-child' ); ?></span>
-			</a>
-			<button class="tmdt-iconbtn" type="button" data-chat-open title="<?php esc_attr_e( 'Trò chuyện', 'woodmart-child' ); ?>">
-				<?php echo tmdt_icon( 'message', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="screen-reader-text"><?php esc_html_e( 'Mở hộp trò chuyện', 'woodmart-child' ); ?></span>
-			</button>
 		</div>
 	</div>
 </header>

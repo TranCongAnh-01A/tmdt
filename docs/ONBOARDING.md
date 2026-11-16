@@ -57,7 +57,7 @@ wp-content/themes/woodmart-child/
 
 ## 6. Câu hỏi Thường gặp (FAQ)
 - **Q:** Sửa tên thương hiệu, tiêu đề trang chủ ở đâu?
-  **A:** wp-admin → Giao diện → Tùy biến → DuoHub.
+  **A:** wp-admin → Giao diện → Tùy biến → GGStudio.
 - **Q:** Thêm một Partner mới?
   **A:** wp-admin → Provider → Thêm mới; chọn Dịch vụ, Game, ảnh, điền khung "Thông tin Provider".
 - **Q:** Chạy script bằng PHP dòng lệnh báo "không hỗ trợ MySQL"?

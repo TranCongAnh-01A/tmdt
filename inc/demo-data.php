@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'tmdt_topup_packages' ) ) {
 	/**
-	 * Bảng mệnh giá nạp, đọc từ Giao diện → Tùy biến → DuoHub.
+	 * Bảng mệnh giá nạp, đọc từ Giao diện → Tùy biến → GGStudio.
 	 *
 	 * @return array [ [ vnd, diamonds, bonus ] ]
 	 */

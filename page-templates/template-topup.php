@@ -1,8 +1,8 @@
 <?php
 /**
- * Template Name: DuoHub: Nạp kim cương
+ * Template Name: GGStudio: Nạp kim cương
  *
- * Chọn gói (bảng mệnh giá ở Giao diện → Tùy biến → DuoHub) và phương thức. Chưa nối cổng thanh toán:
+ * Chọn gói (bảng mệnh giá ở Giao diện → Tùy biến → GGStudio) và phương thức. Chưa nối cổng thanh toán:
  * plugin thanh toán (VNPay/PayOS) sẽ gắn vào form này ở bước cuối.
  *
  * @package woodmart-child

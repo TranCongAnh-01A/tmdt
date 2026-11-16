@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Trang chữ
+ * Template Name: GGStudio: Trang chữ
  *
  * Trang nội dung soạn trong trình soạn thảo (Hỗ trợ, Điều khoản, Chính sách...).
  *

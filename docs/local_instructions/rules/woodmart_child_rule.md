@@ -8,10 +8,10 @@
 
 ---
 
-> ⚠️ Giao diện hiện tại là **v2** (12/11/2026, bố cục PlayDuo). File: `header-tmdt.php`, `footer-tmdt.php`, `front-page.php`, `single-tmdt_provider.php`, `page-templates/template-*.php` (18 file), `template-parts/` (card-provider, game-sidebar, list-page, chat, account-start/end, auth, empty-state), `inc/template-helpers.php` (`tmdt_url`, `tmdt_icon`, `tmdt_photo`, `tmdt_game_groups`, `tmdt_menu_tree`, `tmdt_all_providers`), `inc/enqueue.php` (gỡ asset Woodmart trên trang DuoHub), `assets/css/main.css` (màu ở `:root`), `assets/js/main.js`. Người dùng yêu cầu giống ảnh PlayDuo nên mục C về gradient và chữ mờ trang trí được nới cho v2.
+> ⚠️ Giao diện hiện tại là **v2** (12/11/2026, bố cục PlayDuo). File: `header-tmdt.php`, `footer-tmdt.php`, `front-page.php`, `single-tmdt_provider.php`, `page-templates/template-*.php` (18 file), `template-parts/` (card-provider, game-sidebar, list-page, chat, account-start/end, auth, empty-state), `inc/template-helpers.php` (`tmdt_url`, `tmdt_icon`, `tmdt_photo`, `tmdt_game_groups`, `tmdt_menu_tree`, `tmdt_all_providers`), `inc/enqueue.php` (gỡ asset Woodmart trên trang GGStudio), `assets/css/main.css` (màu ở `:root`), `assets/js/main.js`. Người dùng yêu cầu giống ảnh PlayDuo nên mục C về gradient và chữ mờ trang trí được nới cho v2.
 
 ## A. Bối cảnh Module
-- Chức năng: toàn bộ giao diện của DuoHub và phần đăng ký nội dung (Provider, Game, Dịch vụ, menu, Tùy biến) để quản lý trong wp-admin.
+- Chức năng: toàn bộ giao diện của GGStudio và phần đăng ký nội dung (Provider, Game, Dịch vụ, menu, Tùy biến) để quản lý trong wp-admin.
 - Các file/thư mục:
   - `functions.php`: chỉ `require_once` các file trong `inc/`.
   - `inc/setup.php` (menu, `tmdt_menu()`), `inc/customizer.php` (`tmdt_option()`), `inc/post-types.php` (Provider, khung nhập), `inc/data.php` (`tmdt_get_providers()`, `tmdt_get_games()`), `inc/template-helpers.php` (`tmdt_url()`, `tmdt_icon()`, `tmdt_photo()`), `inc/enqueue.php` (CSS/JS, gỡ asset của Woodmart).
@@ -22,7 +22,7 @@
 
 ## B. Quy tắc Bắt buộc
 - Template **không truy vấn trực tiếp**: lấy dữ liệu qua hàm trong `inc/data.php`, `inc/setup.php`, `inc/customizer.php`.
-- Màn hình mới = một file `page-templates/template-<ten>.php` có dòng `Template Name: DuoHub: <tên>`, gọi `get_header( 'tmdt' )` / `get_footer( 'tmdt' )`, rồi tạo Trang tương ứng trong admin (thêm vào `tools/seed-demo.php` để dựng lại được).
+- Màn hình mới = một file `page-templates/template-<ten>.php` có dòng `Template Name: GGStudio: <tên>`, gọi `get_header( 'tmdt' )` / `get_footer( 'tmdt' )`, rồi tạo Trang tương ứng trong admin (thêm vào `tools/seed-demo.php` để dựng lại được).
 - Đường dẫn tới màn hình khác dùng `tmdt_url( '<tên>' )`, không viết cứng URL.
 - Màu, font, khoảng cách dùng biến `--tmdt-*` trong `main.css`; khoảng cách theo thang 4px (`--tmdt-s1` … `--tmdt-s8`).
 - Mọi phần tử bấm được có hover, focus nhìn thấy được và `cursor: pointer`.

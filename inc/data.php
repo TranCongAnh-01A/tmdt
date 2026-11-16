@@ -241,7 +241,7 @@ if ( ! function_exists( 'tmdt_wallet_balance' ) ) {
 if ( ! function_exists( 'tmdt_editor_connect_fee' ) ) {
 	/**
 	 * Mức kim cương kết nối Editor (spec mục 4.4: cố định, do nền tảng quy định).
-	 * Sửa trong Giao diện → Tùy biến → DuoHub.
+	 * Sửa trong Giao diện → Tùy biến → GGStudio.
 	 *
 	 * @return int
 	 */

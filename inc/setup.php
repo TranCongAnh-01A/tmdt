@@ -17,13 +17,24 @@ if ( ! function_exists( 'tmdt_setup' ) ) {
 
 		add_theme_support( 'post-thumbnails' );
 
+		// Logo: Giao diện → Tùy biến → Nhận diện site → Logo. Chưa chọn logo thì header hiện chữ cái đầu của tên.
+		add_theme_support(
+			'custom-logo',
+			array(
+				'height'      => 370,
+				'width'       => 480,
+				'flex-height' => true,
+				'flex-width'  => true,
+			)
+		);
+
 		// Vị trí menu: gán menu trong Giao diện → Thiết lập Menu.
 		register_nav_menus(
 			array(
-				'tmdt-primary'  => __( 'DuoHub: Menu chính (header)', 'woodmart-child' ),
-				'tmdt-footer-1' => __( 'DuoHub: Chân trang, cột 1', 'woodmart-child' ),
-				'tmdt-footer-2' => __( 'DuoHub: Chân trang, cột 2', 'woodmart-child' ),
-				'tmdt-account'  => __( 'DuoHub: Menu tài khoản (cột trái + menu avatar)', 'woodmart-child' ),
+				'tmdt-primary'  => __( 'GGStudio: Menu chính (header)', 'woodmart-child' ),
+				'tmdt-footer-1' => __( 'GGStudio: Chân trang, cột 1', 'woodmart-child' ),
+				'tmdt-footer-2' => __( 'GGStudio: Chân trang, cột 2', 'woodmart-child' ),
+				'tmdt-account'  => __( 'GGStudio: Menu tài khoản (cột trái + menu avatar)', 'woodmart-child' ),
 			)
 		);
 	}

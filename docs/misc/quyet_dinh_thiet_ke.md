@@ -34,7 +34,7 @@
 | 12/11 | `docs/` theo cấu trúc mẫu của MCP `agents-mcp-server` | Thống nhất với công cụ người dùng đang dùng | `docs/README.md` tự đặt |
 
 ## Còn để ngỏ
-- Tên thương hiệu chính thức (đang tạm là DuoHub, đổi trong Tùy biến).
+- Tên thương hiệu chính thức (đang tạm là GGStudio, đổi trong Tùy biến).
 - Dark mode (spec có yêu cầu; màu đã viết bằng biến nên thêm được).
 - Ảnh được phép dùng nếu đưa web lên mạng.
 - Mức phí đăng ký Provider và tỷ giá rút (spec mục 13).

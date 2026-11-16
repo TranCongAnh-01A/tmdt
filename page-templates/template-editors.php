@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Dịch vụ Highlight
+ * Template Name: GGStudio: Dịch vụ Highlight
  *
  * Danh sách Provider dịch vụ editor. Bố cục chung ở template-parts/list-page.php.
  *

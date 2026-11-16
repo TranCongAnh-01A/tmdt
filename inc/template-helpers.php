@@ -1,6 +1,6 @@
 <?php
 /**
- * Hàm hỗ trợ cho các template giao diện DuoHub (giao diện v2, bố cục tham khảo PlayDuo).
+ * Hàm hỗ trợ cho các template giao diện GGStudio (giao diện v2, bố cục tham khảo PlayDuo).
  *
  * @package woodmart-child
  */
@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'tmdt_brand_name' ) ) {
 	/**
-	 * Tên thương hiệu. Sửa trong Giao diện → Tùy biến → DuoHub.
+	 * Tên thương hiệu. Sửa trong Giao diện → Tùy biến → GGStudio.
 	 *
 	 * @return string
 	 */
@@ -18,9 +18,27 @@ if ( ! function_exists( 'tmdt_brand_name' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_logo' ) ) {
+	/**
+	 * Logo + tên thương hiệu, có link về trang chủ.
+	 * Ảnh logo chọn ở Giao diện → Tùy biến → Nhận diện site → Logo; chưa có thì dùng chữ cái đầu của tên.
+	 *
+	 * @param bool $light true: chữ trắng (chân trang).
+	 * @return string
+	 */
+	function tmdt_logo( $light = false ) {
+		$name    = tmdt_brand_name();
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		$img     = $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'tmdt-logo__img', 'alt' => '' ) ) : '';
+		$mark    = $img ? $img : '<span class="tmdt-logo__mark" aria-hidden="true">' . esc_html( mb_substr( $name, 0, 1 ) ) . '</span>';
+
+		return '<a class="tmdt-logo' . ( $light ? ' tmdt-logo--light' : '' ) . '" href="' . esc_url( home_url( '/' ) ) . '">' . $mark . '<span class="tmdt-logo__text">' . esc_html( $name ) . '</span></a>';
+	}
+}
+
 if ( ! function_exists( 'tmdt_is_app_page' ) ) {
 	/**
-	 * Trang hiện tại có dùng giao diện DuoHub không: trang chủ, hồ sơ Provider
+	 * Trang hiện tại có dùng giao diện GGStudio không: trang chủ, hồ sơ Provider
 	 * và mọi Trang gán template trong page-templates/.
 	 *
 	 * @return bool
@@ -138,6 +156,17 @@ if ( ! function_exists( 'tmdt_icon' ) ) {
 			'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
 			'check'    => '<path d="m5 12 5 5 9-10"/>',
 			'coin'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+			'crown'    => '<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',
+			'bolt'     => '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+			'bell'     => '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+			'chart'    => '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/>',
+			'clapper'  => '<path d="M4 10h16v10H4z"/><path d="m4 10-.6-3.2L19 4l.6 3.2zM8.5 6.2l2.2 3.1M13.5 5.3l2.2 3.1"/>',
+			'gift'     => '<rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z"/>',
+			'cap'      => '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/>',
+			'discord'  => '<path d="M8 7a14 14 0 0 1 8 0l1.5-1.5A15 15 0 0 1 21 17a9 9 0 0 1-4 2l-1-2M8 7 6.5 5.5A15 15 0 0 0 3 17a9 9 0 0 0 4 2l1-2M7 16.5a11 11 0 0 0 10 0"/><circle cx="9" cy="12.5" r="1"/><circle cx="15" cy="12.5" r="1"/>',
+			'facebook' => '<path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/>',
+			'tiktok'   => '<path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3a5 5 0 0 0 5 5"/>',
+			'youtube'  => '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3z"/>',
 		);
 
 		if ( ! isset( $paths[ $name ] ) ) {
@@ -268,15 +297,46 @@ if ( ! function_exists( 'tmdt_chat_url' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_game_icon_url' ) ) {
+	/**
+	 * Địa chỉ ảnh icon của game (ảnh trong Thư viện, ID lưu ở meta "tmdt_icon" của game).
+	 *
+	 * @param string $slug Slug game.
+	 * @return string Rỗng nếu game chưa có icon.
+	 */
+	function tmdt_game_icon_url( $slug ) {
+		static $cache = array();
+
+		if ( ! isset( $cache[ $slug ] ) ) {
+			$cache[ $slug ] = '';
+			$term           = get_term_by( 'slug', $slug, 'tmdt_game' );
+			$icon_id        = $term ? (int) get_term_meta( $term->term_id, 'tmdt_icon', true ) : 0;
+
+			if ( $icon_id ) {
+				$url            = wp_get_attachment_image_url( $icon_id, 'thumbnail' );
+				$cache[ $slug ] = $url ? $url : '';
+			}
+		}
+
+		return $cache[ $slug ];
+	}
+}
+
 if ( ! function_exists( 'tmdt_game_tile' ) ) {
 	/**
-	 * Ô vuông nhỏ đại diện cho game (chưa có logo game nên dùng tên viết tắt trên nền màu riêng).
+	 * Ô vuông nhỏ đại diện cho game: icon game nếu có, không thì tên viết tắt trên nền màu riêng.
 	 *
 	 * @param string $slug  Slug game.
 	 * @param string $short Tên viết tắt.
 	 * @return string
 	 */
 	function tmdt_game_tile( $slug, $short ) {
+		$icon = tmdt_game_icon_url( $slug );
+
+		if ( $icon ) {
+			return '<span class="tmdt-gtile tmdt-gtile--img" aria-hidden="true"><img src="' . esc_url( $icon ) . '" alt="" loading="lazy" decoding="async"></span>';
+		}
+
 		$hue = absint( crc32( $slug ) ) % 360;
 		return '<span class="tmdt-gtile" style="--gh: ' . (int) $hue . '" aria-hidden="true">' . esc_html( mb_substr( $short, 0, 4 ) ) . '</span>';
 	}
@@ -330,6 +390,7 @@ if ( ! function_exists( 'tmdt_game_groups' ) ) {
 				$out[ $t->slug ] = array(
 					'name'  => $t->name,
 					'short' => '' !== trim( $t->description ) ? trim( $t->description ) : strtoupper( $t->slug ),
+					'count' => (int) $t->count,
 				);
 			}
 			return $out;
@@ -461,9 +522,15 @@ if ( ! function_exists( 'tmdt_demo_gallery' ) ) {
 				'post_status'    => 'inherit',
 				'posts_per_page' => $limit + 1,
 				'fields'         => 'ids',
-				'meta_key'       => '_tmdt_focus', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => '_tmdt_seed',
+						'value'   => 'zzz-',
+						'compare' => 'LIKE',
+					),
+				),
 				'orderby'        => 'ID',
-				'order'          => 'ASC',
+				'order'          => 'DESC',
 			)
 		);
 
@@ -505,5 +572,35 @@ if ( ! function_exists( 'tmdt_all_providers' ) ) {
 		}
 
 		return $limit > 0 ? array_slice( $list, 0, $limit ) : $list;
+	}
+}
+
+if ( ! function_exists( 'tmdt_site_stats' ) ) {
+	/**
+	 * Số liệu tổng của nền tảng, tính từ dữ liệu trong admin: số Provider, điểm trung bình, số game.
+	 *
+	 * @return array providers, rating, games
+	 */
+	function tmdt_site_stats() {
+		$list   = tmdt_all_providers();
+		$rated  = array_filter(
+			$list,
+			function ( $p ) {
+				return $p['reviews'] > 0;
+			}
+		);
+		$total  = array_sum( wp_list_pluck( $rated, 'rating' ) );
+		$groups = tmdt_game_groups();
+		$games  = array();
+
+		foreach ( array_slice( $groups, 1 ) as $group ) {
+			$games += $group['games'];
+		}
+
+		return array(
+			'providers' => count( $list ),
+			'rating'    => $rated ? round( $total / count( $rated ), 2 ) : 0,
+			'games'     => count( $games ),
+		);
 	}
 }

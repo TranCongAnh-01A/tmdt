@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Thuê Coach
+ * Template Name: GGStudio: Thuê Coach
  *
  * Danh sách Provider dịch vụ coach. Bố cục chung ở template-parts/list-page.php.
  *

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Lịch sử ví
+ * Template Name: GGStudio: Lịch sử ví
  *
  * Bảng giao dịch kim cương (minh họa), lọc theo loại trên trình duyệt.
  *

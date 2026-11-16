@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Đăng nhập
+ * Template Name: GGStudio: Đăng nhập
  *
  * @package woodmart-child
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Lịch sử đặt đơn
+ * Template Name: GGStudio: Lịch sử đặt đơn
  *
  * Đơn của người thuê theo trạng thái (minh họa).
  *

@@ -111,7 +111,12 @@ while ( have_posts() ) :
 							<?php foreach ( $tmdt_games as $tmdt_i => $tmdt_g ) : ?>
 								<?php $tmdt_short = isset( $tmdt_all[ $tmdt_g->slug ] ) ? $tmdt_all[ $tmdt_g->slug ]['short'] : strtoupper( $tmdt_g->slug ); ?>
 								<button type="button" role="radio" class="tmdt-gamepick__item<?php echo $tmdt_i ? '' : ' is-active'; ?>" aria-checked="<?php echo $tmdt_i ? 'false' : 'true'; ?>" data-gamepick="<?php echo esc_attr( $tmdt_g->name ); ?>" style="--gh: <?php echo (int) ( absint( crc32( $tmdt_g->slug ) ) % 360 ); ?>">
-									<span class="tmdt-gamepick__short"><?php echo esc_html( $tmdt_short ); ?></span>
+									<?php $tmdt_icon = tmdt_game_icon_url( $tmdt_g->slug ); ?>
+									<?php if ( $tmdt_icon ) : ?>
+										<img class="tmdt-gamepick__icon" src="<?php echo esc_url( $tmdt_icon ); ?>" alt="" loading="lazy" decoding="async">
+									<?php else : ?>
+										<span class="tmdt-gamepick__short"><?php echo esc_html( $tmdt_short ); ?></span>
+									<?php endif; ?>
 									<span class="tmdt-gamepick__name"><?php echo esc_html( $tmdt_g->name ); ?></span>
 								</button>
 							<?php endforeach; ?>

@@ -1,4 +1,4 @@
-# Brief dự án: Nền tảng thuê Game Partner, Coach & Highlight (DuoHub)
+# Brief dự án: Nền tảng thuê Game Partner, Coach & Highlight (GGStudio)
 
 > Thông tin đã cung cấp cho AI agent theo từng giai đoạn. Chi tiết nghiệp vụ nằm trong [spec](../spec/nen_tang_thue_game_spec_20261111.md), chi tiết giao diện trong [plan giao diện](../plan/giao_dien_plan_20261111.md).
 

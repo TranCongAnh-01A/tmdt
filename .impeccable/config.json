@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/css/main.css"
+        ],
+        "createdAt": "2026-11-16T10:22:54.162Z",
+        "reason": "Mẫu giao diện do người dùng tự làm (Downloads/giao diện/code.html) dùng chữ gradient cho tiêu đề banner và chữ GGStudio; CLAUDE.md dự án: yêu cầu giống ảnh mẫu của người dùng ưu tiên hơn mục cấm của impeccable"
+      }
+    ]
+  }
+}

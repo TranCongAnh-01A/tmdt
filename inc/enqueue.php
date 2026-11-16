@@ -2,7 +2,7 @@
 /**
  * Nạp CSS/JS của child theme.
  *
- * - Trang dùng giao diện DuoHub (trang chủ, hồ sơ Provider, page-templates/): nạp font + main.css + main.js
+ * - Trang dùng giao diện GGStudio (trang chủ, hồ sơ Provider, page-templates/): nạp font + main.css + main.js
  *   và gỡ CSS/JS của Woodmart để không đè giao diện.
  * - Các trang còn lại (blog, trang của plugin...): giữ nguyên Woodmart + style.css của child.
  *

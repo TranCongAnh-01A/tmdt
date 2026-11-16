@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Ví
+ * Template Name: GGStudio: Ví
  *
  * Số dư kim cương (minh họa), số kim cương Provider có thể rút, thống kê chi tiêu.
  *

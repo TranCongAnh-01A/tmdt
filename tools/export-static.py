@@ -1,4 +1,4 @@
-"""Xuất giao diện DuoHub (WordPress) thành bộ HTML/CSS/JS tĩnh.
+"""Xuất giao diện GGStudio (WordPress) thành bộ HTML/CSS/JS tĩnh.
 
 Cách chạy: python export_static.py <thư mục đích>
 - Mỗi trang WordPress -> 1 file .html (trang chủ = index.html, hồ sơ Provider = provider-<slug>.html).

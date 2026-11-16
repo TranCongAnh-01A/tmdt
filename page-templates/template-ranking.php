@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: DuoHub: Bảng xếp hạng
+ * Template Name: GGStudio: Bảng xếp hạng
  *
  * Hai bảng: Đại gia (người thuê chi nhiều nhất) và Thu nhập (Provider nhận nhiều nhất),
  * mỗi bảng theo Hôm nay / 7 ngày / 30 ngày. Số liệu minh họa (inc/demo-data.php).
