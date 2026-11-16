@@ -317,7 +317,26 @@ foreach ( $photo_ids as $att_id ) {
 	delete_post_meta( $att_id, '_tmdt_focus' );
 }
 
-/* ---------- 6. Logo GGStudio (Tùy biến → Nhận diện site → Logo) ---------- */
+/* ---------- 6. Mỗi Provider nhận nhiều game ---------- */
+// Provider mới có đúng 1 game thì thêm 1-2 game nữa (chọn theo mã Provider, chạy lại không đổi).
+foreach ( get_posts( array( 'post_type' => 'tmdt_provider', 'post_status' => 'any', 'fields' => 'ids', 'numberposts' => -1 ) ) as $pid ) {
+	$have = wp_get_object_terms( $pid, 'tmdt_game', array( 'fields' => 'slugs' ) );
+	if ( count( $have ) >= 2 ) {
+		continue;
+	}
+	$h     = abs( crc32( 'games-' . $pid ) );
+	$extra = 1 + $h % 2;
+	$pool  = array_values( array_diff( $game_slugs, $have ) );
+	for ( $k = 0; $k < $extra && $pool; $k++ ) {
+		$pick   = $pool[ ( $h >> ( 3 * $k + 1 ) ) % count( $pool ) ];
+		$have[] = $pick;
+		$pool   = array_values( array_diff( $pool, array( $pick ) ) );
+	}
+	wp_set_object_terms( $pid, $have, 'tmdt_game' );
+	tmdt_zzz_log( get_the_title( $pid ) . ': ' . implode( ', ', $have ), 'CẬP NHẬT' );
+}
+
+/* ---------- 7. Logo GGStudio (Tùy biến → Nhận diện site → Logo) ---------- */
 if ( ! get_theme_mod( 'custom_logo' ) ) {
 	list( $logo_id ) = tmdt_zzz_attach( 'brand-logo', $theme . '/assets/images/brand/logo-gg.png', 'Logo GGStudio' );
 	if ( $logo_id ) {

@@ -7,6 +7,60 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! function_exists( 'tmdt_home_fields' ) ) {
+	/**
+	 * Chữ của các khối trang chủ sửa được ở Tùy biến → "GGStudio: nội dung trang chủ".
+	 * Mỗi mục: tên tùy chọn => [ nhãn, kiểu ô nhập, giá trị mặc định ].
+	 *
+	 * @return array
+	 */
+	function tmdt_home_fields() {
+		$fields = array();
+
+		$services = array(
+			'partner' => array( 'Partner', 'Chơi cùng bạn', 'Rank, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Partner' ),
+			'coach'   => array( 'Coach', 'Dạy bạn giỏi lên', 'Rank được thẩm định. Coach chỉ ra lỗi từng trận và dạy tư duy để bạn tự leo.', 'Đặt lịch Coach' ),
+			'editor'  => array( 'Highlight', 'Dựng clip cho bạn', 'Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.', 'Xem Editor' ),
+		);
+		foreach ( $services as $key => $s ) {
+			$fields[ 'tmdt_svc_' . $key . '_title' ] = array( 'Ô dịch vụ ' . $s[0] . ': tên', 'text', $s[0] );
+			$fields[ 'tmdt_svc_' . $key . '_sub' ]   = array( 'Ô dịch vụ ' . $s[0] . ': dòng phụ', 'text', $s[1] );
+			$fields[ 'tmdt_svc_' . $key . '_text' ]  = array( 'Ô dịch vụ ' . $s[0] . ': mô tả', 'textarea', $s[2] );
+			$fields[ 'tmdt_svc_' . $key . '_btn' ]   = array( 'Ô dịch vụ ' . $s[0] . ': chữ trên nút', 'text', $s[3] );
+		}
+
+		$steps = array(
+			array( 'Nạp kim cương', 'Nạp vào ví bằng chuyển khoản hoặc ví điện tử. Mọi giao dịch trên nền tảng đều dùng kim cương.' ),
+			array( 'Nhắn tin trước', 'Chọn người phù hợp, nhắn tin để hẹn giờ và nói rõ yêu cầu. Chưa mất kim cương nào.' ),
+			array( 'Trả khi đồng ý', 'Chốt xong, bạn bấm thanh toán ngay trong khung chat. Có vấn đề thì mở khiếu nại trong 48 giờ.' ),
+		);
+		foreach ( $steps as $i => $s ) {
+			$n = $i + 1;
+			$fields[ 'tmdt_step' . $n . '_title' ] = array( 'Cách hoạt động, bước ' . $n . ': tiêu đề', 'text', $s[0] );
+			$fields[ 'tmdt_step' . $n . '_text' ]  = array( 'Cách hoạt động, bước ' . $n . ': mô tả', 'textarea', $s[1] );
+		}
+
+		$trust = array(
+			array( 'Provider được duyệt', 'Mỗi Provider qua bước xác minh danh tính, được quản trị viên duyệt và ký hợp đồng cộng tác trên nền tảng.' ),
+			array( 'Coach được thẩm định rank', 'Coach nộp minh chứng rank và được kiểm tra trước khi nhận khách, nên rank hiển thị là rank thật.' ),
+			array( 'Đánh giá từ người đã thuê', 'Chỉ người đã hoàn thành đơn mới được đánh giá, điểm số không thể mua hay tự chấm.' ),
+		);
+		foreach ( $trust as $i => $s ) {
+			$n = $i + 1;
+			$fields[ 'tmdt_trust' . $n . '_title' ] = array( 'Vì sao an toàn, mục ' . $n . ': tiêu đề', 'text', $s[0] );
+			$fields[ 'tmdt_trust' . $n . '_text' ]  = array( 'Vì sao an toàn, mục ' . $n . ': mô tả', 'textarea', $s[1] );
+		}
+
+		$fields['tmdt_cta_title']  = array( 'Dải kêu gọi Provider: tiêu đề', 'text', 'Kiếm kim cương từ điều bạn giỏi' );
+		$fields['tmdt_cta_text']   = array( 'Dải kêu gọi Provider: mô tả', 'textarea', 'Đăng ký làm Provider, được duyệt rồi mở hồ sơ cho thuê ngay trên nền tảng.' );
+		$fields['tmdt_earn1_text'] = array( 'Dải kêu gọi: dòng về Partner', 'text', 'Chơi cùng, giao lưu và kiếm kim cương theo giờ.' );
+		$fields['tmdt_earn2_text'] = array( 'Dải kêu gọi: dòng về Coach', 'text', 'Dạy game cho người chơi, thu nhập theo từng buổi.' );
+		$fields['tmdt_earn3_text'] = array( 'Dải kêu gọi: dòng về Editor', 'text', 'Dựng highlight, nhận khách và tự thỏa thuận giá dựng.' );
+
+		return $fields;
+	}
+}
+
 if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 	/**
 	 * Giá trị mặc định của các tùy chọn.
@@ -14,13 +68,15 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 	 * @return array
 	 */
 	function tmdt_customizer_defaults() {
-		return array(
+		return array_merge(
+			wp_list_pluck( tmdt_home_fields(), 2 ),
+			array(
 			'tmdt_brand'       => 'GGStudio',
-			'tmdt_hero_line1'  => 'Thuê người chơi cùng.',
+			'tmdt_hero_line1'  => 'Chơi cùng, học hỏi, dựng clip.',
 			'tmdt_hero_line2'  => 'Nhắn tin trước, trả tiền sau.',
-			'tmdt_hero_lead'   => 'Partner để chơi cùng, Coach để giỏi lên, Editor để dựng clip. Một tài khoản và một ví kim cương cho cả ba.',
+			'tmdt_hero_lead'   => 'Thuê Partner chơi cùng, Coach chỉ ra lỗi từng trận, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ.',
 			// Dòng chữ nhỏ trên tiêu đề banner.
-			'tmdt_hero_kicker' => 'Nền tảng dịch vụ game số 1 Việt Nam',
+			'tmdt_hero_kicker' => 'Partner · Coach · Editor trong một nền tảng',
 			// Hộp khuyến mãi cuối cột game bên trái (để trống tiêu đề thì ẩn hộp).
 			'tmdt_promo_title' => 'Quà chào đón thành viên',
 			'tmdt_promo_text'  => 'Nạp lần đầu tặng thêm 20% kim cương.',
@@ -43,6 +99,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			'tmdt_social_facebook' => '',
 			'tmdt_social_tiktok'   => '',
 			'tmdt_social_youtube'  => '',
+			)
 		);
 	}
 }
@@ -99,6 +156,34 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_social_tiktok'   => array( __( 'Chân trang: link TikTok', 'woodmart-child' ), 'url', 'esc_url_raw' ),
 			'tmdt_social_youtube'  => array( __( 'Chân trang: link YouTube', 'woodmart-child' ), 'url', 'esc_url_raw' ),
 		);
+
+		$wp_customize->add_section(
+			'tmdt_home',
+			array(
+				'title'       => __( 'GGStudio: nội dung trang chủ', 'woodmart-child' ),
+				'description' => __( 'Chữ của 3 ô dịch vụ, Cách hoạt động, Vì sao an toàn và dải kêu gọi Provider.', 'woodmart-child' ),
+				'priority'    => 21,
+			)
+		);
+
+		foreach ( tmdt_home_fields() as $key => $field ) {
+			$wp_customize->add_setting(
+				$key,
+				array(
+					'default'           => $field[2],
+					'sanitize_callback' => 'textarea' === $field[1] ? 'sanitize_textarea_field' : 'sanitize_text_field',
+				)
+			);
+
+			$wp_customize->add_control(
+				$key,
+				array(
+					'label'   => $field[0],
+					'section' => 'tmdt_home',
+					'type'    => $field[1],
+				)
+			);
+		}
 
 		foreach ( $controls as $key => $control ) {
 			$wp_customize->add_setting(

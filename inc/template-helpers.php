@@ -604,3 +604,68 @@ if ( ! function_exists( 'tmdt_site_stats' ) ) {
 		);
 	}
 }
+
+if ( ! function_exists( 'tmdt_service_stats' ) ) {
+	/**
+	 * Số liệu từng dịch vụ cho 3 ô "dịch vụ" ở trang chủ: số người, số người online, giá từ (Partner, Coach)
+	 * hoặc phí kết nối (Editor). Tính từ dữ liệu trong admin và Tùy biến.
+	 *
+	 * @return array partner|coach|editor => [ count, online, from, verified ]
+	 */
+	function tmdt_service_stats() {
+		$out = array();
+
+		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
+			$list   = tmdt_get_providers( $type );
+			$prices = array_filter( wp_list_pluck( $list, 'price' ) );
+
+			$out[ $type ] = array(
+				'count'    => count( $list ),
+				'online'   => count(
+					array_filter(
+						$list,
+						function ( $p ) {
+							return $p['online'];
+						}
+					)
+				),
+				'from'     => 'editor' === $type ? tmdt_editor_connect_fee() : ( $prices ? min( $prices ) : 0 ),
+				'verified' => count(
+					array_filter(
+						$list,
+						function ( $p ) {
+							return $p['verified'];
+						}
+					)
+				),
+			);
+		}
+
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_home_ranking' ) ) {
+	/**
+	 * Top 3 mỗi dịch vụ cho khối "Bảng xếp hạng tháng" ở trang chủ: cả 3 dịch vụ cùng xếp theo số đánh giá.
+	 *
+	 * @return array partner|coach|editor => [ [ provider, metric ] ]
+	 */
+	function tmdt_home_ranking() {
+		$out = array();
+
+		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
+			$out[ $type ] = array();
+
+			foreach ( tmdt_get_providers( $type, array( 'sort' => 'reviews', 'limit' => 3 ) ) as $p ) {
+				$out[ $type ][] = array(
+					'provider' => $p,
+					/* translators: %s: số đánh giá */
+					'metric'   => esc_html( sprintf( __( '%s đánh giá', 'woodmart-child' ), number_format_i18n( $p['reviews'] ) ) ),
+				);
+			}
+		}
+
+		return $out;
+	}
+}

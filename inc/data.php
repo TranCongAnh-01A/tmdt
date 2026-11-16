@@ -73,6 +73,17 @@ if ( ! function_exists( 'tmdt_format_provider' ) ) {
 			'game'       => $game ? $game->slug : '',
 			'game_name'  => $game ? $game->name : '',
 			'game_names' => ( ! is_wp_error( $games ) && $games ) ? wp_list_pluck( $games, 'name' ) : array(),
+			// Mọi game Provider nhận: [ [ slug, name, short ] ]. Một Provider có thể nhận nhiều game.
+			'games'      => ( ! is_wp_error( $games ) && $games ) ? array_map(
+				function ( $t ) use ( $all ) {
+					return array(
+						'slug'  => $t->slug,
+						'name'  => $t->name,
+						'short' => isset( $all[ $t->slug ] ) ? $all[ $t->slug ]['short'] : strtoupper( $t->slug ),
+					);
+				},
+				$games
+			) : array(),
 			'game_short' => ( $game && isset( $all[ $game->slug ] ) ) ? $all[ $game->slug ]['short'] : '',
 			'rank'       => (string) get_post_meta( $id, '_tmdt_rank', true ),
 			'role'       => (string) get_post_meta( $id, '_tmdt_role', true ),

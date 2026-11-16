@@ -82,7 +82,7 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | # | Trang | Trạng thái | Ngày | Ghi chú |
 |---|---|---|---|---|
 | 0 | Nền tảng | Gần xong | 16/11 | Đổi tên GGStudio, nạp ảnh/icon; header, footer, logo, thẻ Provider, cột game làm lại theo mẫu của người dùng; chưa chỉnh riêng nút, chip, ô nhập |
-| 1 | Trang chủ | Xong | 16/11 | Áp mẫu `Downloads/giao diện/code.html`: banner tối + số liệu + ảnh nổi bật, Nổi bật (lọc Coach/Partner), Editor & Highlight, Được thuê nhiều nhất; bỏ khối Mới tham gia |
+| 1 | Trang chủ | Xong | 16/11 | Áp mẫu người dùng; sau đó thành trang tổng hợp 3 dịch vụ (3 ô dịch vụ, cách hoạt động, xếp hạng tháng, vì sao an toàn, kêu gọi Provider) |
 | 2 | Thuê Partner | Chưa làm | | |
 | 3 | Thuê Coach | Chưa làm | | |
 | 4 | Highlight | Chưa làm | | |

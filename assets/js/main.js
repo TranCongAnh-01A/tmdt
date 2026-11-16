@@ -73,6 +73,25 @@
 		box.classList.add('is-ready');
 	});
 
+	/* Thẻ bên phải banner: xoay vòng Partner / Coach / Editor, dừng khi rê chuột hoặc khi người dùng chọn giảm chuyển động. */
+	$$('[data-rotator]').forEach(function (box) {
+		var items = $$('[data-rotator-item]', box);
+		if (items.length < 2) { return; }
+		box.classList.add('is-ready');
+		var i = 0;
+		var paused = false;
+		var show = function (n) {
+			i = n % items.length;
+			items.forEach(function (el, k) { el.classList.toggle('is-active', k === i); });
+		};
+		box.addEventListener('mouseenter', function () { paused = true; });
+		box.addEventListener('mouseleave', function () { paused = false; });
+		box.addEventListener('focusin', function () { paused = true; });
+		box.addEventListener('focusout', function () { paused = false; });
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+		window.setInterval(function () { if (!paused && !document.hidden) { show(i + 1); } }, 4500);
+	});
+
 	/* Hộp trò chuyện */
 	var chat = $('[data-chat]');
 	if (chat) {

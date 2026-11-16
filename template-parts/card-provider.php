@@ -2,7 +2,7 @@
 /**
  * Thẻ Provider. Ba kiểu:
  * - '' (mặc định): thẻ gọn, ảnh 4:5, tên + giá, mô tả 1 dòng, nút thuê + nhắn tin (trang chủ, trang danh sách).
- * - 'feature': thẻ lớn ở khối "Nổi bật" trang chủ: nhãn, rank, mô tả 2 dòng, chip game, nút thuê.
+ * - 'feature': thẻ lớn ở khối "Nổi bật" trang chủ: ảnh, tên, giá, mô tả 2 dòng, chip các game Provider nhận, nút thuê.
  * - 'editor': thẻ vuông cho Editor ở khối "Editor & Highlight".
  *
  * $args: provider (mảng từ tmdt_format_provider), variant ('' | 'feature' | 'editor'), groups (data-groups cho bộ lọc).
@@ -37,27 +37,11 @@ $tmdt_dot   = $tmdt_p['online'] ? '<span class="tmdt-dot" title="' . esc_attr__(
 $tmdt_star  = $tmdt_p['reviews'] ? '<span class="tmdt-card__rating">' . tmdt_icon( 'star', 12 ) . esc_html( number_format_i18n( $tmdt_p['rating'], 2 ) ) . ' <small>(' . esc_html( number_format_i18n( $tmdt_p['reviews'] ) ) . ')</small></span>' : '';
 
 if ( 'feature' === $tmdt_variant ) :
-	$tmdt_badge = array(
-		'partner' => __( 'Partner VIP', 'woodmart-child' ),
-		'coach'   => $tmdt_p['verified'] ? __( 'Coach đã xác minh', 'woodmart-child' ) : __( 'Coach', 'woodmart-child' ),
-		'editor'  => __( 'Editor', 'woodmart-child' ),
-	);
-	$tmdt_chips = array_slice( $tmdt_p['game_names'], 0, 2 );
-	if ( $tmdt_editor ) {
-		$tmdt_chips = array_merge( $tmdt_chips, array_slice( $tmdt_p['styles'], 0, 2 ) );
-	} elseif ( $tmdt_p['role'] ) {
-		$tmdt_chips[] = $tmdt_p['role'];
-	}
+	$tmdt_chips = $tmdt_p['game_names'];
 	?>
 	<article class="tmdt-fcard tmdt-fcard--<?php echo esc_attr( $tmdt_type ); ?>"<?php echo isset( $args['groups'] ) ? ' data-groups="' . esc_attr( $args['groups'] ) . '"' : ''; ?>>
 		<a class="tmdt-fcard__media" href="<?php echo esc_url( $tmdt_p['url'] ); ?>" tabindex="-1" aria-hidden="true">
 			<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span class="tmdt-fcard__badges">
-				<span class="tmdt-badge tmdt-badge--<?php echo esc_attr( $tmdt_type ); ?>"><?php echo esc_html( isset( $tmdt_badge[ $tmdt_type ] ) ? $tmdt_badge[ $tmdt_type ] : '' ); ?></span>
-				<?php if ( $tmdt_p['rank'] ) : ?>
-					<span class="tmdt-badge tmdt-badge--dark"><?php echo tmdt_icon( 'trophy', 11 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_p['rank'] ); ?></span>
-				<?php endif; ?>
-			</span>
 			<?php echo $tmdt_dot . $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 		<div class="tmdt-fcard__body">
@@ -109,8 +93,15 @@ else :
 		<a class="tmdt-card__media" href="<?php echo esc_url( $tmdt_p['url'] ); ?>" tabindex="-1" aria-hidden="true">
 			<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span class="tmdt-card__type"><?php echo esc_html( tmdt_service_label( $tmdt_type ) ); ?></span>
-			<?php if ( $tmdt_p['game'] ) : ?>
-				<span class="tmdt-card__game" title="<?php echo esc_attr( implode( ', ', $tmdt_p['game_names'] ) ); ?>"><?php echo tmdt_game_tile( $tmdt_p['game'], $tmdt_p['game_short'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+			<?php if ( $tmdt_p['games'] ) : ?>
+				<span class="tmdt-card__game" title="<?php echo esc_attr( implode( ', ', $tmdt_p['game_names'] ) ); ?>">
+					<?php foreach ( array_slice( $tmdt_p['games'], 0, 3 ) as $tmdt_g ) : ?>
+						<?php echo tmdt_game_tile( $tmdt_g['slug'], $tmdt_g['short'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endforeach; ?>
+					<?php if ( count( $tmdt_p['games'] ) > 3 ) : ?>
+						<span class="tmdt-gtile tmdt-gtile--more">+<?php echo (int) ( count( $tmdt_p['games'] ) - 3 ); ?></span>
+					<?php endif; ?>
+				</span>
 			<?php endif; ?>
 			<?php echo $tmdt_dot . $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>

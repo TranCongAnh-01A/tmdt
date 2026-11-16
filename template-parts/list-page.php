@@ -1,8 +1,8 @@
 <?php
 /**
  * Trang danh sách Provider của một dịch vụ.
- * - Partner: không lọc theo game (2 người tự trao đổi game khi nhắn tin), lưới rộng 5 cột.
- * - Coach, Editor: cột chọn game bên trái giống trang chủ; Editor có thêm lọc phong cách dựng.
+ * - Partner, Coach, Editor: cột chọn game bên trái giống trang chủ (Provider nhận nhiều game thì hiện ở mọi game của họ);
+ *   Editor có thêm lọc phong cách dựng.
  *
  * $args: type (partner | coach | editor).
  *
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- bộ lọc chỉ đọc qua GET.
 $tmdt_type   = $args['type'];
 $tmdt_base   = get_permalink();
-$tmdt_game   = isset( $_GET['game'] ) && 'partner' !== $tmdt_type ? sanitize_title( wp_unslash( $_GET['game'] ) ) : '';
+$tmdt_game   = isset( $_GET['game'] ) ? sanitize_title( wp_unslash( $_GET['game'] ) ) : '';
 $tmdt_search = isset( $_GET['tim'] ) ? sanitize_text_field( wp_unslash( $_GET['tim'] ) ) : '';
 $tmdt_online = ! empty( $_GET['online'] );
 $tmdt_sort   = isset( $_GET['sap-xep'] ) ? sanitize_key( wp_unslash( $_GET['sap-xep'] ) ) : '';
@@ -69,11 +69,7 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 }
 ?>
 <div class="tmdt-listpage tmdt-listpage--<?php echo esc_attr( $tmdt_type ); ?>">
-	<?php
-	if ( 'partner' !== $tmdt_type ) {
-		get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game ) );
-	}
-	?>
+	<?php get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game ) ); ?>
 
 	<div class="tmdt-listpage__main">
 		<header class="tmdt-listhead">
@@ -124,7 +120,7 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 		</nav>
 
 		<?php if ( $tmdt_list ) : ?>
-			<div class="tmdt-grid <?php echo 'partner' === $tmdt_type ? 'tmdt-grid--5' : 'tmdt-grid--4'; ?>">
+			<div class="tmdt-grid tmdt-grid--4">
 				<?php
 				foreach ( $tmdt_list as $tmdt_p ) {
 					get_template_part( 'template-parts/card-provider', null, array( 'provider' => $tmdt_p ) );
