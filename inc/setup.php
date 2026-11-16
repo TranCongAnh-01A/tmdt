@@ -1,6 +1,6 @@
 <?php
 /**
- * Thiết lập chung cho child theme: ngôn ngữ, theme support, menu, kích thước ảnh.
+ * Thiết lập chung cho child theme: ngôn ngữ, vị trí menu.
  *
  * @package woodmart-child
  */
@@ -15,15 +15,56 @@ if ( ! function_exists( 'tmdt_setup' ) ) {
 		// Nạp file dịch của child theme (woodmart-child/languages/).
 		load_child_theme_textdomain( 'woodmart-child', get_stylesheet_directory() . '/languages' );
 
-		// Đăng ký thêm vị trí menu riêng nếu cần (Woodmart đã có sẵn main-menu, mobile-menu...).
-		// register_nav_menus(
-		// 	array(
-		// 		'tmdt-footer-menu' => __( 'Menu chân trang (TMDT)', 'woodmart-child' ),
-		// 	)
-		// );
+		add_theme_support( 'post-thumbnails' );
 
-		// Thêm kích thước ảnh riêng nếu cần.
-		// add_image_size( 'tmdt-card', 600, 400, true );
+		// Vị trí menu: gán menu trong Giao diện → Thiết lập Menu.
+		register_nav_menus(
+			array(
+				'tmdt-primary'  => __( 'DuoHub: Menu chính (header)', 'woodmart-child' ),
+				'tmdt-footer-1' => __( 'DuoHub: Chân trang, cột 1', 'woodmart-child' ),
+				'tmdt-footer-2' => __( 'DuoHub: Chân trang, cột 2', 'woodmart-child' ),
+				'tmdt-account'  => __( 'DuoHub: Menu tài khoản (cột trái + menu avatar)', 'woodmart-child' ),
+			)
+		);
 	}
 }
 add_action( 'after_setup_theme', 'tmdt_setup', 20 );
+
+if ( ! function_exists( 'tmdt_menu' ) ) {
+	/**
+	 * Lấy menu đã gán vào một vị trí.
+	 *
+	 * @param string $location Tên vị trí menu.
+	 * @return array [ 'name' => tên menu, 'items' => [ [ 'title', 'url', 'current' ] ] ]; rỗng nếu chưa gán menu.
+	 */
+	function tmdt_menu( $location ) {
+		$locations = get_nav_menu_locations();
+
+		if ( empty( $locations[ $location ] ) ) {
+			return array();
+		}
+
+		$menu  = wp_get_nav_menu_object( $locations[ $location ] );
+		$items = $menu ? wp_get_nav_menu_items( $menu->term_id ) : false;
+
+		if ( ! $menu || ! $items ) {
+			return array();
+		}
+
+		$current = get_queried_object_id();
+		$out     = array();
+
+		foreach ( $items as $item ) {
+			$out[] = array(
+				'title'   => $item->title,
+				'url'     => $item->url,
+				'current' => 'post_type' === $item->type && (int) $item->object_id === (int) $current && is_singular(),
+			);
+		}
+
+		return array(
+			'name'  => $menu->name,
+			'items' => $out,
+		);
+	}
+}

@@ -1,0 +1,509 @@
+<?php
+/**
+ * Hàm hỗ trợ cho các template giao diện DuoHub (giao diện v2, bố cục tham khảo PlayDuo).
+ *
+ * @package woodmart-child
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+if ( ! function_exists( 'tmdt_brand_name' ) ) {
+	/**
+	 * Tên thương hiệu. Sửa trong Giao diện → Tùy biến → DuoHub.
+	 *
+	 * @return string
+	 */
+	function tmdt_brand_name() {
+		return (string) tmdt_option( 'tmdt_brand' );
+	}
+}
+
+if ( ! function_exists( 'tmdt_is_app_page' ) ) {
+	/**
+	 * Trang hiện tại có dùng giao diện DuoHub không: trang chủ, hồ sơ Provider
+	 * và mọi Trang gán template trong page-templates/.
+	 *
+	 * @return bool
+	 */
+	function tmdt_is_app_page() {
+		if ( is_front_page() || is_singular( 'tmdt_provider' ) ) {
+			return true;
+		}
+
+		return is_page() && 0 === strpos( (string) get_page_template_slug(), 'page-templates/template-' );
+	}
+}
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		if ( tmdt_is_app_page() ) {
+			$classes[] = 'tmdt-app';
+		}
+		return $classes;
+	}
+);
+
+if ( ! function_exists( 'tmdt_url' ) ) {
+	/**
+	 * Đường dẫn tới một màn hình: tìm Trang trong admin theo đường dẫn tĩnh (slug).
+	 * Đổi slug của trang trong admin thì sửa bảng dưới đây cho khớp.
+	 *
+	 * @param string $screen Tên màn hình.
+	 * @return string
+	 */
+	function tmdt_url( $screen ) {
+		static $cache = array();
+
+		$slugs = array(
+			'partners'       => 'thue-partner',
+			'coaches'        => 'thue-coach',
+			'editors'        => 'highlight',
+			'ranking'        => 'bang-xep-hang',
+			'topup'          => 'nap-kim-cuong',
+			'wallet'         => 'vi',
+			'wallet_history' => 'lich-su-vi',
+			'chat'           => 'tin-nhan',
+			'login'          => 'dang-nhap',
+			'register'       => 'dang-ky',
+			'apply'          => 'dang-ky-provider',
+			'dashboard'      => 'kenh-provider',
+			'orders'         => 'don-cua-toi',
+			'profile'        => 'thong-tin-ca-nhan',
+			'following'      => 'theo-doi',
+			'support'        => 'ho-tro',
+			'terms'          => 'dieu-khoan',
+			'privacy'        => 'chinh-sach-bao-mat',
+			'rules'          => 'quy-tac-cong-dong',
+		);
+
+		if ( ! isset( $slugs[ $screen ] ) ) {
+			return home_url( '/' );
+		}
+
+		if ( ! isset( $cache[ $screen ] ) ) {
+			$page             = get_page_by_path( $slugs[ $screen ] );
+			$cache[ $screen ] = $page ? get_permalink( $page ) : home_url( '/' . $slugs[ $screen ] . '/' );
+		}
+
+		return $cache[ $screen ];
+	}
+}
+
+if ( ! function_exists( 'tmdt_icon' ) ) {
+	/**
+	 * Icon SVG nét (24x24).
+	 *
+	 * @param string $name Tên icon.
+	 * @param int    $size Kích thước px.
+	 * @return string
+	 */
+	function tmdt_icon( $name, $size = 20 ) {
+		$paths = array(
+			'home'     => '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+			'gem'      => '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6"/>',
+			'search'   => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+			'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
+			'star'     => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+			'message'  => '<path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+			'shield'   => '<path d="M12 3 4 6v6c0 4.5 3.2 7.9 8 9 4.8-1.1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+			'users'    => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/>',
+			'user'     => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+			'target'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+			'film'     => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>',
+			'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+			'trophy'   => '<path d="M8 4h8v6a4 4 0 0 1-8 0z"/><path d="M8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6"/>',
+			'wallet'   => '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.5h.5"/>',
+			'plus'     => '<path d="M12 5v14M5 12h14"/>',
+			'heart'    => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+			'list'     => '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+			'receipt'  => '<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+			'game'     => '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/>',
+			'history'  => '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+			'grid'     => '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+			'chevron'  => '<path d="m9 6 6 6-6 6"/>',
+			'chevleft' => '<path d="m15 6-6 6 6 6"/>',
+			'caret'    => '<path d="m6 15 6-6 6 6"/>',
+			'send'     => '<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/>',
+			'image'    => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+			'smile'    => '<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+			'more'     => '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+			'filter'   => '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
+			'flame'    => '<path d="M12 21a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-3 3-5 5-5 8a7 7 0 0 0 7 7z"/>',
+			'monitor'  => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+			'phone'    => '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+			'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+			'mic'      => '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+			'logout'   => '<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+			'settings' => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+			'check'    => '<path d="m5 12 5 5 9-10"/>',
+			'coin'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/>',
+		);
+
+		if ( ! isset( $paths[ $name ] ) ) {
+			return '';
+		}
+
+		$size = absint( $size );
+
+		return '<svg class="tmdt-icon tmdt-icon--' . esc_attr( $name ) . '" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+	}
+}
+
+if ( ! function_exists( 'tmdt_initials' ) ) {
+	/**
+	 * 1-2 chữ cái đầu của tên (avatar thay thế khi chưa có ảnh).
+	 *
+	 * @param string $name Tên.
+	 * @return string
+	 */
+	function tmdt_initials( $name ) {
+		$words = array_slice( array_filter( preg_split( '/\s+/u', trim( $name ) ) ), -2 );
+		$out   = '';
+
+		foreach ( $words as $word ) {
+			$out .= mb_strtoupper( mb_substr( $word, 0, 1 ) );
+		}
+
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_photo' ) ) {
+	/**
+	 * Ảnh của Provider trong một khung.
+	 * Ảnh có meta _tmdt_focus (ảnh minh họa toàn thân) được phóng to và căn theo khuôn mặt;
+	 * ảnh thường thì cắt vừa khung; chưa có ảnh thì hiện chữ cái đầu.
+	 *
+	 * @param array  $provider Dữ liệu Provider (cần name, thumb_id).
+	 * @param string $class    Class của khung: tmdt-photo--card | tmdt-photo--wide | tmdt-avatar ...
+	 * @param bool   $decor    true nếu tên đã hiện ngay cạnh ảnh.
+	 * @return string
+	 */
+	function tmdt_photo( $provider, $class = 'tmdt-avatar', $decor = true ) {
+		$thumb_id = isset( $provider['thumb_id'] ) ? (int) $provider['thumb_id'] : 0;
+		$src      = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'large' ) : '';
+
+		if ( ! $src ) {
+			return '<span class="tmdt-photo tmdt-photo--empty ' . esc_attr( $class ) . '" aria-hidden="true">' . esc_html( tmdt_initials( $provider['name'] ) ) . '</span>';
+		}
+
+		/* translators: %s: tên Provider */
+		$alt   = $decor ? '' : sprintf( __( 'Ảnh của %s', 'woodmart-child' ), $provider['name'] );
+		$focus = get_post_meta( $thumb_id, '_tmdt_focus', true );
+		$style = '';
+
+		if ( is_array( $focus ) && isset( $focus['fx'], $focus['fy'] ) ) {
+			$style = sprintf(
+				'--fx: %d%%; --fy: %d%%; --z: %s',
+				$focus['fx'],
+				$focus['fy'],
+				isset( $focus['z'] ) ? (float) $focus['z'] : 1
+			);
+		} else {
+			$class .= ' tmdt-photo--cover';
+		}
+
+		return '<span class="tmdt-photo ' . esc_attr( $class ) . '" style="' . esc_attr( $style ) . '"><img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async"></span>';
+	}
+}
+
+if ( ! function_exists( 'tmdt_diamonds' ) ) {
+	/**
+	 * Số kim cương kèm icon.
+	 *
+	 * @param int $amount Số kim cương.
+	 * @param int $size   Kích thước icon.
+	 * @return string
+	 */
+	function tmdt_diamonds( $amount, $size = 16 ) {
+		return '<span class="tmdt-gem">' . tmdt_icon( 'gem', $size ) . '<span>' . esc_html( number_format_i18n( $amount ) ) . '</span></span>';
+	}
+}
+
+if ( ! function_exists( 'tmdt_service_label' ) ) {
+	/**
+	 * Tên hiển thị của loại dịch vụ.
+	 *
+	 * @param string $type partner | coach | editor.
+	 * @return string
+	 */
+	function tmdt_service_label( $type ) {
+		$labels = array(
+			'partner' => __( 'Partner', 'woodmart-child' ),
+			'coach'   => __( 'Coach', 'woodmart-child' ),
+			'editor'  => __( 'Editor', 'woodmart-child' ),
+		);
+
+		return isset( $labels[ $type ] ) ? $labels[ $type ] : $type;
+	}
+}
+
+if ( ! function_exists( 'tmdt_price_html' ) ) {
+	/**
+	 * Giá của Provider: Partner/Coach theo giờ, Editor theo phí kết nối.
+	 *
+	 * @param array $p Provider.
+	 * @return string
+	 */
+	function tmdt_price_html( $p ) {
+		if ( 'editor' === $p['type'] ) {
+			return tmdt_diamonds( tmdt_editor_connect_fee() ) . '<small>' . esc_html__( '/lần kết nối', 'woodmart-child' ) . '</small>';
+		}
+
+		return tmdt_diamonds( $p['price'] ) . '<small>' . esc_html__( '/giờ', 'woodmart-child' ) . '</small>';
+	}
+}
+
+if ( ! function_exists( 'tmdt_chat_url' ) ) {
+	/**
+	 * Đường dẫn mở cuộc trò chuyện với một Provider (trang Tin nhắn, ?voi=<slug>).
+	 *
+	 * @param array $provider Provider.
+	 * @return string
+	 */
+	function tmdt_chat_url( $provider ) {
+		$slug = isset( $provider['id'] ) ? get_post_field( 'post_name', $provider['id'] ) : '';
+		return $slug ? add_query_arg( 'voi', $slug, tmdt_url( 'chat' ) ) : tmdt_url( 'chat' );
+	}
+}
+
+if ( ! function_exists( 'tmdt_game_tile' ) ) {
+	/**
+	 * Ô vuông nhỏ đại diện cho game (chưa có logo game nên dùng tên viết tắt trên nền màu riêng).
+	 *
+	 * @param string $slug  Slug game.
+	 * @param string $short Tên viết tắt.
+	 * @return string
+	 */
+	function tmdt_game_tile( $slug, $short ) {
+		$hue = absint( crc32( $slug ) ) % 360;
+		return '<span class="tmdt-gtile" style="--gh: ' . (int) $hue . '" aria-hidden="true">' . esc_html( mb_substr( $short, 0, 4 ) ) . '</span>';
+	}
+}
+
+if ( ! function_exists( 'tmdt_game_groups' ) ) {
+	/**
+	 * Nhóm game cho cột trái: "Hot" (nhiều Provider nhất) + mỗi game cha (vd Game PC, Game Mobile)
+	 * trong Provider → Game. Game cha chỉ để nhóm, không gắn cho Provider.
+	 *
+	 * @return array [ [ 'title', 'icon', 'games' => [ slug => [ name, short ] ] ] ]
+	 */
+	function tmdt_game_groups() {
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'tmdt_game',
+				'hide_empty' => false,
+				'orderby'    => 'term_id',
+			)
+		);
+
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			return array();
+		}
+
+		$parents  = array();
+		$children = array();
+
+		foreach ( $terms as $term ) {
+			if ( $term->parent ) {
+				$children[ $term->parent ][] = $term;
+			}
+		}
+
+		foreach ( $terms as $term ) {
+			if ( ! $term->parent && isset( $children[ $term->term_id ] ) ) {
+				$parents[] = $term;
+			}
+		}
+
+		$leaf = array_filter(
+			$terms,
+			function ( $t ) use ( $children ) {
+				return ! isset( $children[ $t->term_id ] );
+			}
+		);
+
+		$pack = function ( $list ) {
+			$out = array();
+			foreach ( $list as $t ) {
+				$out[ $t->slug ] = array(
+					'name'  => $t->name,
+					'short' => '' !== trim( $t->description ) ? trim( $t->description ) : strtoupper( $t->slug ),
+				);
+			}
+			return $out;
+		};
+
+		$hot = $leaf;
+		usort(
+			$hot,
+			function ( $a, $b ) {
+				return $b->count <=> $a->count;
+			}
+		);
+
+		$groups = array(
+			array(
+				'title' => __( 'Hot', 'woodmart-child' ),
+				'icon'  => 'flame',
+				'games' => $pack( array_slice( $hot, 0, 6 ) ),
+			),
+		);
+
+		foreach ( $parents as $parent ) {
+			$groups[] = array(
+				'title' => $parent->name,
+				'icon'  => false !== stripos( $parent->slug, 'mobile' ) ? 'phone' : 'monitor',
+				'games' => $pack( $children[ $parent->term_id ] ),
+			);
+		}
+
+		if ( ! $parents ) {
+			$groups[] = array(
+				'title' => __( 'Tất cả game', 'woodmart-child' ),
+				'icon'  => 'grid',
+				'games' => $pack( $leaf ),
+			);
+		}
+
+		return $groups;
+	}
+}
+
+if ( ! function_exists( 'tmdt_menu_tree' ) ) {
+	/**
+	 * Menu có cấp cha/con (dùng cho Menu tài khoản). Mục cấp 1 là nhóm, mục cấp 2 là trang.
+	 *
+	 * @param string $location Vị trí menu.
+	 * @return array [ [ title, url, current, children => [ [ title, url, current ] ] ] ]
+	 */
+	function tmdt_menu_tree( $location ) {
+		$locations = get_nav_menu_locations();
+
+		if ( empty( $locations[ $location ] ) ) {
+			return array();
+		}
+
+		$items = wp_get_nav_menu_items( $locations[ $location ] );
+
+		if ( ! $items ) {
+			return array();
+		}
+
+		$current = is_singular() ? get_queried_object_id() : 0;
+		$tree    = array();
+
+		foreach ( $items as $item ) {
+			$node = array(
+				'title'    => $item->title,
+				'url'      => $item->url,
+				'current'  => 'post_type' === $item->type && (int) $item->object_id === (int) $current,
+				'children' => array(),
+			);
+
+			if ( ! $item->menu_item_parent ) {
+				$tree[ $item->ID ] = $node;
+			} elseif ( isset( $tree[ $item->menu_item_parent ] ) ) {
+				$tree[ $item->menu_item_parent ]['children'][] = $node;
+			}
+		}
+
+		return array_values( $tree );
+	}
+}
+
+if ( ! function_exists( 'tmdt_menu_icon' ) ) {
+	/**
+	 * Chọn icon cho một mục menu dựa vào đường dẫn (không bắt buộc, chỉ để trang trí).
+	 *
+	 * @param string $url Đường dẫn của mục menu.
+	 * @return string Tên icon.
+	 */
+	function tmdt_menu_icon( $url ) {
+		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+		$map  = array(
+			''                  => 'home',
+			'thue-partner'      => 'users',
+			'thue-coach'        => 'target',
+			'highlight'         => 'film',
+			'bang-xep-hang'     => 'trophy',
+			'kenh-provider'     => 'grid',
+			'thong-tin-ca-nhan' => 'user',
+			'theo-doi'          => 'heart',
+			'don-cua-toi'       => 'receipt',
+			'dang-ky-provider'  => 'game',
+			'vi'                => 'wallet',
+			'lich-su-vi'        => 'history',
+			'nap-kim-cuong'     => 'gem',
+			'tin-nhan'          => 'message',
+		);
+
+		return isset( $map[ $path ] ) ? $map[ $path ] : 'chevron';
+	}
+}
+
+if ( ! function_exists( 'tmdt_demo_gallery' ) ) {
+	/**
+	 * Ảnh minh họa cho phần "Ảnh" trên hồ sơ Provider: ảnh của Provider + các ảnh minh họa khác
+	 * trong Thư viện (ảnh do script tạo, có meta _tmdt_focus). Khi có chức năng thật, Provider tự tải ảnh lên.
+	 *
+	 * @param array $provider Provider.
+	 * @param int   $limit    Số ảnh tối đa.
+	 * @return array Danh sách ID ảnh.
+	 */
+	function tmdt_demo_gallery( $provider, $limit = 5 ) {
+		$ids = $provider['thumb_id'] ? array( (int) $provider['thumb_id'] ) : array();
+
+		$more = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => $limit + 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_tmdt_focus', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+			)
+		);
+
+		foreach ( $more as $id ) {
+			if ( ! in_array( (int) $id, $ids, true ) ) {
+				$ids[] = (int) $id;
+			}
+		}
+
+		return array_slice( $ids, 0, $limit );
+	}
+}
+
+if ( ! function_exists( 'tmdt_all_providers' ) ) {
+	/**
+	 * Provider của cả 3 dịch vụ, sắp xếp theo một tiêu chí.
+	 *
+	 * @param string $sort  rating | reviews | newest.
+	 * @param int    $limit Số lượng (0 = tất cả).
+	 * @return array
+	 */
+	function tmdt_all_providers( $sort = 'rating', $limit = 0 ) {
+		$list = array_merge( tmdt_get_providers( 'partner' ), tmdt_get_providers( 'coach' ), tmdt_get_providers( 'editor' ) );
+
+		$sorters = array(
+			'rating'  => function ( $a, $b ) {
+				return array( $b['rating'], $b['reviews'] ) <=> array( $a['rating'], $a['reviews'] );
+			},
+			'reviews' => function ( $a, $b ) {
+				return $b['reviews'] <=> $a['reviews'];
+			},
+			'newest'  => function ( $a, $b ) {
+				return $b['id'] <=> $a['id'];
+			},
+		);
+
+		if ( isset( $sorters[ $sort ] ) ) {
+			usort( $list, $sorters[ $sort ] );
+		}
+
+		return $limit > 0 ? array_slice( $list, 0, $limit ) : $list;
+	}
+}

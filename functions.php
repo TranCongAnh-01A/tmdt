@@ -13,6 +13,11 @@ define( 'TMDT_CHILD_DIR', get_stylesheet_directory() );
 define( 'TMDT_CHILD_URI', get_stylesheet_directory_uri() );
 
 require_once TMDT_CHILD_DIR . '/inc/setup.php';
+require_once TMDT_CHILD_DIR . '/inc/customizer.php';
+require_once TMDT_CHILD_DIR . '/inc/post-types.php';
+require_once TMDT_CHILD_DIR . '/inc/data.php';
+require_once TMDT_CHILD_DIR . '/inc/demo-data.php';
+require_once TMDT_CHILD_DIR . '/inc/template-helpers.php';
 require_once TMDT_CHILD_DIR . '/inc/enqueue.php';
 require_once TMDT_CHILD_DIR . '/inc/hooks.php';
 require_once TMDT_CHILD_DIR . '/inc/shortcodes.php';
