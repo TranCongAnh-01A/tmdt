@@ -84,7 +84,7 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | 0 | Nền tảng | Gần xong | 16/11 | Đổi tên GGStudio, nạp ảnh/icon; header, footer, logo, thẻ Provider, cột game làm lại theo mẫu của người dùng; chưa chỉnh riêng nút, chip, ô nhập |
 | 1 | Trang chủ | Xong | 16/11 | Áp mẫu người dùng; sau đó thành trang tổng hợp 3 dịch vụ (3 ô dịch vụ, cách hoạt động, xếp hạng tháng, vì sao an toàn, kêu gọi Provider) |
 | 2 | Thuê Partner | Xong | 16/11 | Sửa lỗi bố cục; dải đầu trang + ô phong cách; thẻ hiện phong cách; Xem thêm; bỏ nhóm HOT. Chưa làm: lọc giá/giới tính/đánh giá, hàng online |
-| 3 | Thuê Coach | Chưa làm | | |
+| 3 | Thuê Coach | Xong | 17/11 | Dải đầu trang màu Coach + 3 bước; thẻ ngang có rank, vị trí, dấu thẩm định; bỏ nhóm HOT; tab sắp xếp 2x2 trên mobile. Chưa làm: lọc vị trí/rank, Coach nổi bật theo game |
 | 4 | Highlight | Chưa làm | | |
 | 5 | Hồ sơ Provider | Chưa làm | | |
 | 6 | Tin nhắn | Chưa làm | | |

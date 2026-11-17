@@ -32,6 +32,7 @@
 | 12/11 | Giao diện v2 dựng theo bố cục ảnh chụp PlayDuo; màu gom ở `:root` | Người dùng gửi ảnh PlayDuo, muốn giống bố cục rồi tự đổi màu | Tự thiết kế lại theo impeccable |
 | 12/11 | Thêm menu "Tài khoản" (2 cấp) và game cha Game PC / Game Mobile | Cột trái khu tài khoản và cột game phải sửa được trong admin | Viết cứng danh sách trong PHP |
 | 12/11 | `docs/` theo cấu trúc mẫu của MCP `agents-mcp-server` | Thống nhất với công cụ người dùng đang dùng | `docs/README.md` tự đặt |
+| 17/11 | Coach có thêm hình thức chơi cùng người thuê kiểu tryhard để luyện (vừa chơi vừa chỉ, có nhận xét sau trận), ngoài xem lại trận / chỉ lỗi; vẫn không chơi hộ. Partner là chơi vui, giải trí | Người dùng yêu cầu. Mở rộng so với spec mục 4.3 (không sửa file spec) | Coach chỉ xem lại trận |
 
 ## Còn để ngỏ
 - Tên thương hiệu chính thức (đang tạm là GGStudio, đổi trong Tùy biến).

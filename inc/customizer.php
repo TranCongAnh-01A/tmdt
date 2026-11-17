@@ -18,8 +18,8 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 		$fields = array();
 
 		$services = array(
-			'partner' => array( 'Partner', 'Chơi cùng bạn', 'Rank, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Partner' ),
-			'coach'   => array( 'Coach', 'Dạy bạn giỏi lên', 'Rank được thẩm định. Coach chỉ ra lỗi từng trận và dạy tư duy để bạn tự leo.', 'Đặt lịch Coach' ),
+			'partner' => array( 'Partner', 'Chơi cùng bạn', 'Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Partner' ),
+			'coach'   => array( 'Coach', 'Dạy và chơi cùng bạn luyện', 'Rank được thẩm định. Coach xem lại trận chỉ lỗi, hoặc chơi cùng bạn kiểu tryhard để luyện, không chơi hộ.', 'Đặt lịch Coach' ),
 			'editor'  => array( 'Highlight', 'Dựng clip cho bạn', 'Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.', 'Xem Editor' ),
 		);
 		foreach ( $services as $key => $s ) {
@@ -42,7 +42,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 
 		$trust = array(
 			array( 'Provider được duyệt', 'Mỗi Provider qua bước xác minh danh tính, được quản trị viên duyệt và ký hợp đồng cộng tác trên nền tảng.' ),
-			array( 'Coach được thẩm định rank', 'Coach nộp minh chứng rank và được kiểm tra trước khi nhận khách, nên rank hiển thị là rank thật.' ),
+			array( 'Coach được thẩm định rank', 'Coach nộp minh chứng rank và được kiểm tra trước khi nhận khách, nên rank hiển thị là rank thật. Coach chơi cùng để bạn tự giỏi lên, không chơi hộ.' ),
 			array( 'Đánh giá từ người đã thuê', 'Chỉ người đã hoàn thành đơn mới được đánh giá, điểm số không thể mua hay tự chấm.' ),
 		);
 		foreach ( $trust as $i => $s ) {
@@ -54,7 +54,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 		$fields['tmdt_cta_title']  = array( 'Dải kêu gọi Provider: tiêu đề', 'text', 'Kiếm kim cương từ điều bạn giỏi' );
 		$fields['tmdt_cta_text']   = array( 'Dải kêu gọi Provider: mô tả', 'textarea', 'Đăng ký làm Provider, được duyệt rồi mở hồ sơ cho thuê ngay trên nền tảng.' );
 		$fields['tmdt_earn1_text'] = array( 'Dải kêu gọi: dòng về Partner', 'text', 'Chơi cùng, giao lưu và kiếm kim cương theo giờ.' );
-		$fields['tmdt_earn2_text'] = array( 'Dải kêu gọi: dòng về Coach', 'text', 'Dạy game cho người chơi, thu nhập theo từng buổi.' );
+		$fields['tmdt_earn2_text'] = array( 'Dải kêu gọi: dòng về Coach', 'text', 'Dạy game: xem lại trận hoặc chơi cùng luyện tryhard, thu nhập theo từng buổi.' );
 		$fields['tmdt_earn3_text'] = array( 'Dải kêu gọi: dòng về Editor', 'text', 'Dựng highlight, nhận khách và tự thỏa thuận giá dựng.' );
 
 		return $fields;
@@ -74,7 +74,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			'tmdt_brand'       => 'GGStudio',
 			'tmdt_hero_line1'  => 'Chơi cùng, học hỏi, dựng clip.',
 			'tmdt_hero_line2'  => 'Nhắn tin trước, trả tiền sau.',
-			'tmdt_hero_lead'   => 'Thuê Partner chơi cùng, Coach chỉ ra lỗi từng trận, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ.',
+			'tmdt_hero_lead'   => 'Thuê Partner chơi cùng cho vui, Coach xem lại trận hoặc chơi cùng để luyện tryhard, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ.',
 			// Dòng chữ nhỏ trên tiêu đề banner.
 			'tmdt_hero_kicker' => 'Partner · Coach · Editor trong một nền tảng',
 			// Hộp khuyến mãi cuối cột game bên trái (để trống tiêu đề thì ẩn hộp).
@@ -86,6 +86,15 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 				'tmdt_partner_title'  => 'Tìm bạn chơi cùng',
 				'tmdt_partner_lead'   => 'Chọn người hợp tính cách, nhắn tin làm quen rồi mới thuê. Có người vui vẻ, có người nghiêm túc kéo rank, có người chỉ cần ngồi nghe bạn kể chuyện.',
 				'tmdt_partner_styles' => 'Vui vẻ, Kéo rank, Tâm sự, Chỉ chơi',
+				'tmdt_coach_kicker'   => 'Học để tự leo rank',
+				'tmdt_coach_title'    => 'Lên rank bằng kỹ năng của chính bạn',
+				'tmdt_coach_lead'     => 'Coach không chơi hộ. Họ xem lại trận và chỉ lỗi, hoặc vào trận chơi cùng bạn theo kiểu tryhard để luyện, có nhận xét sau trận. Rank của Coach do Admin thẩm định.',
+				'tmdt_coach_step1_title' => 'Xem lại trận, chỉ lỗi',
+				'tmdt_coach_step1_text'  => 'Coach xem lại hoặc theo dõi trận của bạn, chỉ rõ chỗ sai về vị trí, nhịp độ và cách ra quyết định.',
+				'tmdt_coach_step2_title' => 'Chơi cùng, luyện tryhard',
+				'tmdt_coach_step2_text'  => 'Coach vào trận chơi cùng bạn, nghiêm túc và vừa chơi vừa chỉ. Không chơi vui như Partner, không chơi hộ.',
+				'tmdt_coach_step3_title' => 'Bài tập và tư duy',
+				'tmdt_coach_step3_text'  => 'Giao bài luyện riêng và cách nghĩ để bạn tự áp dụng.',
 				'tmdt_connect_fee' => 15,
 			// Bảng mệnh giá nạp (spec mục 4.5): mỗi dòng "số tiền VNĐ | số kim cương | bonus (có/để trống)".
 			'tmdt_packages'    => "20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
@@ -96,7 +105,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			// Tỷ giá quy đổi kim cương → VNĐ khi Provider rút (thấp hơn tỷ giá nạp; spec mục 13: chưa chốt).
 			'tmdt_payout_rate' => 230,
 			// Chân trang: đoạn giới thiệu ngắn dưới logo.
-			'tmdt_footer_text' => 'Nền tảng thuê Partner chơi cùng, Coach dạy game và Editor dựng highlight. Thanh toán bằng kim cương, nhắn tin trước khi thuê.',
+			'tmdt_footer_text' => 'Nền tảng thuê Partner chơi cùng, Coach dạy và chơi cùng để luyện, Editor dựng highlight. Thanh toán bằng kim cương, nhắn tin trước khi thuê.',
 			// Chân trang: dòng bản quyền (sau "© năm Tên thương hiệu.").
 			'tmdt_footer_note' => 'Mọi quyền được bảo lưu. Nhãn hiệu và hình ảnh game thuộc quyền sở hữu của các nhà phát hành tương ứng.',
 			// Mạng xã hội ở chân trang: để trống thì không hiện.
@@ -149,6 +158,15 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_partner_title'  => array( __( 'Thuê Partner: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_partner_lead'   => array( __( 'Thuê Partner: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_partner_styles' => array( __( 'Thuê Partner: các ô phong cách (cách nhau bằng dấu phẩy, khớp phong cách ghi ở Provider)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_kicker'   => array( __( 'Thuê Coach: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_title'    => array( __( 'Thuê Coach: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_lead'     => array( __( 'Thuê Coach: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_coach_step1_title' => array( __( 'Thuê Coach: bước 1, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_step1_text'  => array( __( 'Thuê Coach: bước 1, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_coach_step2_title' => array( __( 'Thuê Coach: bước 2, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_step2_text'  => array( __( 'Thuê Coach: bước 2, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_coach_step3_title' => array( __( 'Thuê Coach: bước 3, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_coach_step3_text'  => array( __( 'Thuê Coach: bước 3, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_title' => array( __( 'Hộp khuyến mãi (cột game): tiêu đề, để trống thì ẩn hộp', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_text'  => array( __( 'Hộp khuyến mãi: nội dung', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),

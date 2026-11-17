@@ -64,13 +64,16 @@ $tmdt_link = function ( $key, $value ) use ( $tmdt_keep, $tmdt_base ) {
 	return add_query_arg( $q, $tmdt_base );
 };
 
+// Partner và Coach có dải đầu trang riêng nên tiêu đề trang nhỏ lại (h2 khi đang lọc game).
+$tmdt_hero = in_array( $tmdt_type, array( 'partner', 'coach' ), true );
+
 $tmdt_title = get_the_title();
 if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 	$tmdt_title .= ' · ' . $tmdt_games[ $tmdt_game ]['name'];
 }
 ?>
 <div class="tmdt-listpage tmdt-listpage--<?php echo esc_attr( $tmdt_type ); ?>">
-	<?php get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game, 'no_hot' => 'partner' === $tmdt_type ) ); ?>
+	<?php get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game, 'no_hot' => $tmdt_hero ) ); ?>
 
 	<div class="tmdt-listpage__main">
 		<?php if ( 'partner' === $tmdt_type ) : ?>
@@ -81,11 +84,27 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 				<h1><?php echo esc_html( tmdt_option( 'tmdt_partner_title' ) ); ?></h1>
 				<p class="tmdt-phero__lead"><?php echo esc_html( tmdt_option( 'tmdt_partner_lead' ) ); ?></p>
 			</section>
+		<?php elseif ( 'coach' === $tmdt_type ) : ?>
+			<section class="tmdt-phero tmdt-phero--coach">
+				<?php if ( '' !== tmdt_option( 'tmdt_coach_kicker' ) ) : ?>
+					<p class="tmdt-phero__kicker"><?php echo esc_html( tmdt_option( 'tmdt_coach_kicker' ) ); ?></p>
+				<?php endif; ?>
+				<h1><?php echo esc_html( tmdt_option( 'tmdt_coach_title' ) ); ?></h1>
+				<p class="tmdt-phero__lead"><?php echo esc_html( tmdt_option( 'tmdt_coach_lead' ) ); ?></p>
+				<ol class="tmdt-phero__steps">
+					<?php for ( $tmdt_i = 1; $tmdt_i <= 3; $tmdt_i++ ) : ?>
+						<li>
+							<strong><?php echo esc_html( tmdt_option( 'tmdt_coach_step' . $tmdt_i . '_title' ) ); ?></strong>
+							<span><?php echo esc_html( tmdt_option( 'tmdt_coach_step' . $tmdt_i . '_text' ) ); ?></span>
+						</li>
+					<?php endfor; ?>
+				</ol>
+			</section>
 		<?php endif; ?>
 
-		<header class="tmdt-listhead<?php echo 'partner' === $tmdt_type ? ' tmdt-listhead--sub' : ''; ?>">
+		<header class="tmdt-listhead<?php echo $tmdt_hero ? ' tmdt-listhead--sub' : ''; ?>">
 			<div>
-				<?php if ( 'partner' !== $tmdt_type ) : ?>
+				<?php if ( ! $tmdt_hero ) : ?>
 					<h1><?php echo esc_html( $tmdt_title ); ?></h1>
 				<?php elseif ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) : ?>
 					<h2><?php echo esc_html( $tmdt_games[ $tmdt_game ]['name'] ); ?></h2>
@@ -142,10 +161,10 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 				$tmdt_shown = $tmdt_total;
 			}
 			?>
-			<div class="tmdt-grid tmdt-grid--<?php echo 'partner' === $tmdt_type ? 'feature' : '4'; ?>" id="danh-sach">
+			<div class="tmdt-grid tmdt-grid--<?php echo 'partner' === $tmdt_type ? 'feature' : ( 'coach' === $tmdt_type ? 'coach' : '4' ); ?>" id="danh-sach">
 				<?php
 				foreach ( $tmdt_list as $tmdt_p ) {
-					get_template_part( 'template-parts/card-provider', null, array( 'provider' => $tmdt_p, 'variant' => 'partner' === $tmdt_type ? 'feature' : '' ) );
+					get_template_part( 'template-parts/card-provider', null, array( 'provider' => $tmdt_p, 'variant' => 'partner' === $tmdt_type ? 'feature' : ( 'coach' === $tmdt_type ? 'coach' : '' ) ) );
 				}
 				?>
 			</div>

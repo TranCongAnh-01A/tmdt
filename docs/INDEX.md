@@ -35,6 +35,7 @@
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
 | `log/log_20261116.md` | 2026-11-16 | Lập lộ trình theo trang; nạp ảnh nhân vật, icon game; đổi tên GGStudio; làm lại header, footer, thẻ, trang chủ theo mẫu người dùng | [./log/log_20261116.md](./log/log_20261116.md) |
+| `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile | [./log/log_20261117.md](./log/log_20261117.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan
 `docs/` nằm trong repo git, tại `wp-content/themes/woodmart-child/docs/`. Các file `TEMPLATE_*` là mẫu trống để tạo tài liệu mới, giữ nguyên, không điền.
@@ -58,7 +59,8 @@ docs/
 │   ├── log_20261111.md
 │   ├── log_20261112.md
 │   ├── log_20261115.md
-│   └── log_20261116.md
+│   ├── log_20261116.md
+│   └── log_20261117.md
 ├── misc/                   # Tài liệu khác
 │   ├── TEMPLATE_file.md
 │   └── quyet_dinh_thiet_ke.md

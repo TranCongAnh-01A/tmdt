@@ -64,6 +64,46 @@ if ( 'feature' === $tmdt_variant ) :
 		</div>
 	</article>
 	<?php
+elseif ( 'coach' === $tmdt_variant ) :
+	// Thẻ ngang riêng cho trang Thuê Coach: ảnh bên trái; rank, vị trí sở trường, dấu thẩm định, game, giá bên phải.
+	?>
+	<article class="tmdt-ccard">
+		<a class="tmdt-ccard__media" href="<?php echo esc_url( $tmdt_p['url'] ); ?>" tabindex="-1" aria-hidden="true">
+			<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo $tmdt_dot; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</a>
+		<div class="tmdt-ccard__body">
+			<div class="tmdt-card__row">
+				<a class="tmdt-ccard__name" href="<?php echo esc_url( $tmdt_p['url'] ); ?>"><?php echo esc_html( $tmdt_p['name'] ); ?></a>
+				<?php echo $tmdt_price; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			</div>
+			<ul class="tmdt-ccard__tags">
+				<?php if ( $tmdt_p['rank'] ) : ?>
+					<li class="tmdt-ccard__rank"><?php echo tmdt_icon( 'trophy', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_p['rank'] ); ?></li>
+				<?php endif; ?>
+				<?php if ( $tmdt_p['role'] ) : ?>
+					<li><?php echo tmdt_icon( 'target', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_p['role'] ); ?></li>
+				<?php endif; ?>
+				<?php if ( $tmdt_p['verified'] ) : ?>
+					<li class="tmdt-ccard__verified"><?php echo tmdt_icon( 'shield', 12 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Đã thẩm định rank', 'woodmart-child' ); ?></li>
+				<?php endif; ?>
+			</ul>
+			<p class="tmdt-ccard__bio"><?php echo esc_html( $tmdt_p['bio'] ); ?></p>
+			<?php if ( $tmdt_p['game_names'] ) : ?>
+				<ul class="tmdt-fcard__chips">
+					<?php foreach ( $tmdt_p['game_names'] as $tmdt_chip ) : ?>
+						<li><?php echo esc_html( $tmdt_chip ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<div class="tmdt-ccard__foot">
+				<?php echo $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+			</div>
+		</div>
+	</article>
+	<?php
 elseif ( 'editor' === $tmdt_variant ) :
 	?>
 	<article class="tmdt-ecard">
