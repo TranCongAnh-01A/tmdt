@@ -159,28 +159,7 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 
 		$controls = array(
 			'tmdt_brand'       => array( __( 'Tên thương hiệu', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_partner_kicker' => array( __( 'Thuê Partner: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_partner_title'  => array( __( 'Thuê Partner: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_partner_lead'   => array( __( 'Thuê Partner: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_partner_styles' => array( __( 'Thuê Partner: các ô phong cách (cách nhau bằng dấu phẩy, khớp phong cách ghi ở Provider)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_kicker'   => array( __( 'Thuê Coach: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_title'    => array( __( 'Thuê Coach: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_lead'     => array( __( 'Thuê Coach: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_coach_step1_title' => array( __( 'Thuê Coach: bước 1, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_step1_text'  => array( __( 'Thuê Coach: bước 1, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_coach_step2_title' => array( __( 'Thuê Coach: bước 2, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_step2_text'  => array( __( 'Thuê Coach: bước 2, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_coach_step3_title' => array( __( 'Thuê Coach: bước 3, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_coach_step3_text'  => array( __( 'Thuê Coach: bước 3, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_editor_kicker'   => array( __( 'Dịch vụ Editor: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_editor_title'    => array( __( 'Dịch vụ Editor: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_editor_lead'     => array( __( 'Dịch vụ Editor: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_editor_step1_title' => array( __( 'Dịch vụ Editor: bước 1, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_editor_step1_text'  => array( __( 'Dịch vụ Editor: bước 1, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_editor_step2_title' => array( __( 'Dịch vụ Editor: bước 2, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_editor_step2_text'  => array( __( 'Dịch vụ Editor: bước 2, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_editor_step3_title' => array( __( 'Dịch vụ Editor: bước 3, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_editor_step3_text'  => array( __( 'Dịch vụ Editor: bước 3, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_title' => array( __( 'Hộp khuyến mãi (cột game): tiêu đề, để trống thì ẩn hộp', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_text'  => array( __( 'Hộp khuyến mãi: nội dung', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
@@ -198,6 +177,8 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_social_youtube'  => array( __( 'Chân trang: link YouTube', 'woodmart-child' ), 'url', 'esc_url_raw' ),
 		);
 
+		// Chữ dải đầu 3 trang thuê (dòng nhỏ, tiêu đề, mô tả, các bước Coach/Editor) đã chuyển vào khối
+		// "Trang thuê: Dải đầu trang" của từng Trang (17/11/2026); giá trị cũ giữ trong tmdt_customizer_defaults() làm mặc định.
 		// Chữ trang chủ (banner, 3 ô dịch vụ, Cách hoạt động, Vì sao an toàn, dải kêu gọi) đã chuyển vào các khối
 		// "Trang chủ: ..." của Trang "Trang chủ" (17/11/2026), không còn ô trong Tùy biến. tmdt_home_fields() chỉ giữ
 		// giá trị mặc định cho tools/seed-page-blocks.php và template-parts/auth.php.

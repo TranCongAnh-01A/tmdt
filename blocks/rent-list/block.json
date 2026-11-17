@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/rent-list",
+	"title": "Trang thuê: Danh sách Provider",
+	"category": "tmdt",
+	"icon": "id-alt",
+	"description": "Danh sách Provider của một dịch vụ kèm số người, sắp xếp, ô phong cách dựng (Editor) và nút Xem thêm (Partner). Lọc theo game, tìm, đang online qua đường dẫn như trước.",
+	"keywords": [ "danh sách", "provider", "thuê", "GGStudio" ],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"type": { "type": "string", "enum": [ "partner", "coach", "editor" ], "default": "partner" },
+		"showHeading": { "type": "boolean", "default": false },
+		"showSort": { "type": "boolean", "default": true },
+		"showStyles": { "type": "boolean", "default": true },
+		"perPage": { "type": "number", "default": 12 },
+		"empty": { "type": "string", "default": "Không có ai khớp bộ lọc này." }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"className": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

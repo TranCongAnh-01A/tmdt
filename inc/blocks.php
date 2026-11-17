@@ -185,6 +185,30 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 					array( 'tmdt/home-cta', array() ),
 				),
 			),
+			'partners' => array(
+				'title'  => __( 'Thuê Partner', 'woodmart-child' ),
+				'page'   => 'thue-partner',
+				'blocks' => array(
+					array( 'tmdt/rent-hero', array( 'type' => 'partner' ) ),
+					array( 'tmdt/rent-list', array( 'type' => 'partner' ) ),
+				),
+			),
+			'coaches'  => array(
+				'title'  => __( 'Thuê Coach', 'woodmart-child' ),
+				'page'   => 'thue-coach',
+				'blocks' => array(
+					array( 'tmdt/rent-hero', array( 'type' => 'coach' ) ),
+					array( 'tmdt/rent-list', array( 'type' => 'coach' ) ),
+				),
+			),
+			'editors'  => array(
+				'title'  => __( 'Dịch vụ Editor', 'woodmart-child' ),
+				'page'   => 'dich-vu-editor',
+				'blocks' => array(
+					array( 'tmdt/rent-hero', array( 'type' => 'editor' ) ),
+					array( 'tmdt/rent-list', array( 'type' => 'editor' ) ),
+				),
+			),
 			'ranking' => array(
 				'title'  => __( 'Bảng xếp hạng', 'woodmart-child' ),
 				'page'   => 'bang-xep-hang',

@@ -124,9 +124,10 @@ while ( have_posts() ) :
 							<small><?php esc_html_e( 'mỗi lần · mở chat 1 giờ', 'woodmart-child' ); ?></small>
 						</p>
 						<ol class="tmdt-booking__steps">
-							<?php for ( $tmdt_i = 1; $tmdt_i <= 3; $tmdt_i++ ) : ?>
-								<li><?php echo esc_html( tmdt_option( 'tmdt_editor_step' . $tmdt_i . '_title' ) ); ?></li>
-							<?php endfor; ?>
+							<?php // Các bước sửa ở Trang "Dịch vụ Editor" (khối Dải đầu trang), tmdt_rent_steps(). ?>
+							<?php foreach ( tmdt_rent_steps( 'editor' ) as $tmdt_step ) : ?>
+								<li><?php echo esc_html( $tmdt_step['title'] ); ?></li>
+							<?php endforeach; ?>
 						</ol>
 						<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></button>
 						<p class="tmdt-hint"><?php esc_html_e( 'Kết nối mở phiên chat 1 giờ để trao đổi yêu cầu dựng clip.', 'woodmart-child' ); ?></p>
@@ -135,13 +136,15 @@ while ( have_posts() ) :
 							<h2 class="tmdt-panel__title"><?php esc_html_e( 'Hình thức', 'woodmart-child' ); ?></h2>
 							<?php // Dạng tích chọn (radio): mỗi lựa chọn một dòng gọn, mô tả dài nằm ở trang Thuê Coach và trong title khi rê chuột. ?>
 							<div class="tmdt-modepick" role="radiogroup" aria-label="<?php esc_attr_e( 'Chọn hình thức', 'woodmart-child' ); ?>">
-								<?php for ( $tmdt_i = 1; $tmdt_i <= 2; $tmdt_i++ ) : ?>
-									<label class="tmdt-modepick__item" title="<?php echo esc_attr( tmdt_option( 'tmdt_coach_step' . $tmdt_i . '_text' ) ); ?>">
+								<?php // 2 bước đầu ở Trang "Thuê Coach" (khối Dải đầu trang) là 2 hình thức, tmdt_rent_steps(). ?>
+								<?php foreach ( array_slice( tmdt_rent_steps( 'coach' ), 0, 2 ) as $tmdt_k => $tmdt_step ) : ?>
+									<?php $tmdt_i = $tmdt_k + 1; ?>
+									<label class="tmdt-modepick__item" title="<?php echo esc_attr( $tmdt_step['text'] ); ?>">
 										<input type="radio" name="hinh-thuc" value="<?php echo (int) $tmdt_i; ?>"<?php checked( 1, $tmdt_i ); ?>>
 										<span class="tmdt-modepick__tick" aria-hidden="true"><?php echo tmdt_icon( 'check', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-										<strong><?php echo esc_html( tmdt_option( 'tmdt_coach_step' . $tmdt_i . '_title' ) ); ?></strong>
+										<strong><?php echo esc_html( $tmdt_step['title'] ); ?></strong>
 									</label>
-								<?php endfor; ?>
+								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
 						<?php // Chỉ Coach chọn game (thuê theo game). Partner thuê tự do, game hai bên tự thỏa thuận qua chat. ?>

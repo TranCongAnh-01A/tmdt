@@ -114,6 +114,16 @@ function tmdt_seed_attr_from_mods( $block, $attr, $source ) {
 	return $items;
 }
 
+/**
+ * Thuộc tính luôn ghi (kể cả khi Tùy biến chưa lưu gì), để cột phải trình soạn thảo hiện sẵn chữ:
+ * dải đầu 3 trang thuê lấy chữ đang hiển thị (tmdt_rent_hero_defaults(): Tùy biến hoặc mặc định).
+ */
+$tmdt_always = array(
+	'partners' => array( 0 => tmdt_rent_hero_defaults( 'partner' ) ),
+	'coaches'  => array( 0 => tmdt_rent_hero_defaults( 'coach' ) ),
+	'editors'  => array( 0 => tmdt_rent_hero_defaults( 'editor' ) ),
+);
+
 $tmdt_args   = array_slice( $argv, 1 );
 $tmdt_force  = in_array( '--force', $tmdt_args, true );
 $tmdt_only   = array_values( array_diff( $tmdt_args, array( '--force' ) ) );
@@ -144,6 +154,12 @@ foreach ( $tmdt_layout as $tmdt_key => $tmdt_def ) {
 					$tmdt_attrs[ $tmdt_pos ][ $tmdt_attr ] = $tmdt_value;
 				}
 			}
+		}
+	}
+
+	if ( isset( $tmdt_always[ $tmdt_key ] ) ) {
+		foreach ( $tmdt_always[ $tmdt_key ] as $tmdt_pos => $tmdt_values ) {
+			$tmdt_attrs[ $tmdt_pos ] = array_merge( isset( $tmdt_attrs[ $tmdt_pos ] ) ? $tmdt_attrs[ $tmdt_pos ] : array(), $tmdt_values );
 		}
 	}
 

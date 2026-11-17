@@ -832,6 +832,82 @@ if ( ! function_exists( 'tmdt_home_lists' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_rent_hero_defaults' ) ) {
+	/**
+	 * Chữ mặc định của dải đầu trang thuê (khối "Trang thuê: Dải đầu trang") theo dịch vụ.
+	 * Lấy từ giá trị cũ của Tùy biến (tmdt_option), dùng khi khối chưa đặt chữ riêng.
+	 *
+	 * @param string $type partner | coach | editor.
+	 * @return array kicker, title, lead, steps ([ [ 'title', 'text' ] ]; Partner không có bước).
+	 */
+	function tmdt_rent_hero_defaults( $type ) {
+		$type  = in_array( $type, array( 'partner', 'coach', 'editor' ), true ) ? $type : 'partner';
+		$steps = array();
+		if ( 'partner' !== $type ) {
+			for ( $i = 1; $i <= 3; $i++ ) {
+				$steps[] = array(
+					'title' => (string) tmdt_option( 'tmdt_' . $type . '_step' . $i . '_title' ),
+					'text'  => (string) tmdt_option( 'tmdt_' . $type . '_step' . $i . '_text' ),
+				);
+			}
+		}
+		return array(
+			'kicker' => (string) tmdt_option( 'tmdt_' . $type . '_kicker' ),
+			'title'  => (string) tmdt_option( 'tmdt_' . $type . '_title' ),
+			'lead'   => (string) tmdt_option( 'tmdt_' . $type . '_lead' ),
+			'steps'  => $steps,
+		);
+	}
+}
+
+if ( ! function_exists( 'tmdt_rent_steps' ) ) {
+	/**
+	 * Các bước của dịch vụ, đọc từ khối "Trang thuê: Dải đầu trang" trên trang thuê tương ứng
+	 * (Thuê Coach / Dịch vụ Editor), để sửa một chỗ thì hồ sơ Provider và popup thanh toán đổi theo:
+	 * 2 bước đầu của Coach là 2 hình thức (Đặt lịch), các bước của Editor hiện ở khung Kết nối.
+	 * Trang chưa có khối thì dùng tmdt_rent_hero_defaults().
+	 *
+	 * @param string $type coach | editor.
+	 * @return array [ [ 'title', 'text' ] ]
+	 */
+	function tmdt_rent_steps( $type ) {
+		static $cache = array();
+		if ( isset( $cache[ $type ] ) ) {
+			return $cache[ $type ];
+		}
+
+		$screens = array(
+			'partner' => 'partners',
+			'coach'   => 'coaches',
+			'editor'  => 'editors',
+		);
+		$steps   = null;
+		$page_id = isset( $screens[ $type ] ) ? url_to_postid( tmdt_url( $screens[ $type ] ) ) : 0;
+		$content = $page_id ? (string) get_post_field( 'post_content', $page_id ) : '';
+		if ( false !== strpos( $content, '<!-- wp:tmdt/rent-hero' ) ) {
+			foreach ( parse_blocks( $content ) as $block ) {
+				if ( 'tmdt/rent-hero' === $block['blockName'] && isset( $block['attrs']['steps'] ) && is_array( $block['attrs']['steps'] ) ) {
+					$steps = $block['attrs']['steps'];
+					break;
+				}
+			}
+		}
+		if ( null === $steps ) {
+			$steps = tmdt_rent_hero_defaults( $type )['steps'];
+		}
+
+		$cache[ $type ] = array();
+		foreach ( $steps as $step ) {
+			$step             = (array) $step;
+			$cache[ $type ][] = array(
+				'title' => isset( $step['title'] ) ? (string) $step['title'] : '',
+				'text'  => isset( $step['text'] ) ? (string) $step['text'] : '',
+			);
+		}
+		return $cache[ $type ];
+	}
+}
+
 if ( ! function_exists( 'tmdt_service_icon' ) ) {
 	/**
 	 * Icon của một dịch vụ.
@@ -880,8 +956,9 @@ if ( ! function_exists( 'tmdt_checkout_data' ) ) {
 				'topup'  => tmdt_url( 'topup' ),
 				'orders' => tmdt_url( 'orders' ),
 			),
-			'modes'   => array( tmdt_option( 'tmdt_coach_step1_title' ), tmdt_option( 'tmdt_coach_step2_title' ) ),
-			'steps'   => array( tmdt_option( 'tmdt_editor_step1_title' ), tmdt_option( 'tmdt_editor_step2_title' ), tmdt_option( 'tmdt_editor_step3_title' ) ),
+			// Hình thức Coach (2 bước đầu) và các bước Editor: sửa ở khối Dải đầu trang của trang thuê tương ứng.
+			'modes'   => wp_list_pluck( array_slice( tmdt_rent_steps( 'coach' ), 0, 2 ), 'title' ),
+			'steps'   => wp_list_pluck( tmdt_rent_steps( 'editor' ), 'title' ),
 			'i18n'    => array(
 				'partner'    => tmdt_service_label( 'partner' ),
 				'coach'      => tmdt_service_label( 'coach' ),
