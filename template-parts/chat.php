@@ -52,7 +52,11 @@ if ( 'drawer' === $tmdt_mode ) {
 
 $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 ngày' );
 ?>
-<section class="tmdt-chat tmdt-chat--<?php echo esc_attr( $tmdt_mode ); ?>" id="tmdt-chat" data-chat<?php echo 'drawer' === $tmdt_mode ? ' hidden' : ''; ?> aria-label="<?php esc_attr_e( 'Trò chuyện', 'woodmart-child' ); ?>">
+<?php
+// Trên điện thoại chỉ hiện danh sách hoặc một khung chat; .is-thread = đang mở khung chat (messages.js đổi).
+// Có người đang chat sẵn (hồ sơ Provider, ?voi=) thì mở thẳng khung chat của người đó.
+?>
+<section class="tmdt-chat tmdt-chat--<?php echo esc_attr( $tmdt_mode ); ?><?php echo $tmdt_active ? ' is-thread' : ''; ?>" id="tmdt-chat"<?php echo $tmdt_active ? ' data-chat-active="' . (int) $tmdt_active['id'] . '"' : ''; ?> data-chat<?php echo 'drawer' === $tmdt_mode ? ' hidden' : ''; ?> aria-label="<?php esc_attr_e( 'Trò chuyện', 'woodmart-child' ); ?>">
 	<div class="tmdt-chat__list">
 		<div class="tmdt-chat__listhead">
 			<?php if ( 'drawer' === $tmdt_mode ) : ?>
@@ -84,6 +88,10 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 	<?php foreach ( $tmdt_threads as $tmdt_i => $tmdt_c ) : ?>
 		<div class="tmdt-thread" role="tabpanel" data-thread="<?php echo (int) $tmdt_c['id']; ?>"<?php echo 0 === $tmdt_i ? '' : ' hidden'; ?>>
 			<header class="tmdt-thread__head">
+				<button class="tmdt-thread__back" type="button" data-chat-back>
+					<?php echo tmdt_icon( 'chevron', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<span class="screen-reader-text"><?php esc_html_e( 'Về danh sách tin nhắn', 'woodmart-child' ); ?></span>
+				</button>
 				<a href="<?php echo esc_url( $tmdt_c['url'] ); ?>" class="tmdt-thread__who">
 					<?php echo tmdt_photo( $tmdt_c, 'tmdt-avatar' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<strong><?php echo esc_html( $tmdt_c['name'] ); ?></strong>

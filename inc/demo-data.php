@@ -266,26 +266,35 @@ if ( ! function_exists( 'tmdt_demo_reviews' ) ) {
 
 if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 	/**
-	 * Bảng xếp hạng minh họa.
-	 * - spend (đại gia): người thuê chi nhiều kim cương nhất.
-	 * - earn (thu nhập): Provider nhận nhiều kim cương nhất, lấy từ danh sách Provider thật.
+	 * Bảng xếp hạng minh họa (spec 4.9: xếp hạng Partner / Coach / Editor theo tháng).
+	 * - spend (đại gia): người thuê chi nhiều kim cương nhất; stat = số đơn.
+	 * - partner / coach / editor: Provider thật của từng dịch vụ, nhận nhiều kim cương nhất.
+	 *   stat = số giờ chơi (Partner), số buổi (Coach), số lượt kết nối (Editor).
+	 *   Kim cương = stat × giá (Partner, Coach) hoặc stat × phí kết nối (Editor; phí dựng tính ngoài web).
+	 * Kỳ: week (tuần này), month (tháng này), last (tháng trước).
 	 *
-	 * @return array [ board => [ period => [ [ name, amount, provider|null ] ] ] ]
+	 * @return array [ board => [ period => [ [ name, amount, stat, provider|null ] ] ] ]
 	 */
 	function tmdt_demo_rankings() {
 		$users = array( 'Hứa Mộc', 'Gà Mờ Leo Rank', 'Minh An', 'NBKT', '52Hz', 'Rừng Xanh 2k3', 'Bé Mèo Ú', 'Tâm Sự Đêm Khuya', 'Đức Gaming', 'Đậu Hũ' );
-		$pros  = array_merge( tmdt_get_providers( 'partner' ), tmdt_get_providers( 'coach' ) );
 
 		$periods = array(
-			'today' => 1,
-			'week'  => 6.4,
-			'month' => 24.5,
+			'week'  => 1,
+			'month' => 3.6,
+			'last'  => 4.3,
 		);
 
-		$out = array(
-			'spend' => array(),
-			'earn'  => array(),
-		);
+		$sort = function ( $a, $b ) {
+			return array( $b['amount'], $b['stat'] ) <=> array( $a['amount'], $a['stat'] );
+		};
+
+		$out = array( 'spend' => array() );
+		$pro = array();
+		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
+			$out[ $type ] = array();
+			$pro[ $type ] = tmdt_get_providers( $type );
+		}
+		$fee = tmdt_editor_connect_fee();
 
 		foreach ( $periods as $key => $factor ) {
 			$shift = array_search( $key, array_keys( $periods ), true );
@@ -294,33 +303,30 @@ if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 			foreach ( $users as $i => $name ) {
 				$list[] = array(
 					'name'     => $name,
-					'amount'   => (int) round( ( 7200 - 640 * $i ) * $factor * ( 1 + ( ( $i + $shift ) % 3 ) * 0.04 ) ),
+					'amount'   => (int) round( ( 1800 - 150 * $i ) * $factor * ( 1 + ( ( $i + $shift ) % 3 ) * 0.04 ) ),
+					'stat'     => (int) round( ( 14 - $i ) * $factor * ( 1 + ( ( $i + $shift ) % 2 ) * 0.1 ) ),
 					'provider' => null,
 				);
 			}
-			usort(
-				$list,
-				function ( $a, $b ) {
-					return $b['amount'] <=> $a['amount'];
-				}
-			);
+			usort( $list, $sort );
 			$out['spend'][ $key ] = $list;
 
-			$list = array();
-			foreach ( $pros as $i => $p ) {
-				$list[] = array(
-					'name'     => $p['name'],
-					'amount'   => (int) round( ( $p['reviews'] * 6 + $p['price'] * 4 ) * $factor * ( 1 + ( ( $i + $shift ) % 4 ) * 0.07 ) ),
-					'provider' => $p,
-				);
-			}
-			usort(
-				$list,
-				function ( $a, $b ) {
-					return $b['amount'] <=> $a['amount'];
+			foreach ( $pro as $type => $items ) {
+				$list = array();
+				foreach ( $items as $i => $p ) {
+					$base = 'editor' === $type ? 3 + $p['reviews'] * 0.08 : 6 + $p['reviews'] * 0.12;
+					$stat = max( 1, (int) round( $base * $factor * ( 1 + ( ( $i + $shift ) % 4 ) * 0.09 ) ) );
+
+					$list[] = array(
+						'name'     => $p['name'],
+						'amount'   => $stat * ( 'editor' === $type ? $fee : (int) $p['price'] ),
+						'stat'     => $stat,
+						'provider' => $p,
+					);
 				}
-			);
-			$out['earn'][ $key ] = array_slice( $list, 0, 10 );
+				usort( $list, $sort );
+				$out[ $type ][ $key ] = array_slice( $list, 0, 10 );
+			}
 		}
 
 		return $out;
@@ -349,5 +355,91 @@ if ( ! function_exists( 'tmdt_demo_ticker' ) ) {
 		}
 
 		return $out;
+	}
+}
+
+/*
+ * Khu tài khoản (trang 10–17, thêm 17/11/2026): số liệu minh họa riêng cho tài khoản, ví, đơn.
+ */
+
+if ( ! function_exists( 'tmdt_demo_account' ) ) {
+	/**
+	 * Thông tin thêm của người dùng minh họa (spec mục 4.1): điện thoại, ngôn ngữ, múi giờ,
+	 * các dịch vụ Provider đã đăng ký và trạng thái duyệt.
+	 *
+	 * @return array
+	 */
+	function tmdt_demo_account() {
+		return array(
+			'phone'          => '0912 345 678',
+			'phone_verified' => false,
+			'language'       => 'vi',
+			'timezone'       => 'Asia/Ho_Chi_Minh',
+			// Dịch vụ Provider: approved | pending | none.
+			'services'       => array(
+				'partner' => 'approved',
+				'coach'   => 'pending',
+				'editor'  => 'none',
+			),
+			'accepting'      => true,
+		);
+	}
+}
+
+if ( ! function_exists( 'tmdt_demo_income_by_service' ) ) {
+	/**
+	 * Thu nhập tháng này của Provider theo dịch vụ (minh họa, cộng lại bằng tmdt_demo_provider_stats()).
+	 * Editor không có thu nhập trên web: phí kết nối thuộc về nền tảng (spec mục 4.4, 5).
+	 *
+	 * @return array [ service => [ diamonds, hours, orders ] ]
+	 */
+	function tmdt_demo_income_by_service() {
+		return array(
+			'partner' => array( 'diamonds' => 6240, 'hours' => 52, 'orders' => 38 ),
+			'coach'   => array( 'diamonds' => 2400, 'hours' => 20, 'orders' => 8 ),
+			'editor'  => array( 'diamonds' => 0, 'hours' => 0, 'orders' => 0 ),
+		);
+	}
+}
+
+if ( ! function_exists( 'tmdt_demo_ledger' ) ) {
+	/**
+	 * Sổ giao dịch ví cho trang Ví và Lịch sử ví: như tmdt_demo_transactions() nhưng có thêm dịch vụ
+	 * (partner | coach | editor | '') và các lần nhận kim cương của Provider (type receive).
+	 *
+	 * @return array
+	 */
+	function tmdt_demo_ledger() {
+		return array(
+			array( 'date' => '12/11/2026 23:10', 'type' => 'receive', 'service' => 'partner', 'title' => 'Nhận từ Rừng Xanh 2k3 · 3 giờ', 'amount' => 360, 'note' => 'Đơn #DH10490' ),
+			array( 'date' => '12/11/2026 21:40', 'type' => 'spend', 'service' => 'partner', 'title' => 'Thuê Mây Lười · 2 giờ', 'amount' => -240, 'note' => 'Đơn #DH10482' ),
+			array( 'date' => '12/11/2026 20:05', 'type' => 'topup', 'service' => '', 'title' => 'Nạp qua QR (VietQR)', 'amount' => 1910, 'note' => '500.000đ · gói Bonus' ),
+			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'service' => 'editor', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -15, 'note' => 'Phiên chat 1 giờ' ),
+			array( 'date' => '11/11/2026 19:00', 'type' => 'receive', 'service' => 'partner', 'title' => 'Nhận từ Bé Mèo Ú · 1 giờ', 'amount' => 120, 'note' => 'Đơn #DH10455' ),
+			array( 'date' => '10/11/2026 19:30', 'type' => 'spend', 'service' => 'coach', 'title' => 'Thuê Coach Thảo Vy · 1 giờ', 'amount' => -300, 'note' => 'Đơn #DH10377' ),
+			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'service' => 'partner', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Partner hủy đơn' ),
+			array( 'date' => '09/11/2026 21:10', 'type' => 'spend', 'service' => 'partner', 'title' => 'Thuê Vy Jett · 1 giờ', 'amount' => -180, 'note' => 'Đơn #DH10301' ),
+			array( 'date' => '08/11/2026 18:45', 'type' => 'topup', 'service' => '', 'title' => 'Nạp qua thẻ ATM', 'amount' => 755, 'note' => '200.000đ' ),
+		);
+	}
+}
+
+if ( ! function_exists( 'tmdt_demo_account_orders' ) ) {
+	/**
+	 * Đơn cho trang Lịch sử đặt đơn: tmdt_demo_orders() thêm một đơn chờ nhận và một phiên kết nối Editor đang mở.
+	 * Editor: chat_open (phiên 1 giờ còn hiệu lực) hoặc completed (phiên đã đóng).
+	 *
+	 * @return array
+	 */
+	function tmdt_demo_account_orders() {
+		$orders = tmdt_demo_orders();
+
+		array_unshift(
+			$orders,
+			array( 'code' => 'KN20171', 'provider' => '', 'service' => 'editor', 'hours' => 0, 'total' => tmdt_editor_connect_fee(), 'date' => '13/11/2026 20:30', 'status' => 'chat_open', 'reviewed' => false, 'left' => 42 ),
+			array( 'code' => 'DH10501', 'provider' => '', 'service' => 'partner', 'hours' => 2, 'total' => 0, 'date' => '13/11/2026 20:05', 'status' => 'paid', 'reviewed' => false )
+		);
+
+		return $orders;
 	}
 }

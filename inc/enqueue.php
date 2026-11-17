@@ -49,6 +49,19 @@ if ( ! function_exists( 'tmdt_enqueue_assets' ) ) {
 		wp_enqueue_style( 'tmdt-main', $uri . '/assets/css/main.css', array( 'tmdt-fonts' ), tmdt_asset_version( 'assets/css/main.css' ) );
 
 		wp_enqueue_script( 'tmdt-main', $uri . '/assets/js/main.js', array(), tmdt_asset_version( 'assets/js/main.js' ), true );
+
+		// CSS/JS riêng theo nhóm trang (nạp sau main.css / main.js). Mỗi nhóm một file để chỉnh song song không đụng nhau:
+		// messages (Tin nhắn + Bảng xếp hạng), auth (Đăng nhập / Đăng ký), account (khu tài khoản), content (trang chữ).
+		foreach ( array( 'messages', 'auth', 'account', 'content' ) as $tmdt_group ) {
+			$tmdt_css = 'assets/css/pages/' . $tmdt_group . '.css';
+			$tmdt_js  = 'assets/js/pages/' . $tmdt_group . '.js';
+			if ( tmdt_asset_version( $tmdt_css ) ) {
+				wp_enqueue_style( 'tmdt-page-' . $tmdt_group, $uri . '/' . $tmdt_css, array( 'tmdt-main' ), tmdt_asset_version( $tmdt_css ) );
+			}
+			if ( tmdt_asset_version( $tmdt_js ) ) {
+				wp_enqueue_script( 'tmdt-page-' . $tmdt_group, $uri . '/' . $tmdt_js, array( 'tmdt-main' ), tmdt_asset_version( $tmdt_js ), true );
+			}
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'tmdt_enqueue_assets', 10010 );

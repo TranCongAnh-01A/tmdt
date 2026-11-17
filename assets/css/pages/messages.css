@@ -1,0 +1,242 @@
+/* CSS riêng nhóm trang "messages". Dùng biến --tmdt-* trong :root của main.css, không ghi thẳng mã màu. */
+
+/* ===== Tin nhắn: nút quay lại danh sách (chỉ hiện trên điện thoại) ===== */
+.tmdt-thread__back {
+	display: none;
+	flex: none;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--tmdt-primary-soft);
+	color: var(--tmdt-primary);
+}
+
+.tmdt-thread__back .tmdt-icon {
+	transform: rotate(180deg);
+}
+
+.tmdt-thread__who {
+	min-width: 0;
+	margin-right: auto;
+}
+
+.tmdt-thread__who strong {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* ===== Bảng xếp hạng: màu theo bảng đang chọn (data-tone trên .tmdt-rank) ===== */
+.tmdt-rank {
+	--rank-c: var(--tmdt-primary);
+	--rank-c-dark: var(--tmdt-primary-dark);
+	--rank-c-soft: var(--tmdt-primary-soft);
+	--rank-c-line: var(--tmdt-primary-line);
+	--rank-btn: var(--tmdt-grad-btn);
+}
+
+.tmdt-rank[data-tone="coach"] {
+	--rank-c: var(--tmdt-coach);
+	--rank-c-dark: var(--tmdt-coach-dark);
+	--rank-c-soft: var(--tmdt-coach-soft);
+	--rank-c-line: var(--tmdt-coach-line);
+	--rank-btn: var(--tmdt-coach);
+}
+
+.tmdt-rank[data-tone="editor"] {
+	--rank-c: var(--tmdt-editor);
+	--rank-c-dark: var(--tmdt-editor-dark);
+	--rank-c-soft: var(--tmdt-editor-soft);
+	--rank-c-line: var(--tmdt-editor-line);
+	--rank-btn: var(--tmdt-editor);
+}
+
+.tmdt-rank__banner {
+	transition: background 0.25s ease;
+}
+
+.tmdt-rank[data-tone="coach"] .tmdt-rank__banner {
+	background: var(--tmdt-grad-coach);
+}
+
+.tmdt-rank[data-tone="editor"] .tmdt-rank__banner {
+	background: var(--tmdt-grad-editor);
+}
+
+.tmdt-rank .tmdt-seg--light button.is-active {
+	background: var(--rank-btn);
+}
+
+.tmdt-rank .tmdt-rank__periods button.is-active,
+.tmdt-rank .tmdt-seg button:hover {
+	color: var(--rank-c);
+}
+
+.tmdt-rank .tmdt-seg--light button.is-active:hover {
+	color: var(--tmdt-on-dark);
+}
+
+/* Bục 3 người: bảng dịch vụ dùng sắc độ màu dịch vụ (bảng Đại gia giữ màu cũ). */
+.tmdt-rank:not([data-tone="spend"]) .tmdt-podium__item {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--rank-c) 62%, var(--tmdt-surface)), var(--rank-c));
+	box-shadow: 0 16px 40px color-mix(in srgb, var(--rank-c) 28%, transparent);
+}
+
+.tmdt-rank:not([data-tone="spend"]) .tmdt-podium__item--1 {
+	background: linear-gradient(180deg, var(--rank-c), var(--rank-c-dark));
+	box-shadow: 0 16px 40px color-mix(in srgb, var(--rank-c) 38%, transparent);
+}
+
+.tmdt-rank:not([data-tone="spend"]) .tmdt-podium__item--3 {
+	background: linear-gradient(180deg, color-mix(in srgb, var(--rank-c) 70%, var(--tmdt-surface)), color-mix(in srgb, var(--rank-c-dark) 85%, var(--tmdt-surface)));
+}
+
+.tmdt-rank:not([data-tone="spend"]) .tmdt-ranklist {
+	border-color: var(--rank-c-line);
+}
+
+.tmdt-rank:not([data-tone="spend"]) .tmdt-ranklist li:nth-child(odd) {
+	background: var(--rank-c-soft);
+}
+
+/* Dòng phụ: sao, chỉ số riêng dịch vụ, rank Coach. */
+.tmdt-rankmeta {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 4px 10px;
+	font-size: 13px;
+}
+
+.tmdt-rankmeta__star {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	font-weight: 600;
+}
+
+.tmdt-rankmeta__star .tmdt-icon {
+	color: var(--tmdt-star);
+	fill: currentColor;
+}
+
+.tmdt-rankmeta__rank {
+	padding: 0 8px;
+	border-radius: 999px;
+	font-weight: 600;
+}
+
+.tmdt-podium__item .tmdt-rankmeta {
+	padding: 2px 10px;
+	border-radius: 12px;
+	background: color-mix(in srgb, var(--tmdt-heading) 22%, transparent);
+	color: var(--tmdt-on-dark);
+}
+
+.tmdt-podium__item .tmdt-rankmeta__rank {
+	padding: 0;
+}
+
+.tmdt-ranklist__no,
+.tmdt-ranklist .tmdt-avatar {
+	flex: none;
+}
+
+.tmdt-ranklist__who {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.tmdt-ranklist__who .tmdt-rankmeta {
+	justify-content: flex-start;
+	color: var(--tmdt-text-2);
+}
+
+.tmdt-ranklist .tmdt-rankmeta__rank {
+	background: var(--rank-c-soft);
+	color: var(--rank-c-dark);
+}
+
+.tmdt-ranklist__cta.tmdt-btn--primary {
+	flex: none;
+	min-width: 84px;
+	background: var(--rank-btn);
+}
+
+/* ===== Điện thoại ===== */
+@media (max-width: 899px) {
+	/* Tin nhắn: danh sách chiếm cả khung; bấm một cuộc trò chuyện mới mở khung chat. */
+	.tmdt-chat {
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	.tmdt-chat .tmdt-chat__list {
+		max-height: none;
+		border-bottom: 0;
+	}
+
+	.tmdt-chat.is-thread .tmdt-chat__list,
+	.tmdt-chat:not(.is-thread) .tmdt-thread {
+		display: none;
+	}
+
+	.tmdt-thread__back {
+		display: grid;
+	}
+
+	.tmdt-thread__head {
+		padding: 10px 12px;
+	}
+
+	/* Bảng xếp hạng: 4 tab một hàng, cuộn ngang khi chật. */
+	.tmdt-rank__boards {
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.tmdt-rank__boards::-webkit-scrollbar {
+		display: none;
+	}
+
+	.tmdt-rank .tmdt-rank__boards button {
+		flex: none;
+		padding: 8px 12px;
+	}
+
+	.tmdt-ranklist .tmdt-rankmeta__rank {
+		display: none;
+	}
+
+	.tmdt-podium__item .tmdt-rankmeta {
+		padding: 1px 8px;
+		font-size: 11px;
+	}
+
+	.tmdt-podium__item .tmdt-rankmeta__star,
+	.tmdt-podium__item .tmdt-rankmeta__rank {
+		display: none;
+	}
+
+	.tmdt-ranklist__who .tmdt-rankmeta {
+		flex-wrap: nowrap;
+		gap: 8px;
+		overflow: hidden;
+		font-size: 12px;
+		white-space: nowrap;
+	}
+
+	.tmdt-ranklist__amount {
+		flex: none;
+		font-size: 15px;
+	}
+
+	.tmdt-ranklist__cta {
+		display: none !important;
+	}
+}
