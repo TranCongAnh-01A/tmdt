@@ -1,0 +1,335 @@
+/* CSS riêng nhóm trang "auth" (Đăng nhập / Đăng ký). Dùng biến --tmdt-* trong :root của main.css, không ghi thẳng mã màu.
+   Nạp sau main.css: ghi đè mục .tmdt-auth trong main.css. */
+
+/* ---------- Khối giới thiệu: 3 dịch vụ + một ví ---------- */
+.tmdt-auth__art {
+	justify-content: center;
+	gap: 20px;
+	padding: 40px;
+	color: var(--tmdt-on-dark);
+}
+
+.tmdt-auth__kicker {
+	margin: 0;
+	color: var(--tmdt-accent);
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.tmdt-auth__art h2 {
+	margin: -8px 0 4px;
+	color: var(--tmdt-on-dark);
+	font-size: 32px;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.tmdt-auth__svc {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tmdt-auth__svc-item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border: 1px solid var(--tmdt-on-dark-line);
+	border-radius: var(--tmdt-radius);
+	background: var(--tmdt-on-dark-fill);
+}
+
+.tmdt-auth__art .tmdt-auth__svc-ico,
+.tmdt-auth__art .tmdt-auth__wallet-ico {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--tmdt-primary);
+	color: var(--tmdt-on-dark);
+}
+
+.tmdt-auth__art .tmdt-auth__svc-item--coach .tmdt-auth__svc-ico {
+	background: var(--tmdt-coach);
+}
+
+.tmdt-auth__art .tmdt-auth__svc-item--editor .tmdt-auth__svc-ico {
+	background: var(--tmdt-editor);
+}
+
+.tmdt-auth__art .tmdt-auth__svc-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	color: var(--tmdt-on-dark);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.tmdt-auth__svc-text strong {
+	font-size: 17px;
+	font-weight: 700;
+}
+
+.tmdt-auth__art .tmdt-auth__svc-text span {
+	color: var(--tmdt-on-dark-text);
+	font-size: 14px;
+}
+
+.tmdt-auth__wallet {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin: 4px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--tmdt-on-dark-line);
+	color: var(--tmdt-on-dark-text);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.tmdt-auth__wallet strong {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--tmdt-on-dark);
+	font-size: 16px;
+}
+
+/* Chữ mô tả ví: main.css tô mọi span trong khối giới thiệu màu nhấn 22px, trả lại cỡ thường. */
+.tmdt-auth__art .tmdt-auth__wallet > span:last-child {
+	color: var(--tmdt-on-dark-text);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.tmdt-auth__art .tmdt-auth__wallet-ico {
+	background: var(--tmdt-accent);
+	color: var(--tmdt-on-accent);
+}
+
+/* ---------- Form ---------- */
+.tmdt-auth__form {
+	gap: 16px;
+}
+
+.tmdt-auth__social .tmdt-btn {
+	gap: 6px;
+}
+
+.tmdt-auth__social .tmdt-icon {
+	flex: none;
+}
+
+.tmdt-auth__label-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.tmdt-auth__label-row label {
+	color: var(--tmdt-text);
+	font-weight: 500;
+}
+
+.tmdt-auth__forgot {
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	color: var(--tmdt-primary);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.tmdt-auth__forgot:hover {
+	text-decoration: underline;
+}
+
+.tmdt-auth__control {
+	position: relative;
+}
+
+.tmdt-auth__control--pass input {
+	padding-right: 52px;
+}
+
+.tmdt-auth__eye {
+	position: absolute;
+	top: 50%;
+	right: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 40px;
+	border: 0;
+	border-radius: var(--tmdt-radius-sm);
+	background: none;
+	color: var(--tmdt-text-2);
+	transform: translateY(-50%);
+}
+
+.tmdt-auth__eye:hover {
+	color: var(--tmdt-primary);
+}
+
+.tmdt-auth__eye[hidden] {
+	display: none;
+}
+
+.tmdt-auth__eye .tmdt-icon--eye-off,
+.tmdt-auth__eye[aria-pressed="true"] .tmdt-icon--eye {
+	display: none;
+}
+
+.tmdt-auth__eye[aria-pressed="true"] .tmdt-icon--eye-off {
+	display: block;
+}
+
+.tmdt-auth__hint {
+	margin: 0;
+	color: var(--tmdt-muted);
+	font-size: 13px;
+}
+
+.tmdt-auth__error {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	margin: 0;
+	color: var(--tmdt-danger);
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.tmdt-auth__error[hidden] {
+	display: none;
+}
+
+.tmdt-auth__error .tmdt-icon {
+	flex: none;
+	margin-top: 1px;
+}
+
+.tmdt-auth__field input[aria-invalid="true"] {
+	border-color: var(--tmdt-danger);
+}
+
+.tmdt-auth__field input[aria-invalid="true"]:focus {
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tmdt-danger) 18%, transparent);
+}
+
+.tmdt-auth__checks {
+	display: grid;
+	gap: 10px;
+}
+
+.tmdt-auth__check {
+	display: grid;
+	gap: 4px;
+}
+
+.tmdt-auth__check .tmdt-check {
+	align-items: flex-start;
+	margin: 0;
+	color: var(--tmdt-text);
+	line-height: 1.45;
+}
+
+.tmdt-auth__check input {
+	flex: none;
+	margin-top: 2px !important;
+}
+
+.tmdt-auth__check input[aria-invalid="true"] {
+	outline: 2px solid var(--tmdt-danger);
+	outline-offset: 1px;
+}
+
+/* Viền focus rõ cho nút, link, ô tích khi dùng bàn phím. */
+.tmdt-auth :is(a, button, input):focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+}
+
+.tmdt-auth__field input:focus-visible {
+	outline: 0;
+}
+
+.tmdt-auth__safe {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 14px;
+	border-radius: var(--tmdt-radius-sm);
+	background: var(--tmdt-surface-2);
+	color: var(--tmdt-text-2);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.tmdt-auth__safe .tmdt-icon {
+	flex: none;
+	color: var(--tmdt-success);
+}
+
+/* ---------- Mobile / tablet: form lên trước, khối giới thiệu gọn lại ---------- */
+@media (max-width: 1080px) {
+	.tmdt-auth {
+		max-width: 560px;
+		padding-top: 24px;
+	}
+
+	.tmdt-auth__form {
+		order: -1;
+	}
+
+	.tmdt-auth__art {
+		gap: 14px;
+		padding: 24px;
+	}
+
+	.tmdt-auth__art h2 {
+		font-size: 22px;
+	}
+
+	.tmdt-auth__svc {
+		gap: 8px;
+	}
+
+	.tmdt-auth__svc-item {
+		padding: 10px 12px;
+	}
+
+	.tmdt-auth__art .tmdt-auth__svc-ico,
+	.tmdt-auth__art .tmdt-auth__wallet-ico {
+		width: 38px;
+		height: 38px;
+		border-radius: 10px;
+	}
+
+	.tmdt-auth__wallet {
+		padding-top: 14px;
+	}
+}
+
+@media (max-width: 480px) {
+	.tmdt-auth__form h1 {
+		font-size: 24px;
+	}
+
+	.tmdt-auth__social .tmdt-icon {
+		display: none;
+	}
+}
