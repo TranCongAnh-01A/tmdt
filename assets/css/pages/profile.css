@@ -1,0 +1,24 @@
+/* CSS riêng trang hồ sơ Provider. */
+
+/* Sản phẩm đã làm (Editor): tiêu đề + nút Xem tất cả cùng hàng. */
+.tmdt-works__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	margin-bottom: 16px;
+}
+
+.tmdt-works__head .tmdt-panel__title {
+	margin-bottom: 0 !important;
+}
+
+/* Ảnh mẫu là tranh nhân vật đứng: lấy phần trên (mặt) thay vì giữa (chân). */
+.tmdt-works figure img {
+	object-position: center 18%;
+}
+
+.tmdt-works figure[hidden] {
+	display: none;
+}

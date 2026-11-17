@@ -109,14 +109,11 @@ elseif ( 'coach' === $tmdt_variant ) :
 	</article>
 	<?php
 elseif ( 'portfolio' === $tmdt_variant ) :
-	// Thẻ portfolio cho trang Dịch vụ Editor: khung video mẫu 16:9, phong cách dựng, số video mẫu, nút Kết nối.
+	// Thẻ portfolio cho trang Dịch vụ Editor: khung video mẫu 16:9, phong cách dựng, nút Kết nối.
 	?>
 	<article class="tmdt-pcard">
 		<a class="tmdt-pcard__media" href="<?php echo esc_url( $tmdt_p['url'] ); ?>" tabindex="-1" aria-hidden="true">
 			<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--cover' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<?php if ( $tmdt_p['works'] ) : ?>
-				<span class="tmdt-pcard__works"><?php echo tmdt_icon( 'film', 13 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php /* translators: %d: số video mẫu */ echo esc_html( sprintf( __( '%d video mẫu', 'woodmart-child' ), $tmdt_p['works'] ) ); ?></span>
-			<?php endif; ?>
 			<?php echo $tmdt_dot . $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 		<div class="tmdt-pcard__body">

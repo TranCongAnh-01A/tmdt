@@ -290,15 +290,17 @@
 
 	/* Chọn nhãn game (tối đa N) */
 	$$('[data-pick-max]').forEach(function (box) {
-		var max = parseInt(box.getAttribute('data-pick-max'), 10);
+		// data-pick-max="0": chọn không giới hạn, ô đếm hiện "N <data-pick-unit>" thay vì "N/max".
+		var max = parseInt(box.getAttribute('data-pick-max'), 10) || 0;
 		var count = $('[data-pick-count]', box);
 		$$('[data-pick]', box).forEach(function (chip) {
 			chip.addEventListener('click', function () {
 				var on = 'true' !== chip.getAttribute('aria-pressed');
 				var picked = $$('[data-pick][aria-pressed="true"]', box).length;
-				if (on && picked >= max) { return; }
+				if (on && max && picked >= max) { return; }
 				chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-				count.textContent = $$('[data-pick][aria-pressed="true"]', box).length + '/' + max;
+				var n = $$('[data-pick][aria-pressed="true"]', box).length;
+				if (count) { count.textContent = max ? n + '/' + max : n + ' ' + (count.getAttribute('data-pick-unit') || ''); }
 			});
 		});
 	});

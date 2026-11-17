@@ -202,21 +202,26 @@ while ( have_posts() ) :
 				<?php if ( $tmdt_editor || $tmdt_coach ) : ?>
 				<section class="tmdt-panel">
 					<?php if ( $tmdt_editor ) : ?>
-						<h2 class="tmdt-panel__title">
-							<?php esc_html_e( 'Sản phẩm đã làm', 'woodmart-child' ); ?>
-							<?php if ( $tmdt_p['works'] ) : ?>
-								<small>
+						<?php
+						// Sản phẩm đã làm: hiện 5 cái đầu, nút "Xem tất cả" mở phần còn lại (assets/js/pages/profile.js).
+						$tmdt_works = array_reverse( tmdt_demo_gallery( $tmdt_p, 12 ) );
+						$tmdt_first = 5;
+						?>
+						<div class="tmdt-panel__head tmdt-works__head">
+							<h2 class="tmdt-panel__title"><?php esc_html_e( 'Sản phẩm đã làm', 'woodmart-child' ); ?></h2>
+							<?php if ( count( $tmdt_works ) > $tmdt_first ) : ?>
+								<button class="tmdt-btn tmdt-btn--soft tmdt-btn--sm" type="button" aria-expanded="false" aria-controls="tmdt-works" data-works-toggle data-less="<?php esc_attr_e( 'Thu gọn', 'woodmart-child' ); ?>">
 									<?php
-									/* translators: %d: số video mẫu */
-									echo esc_html( sprintf( __( '%d video mẫu', 'woodmart-child' ), $tmdt_p['works'] ) );
+									/* translators: %d: tổng số sản phẩm */
+									echo esc_html( sprintf( __( 'Xem tất cả (%d)', 'woodmart-child' ), count( $tmdt_works ) ) );
 									?>
-								</small>
+								</button>
 							<?php endif; ?>
-						</h2>
-						<div class="tmdt-skillpics tmdt-skillpics--portfolio">
-							<?php foreach ( $tmdt_proof as $tmdt_i => $tmdt_img ) : ?>
-								<figure>
-									<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'large' ) ); ?>" alt="" loading="lazy">
+						</div>
+						<div class="tmdt-skillpics tmdt-skillpics--portfolio tmdt-works" id="tmdt-works">
+							<?php foreach ( $tmdt_works as $tmdt_i => $tmdt_img ) : ?>
+								<figure<?php echo $tmdt_i >= $tmdt_first ? ' hidden data-works-more' : ''; ?>>
+									<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'medium_large' ) ); ?>" alt="" loading="lazy">
 								</figure>
 							<?php endforeach; ?>
 						</div>

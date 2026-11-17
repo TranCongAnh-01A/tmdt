@@ -109,8 +109,9 @@ get_template_part(
 		</div>
 	</section>
 
-	<section class="tmdt-panel" data-pick-max="3">
-		<h2 class="tmdt-panel__title tmdt-panel__title--bar"><?php esc_html_e( 'Nhãn game', 'woodmart-child' ); ?> <small data-pick-count>0/3</small></h2>
+	<?php // Người thuê chọn bao nhiêu nhãn game cũng được (không giới hạn). ?>
+	<section class="tmdt-panel" data-pick-max="0">
+		<h2 class="tmdt-panel__title tmdt-panel__title--bar"><?php esc_html_e( 'Nhãn game', 'woodmart-child' ); ?> <small data-pick-count data-pick-unit="<?php esc_attr_e( 'đã chọn', 'woodmart-child' ); ?>"><?php esc_html_e( '0 đã chọn', 'woodmart-child' ); ?></small></h2>
 		<div class="tmdt-chips">
 			<?php foreach ( $tmdt_games as $tmdt_game ) : ?>
 				<button type="button" class="tmdt-chip tmdt-chip--pick" aria-pressed="false" data-pick><?php echo esc_html( $tmdt_game['name'] ); ?></button>

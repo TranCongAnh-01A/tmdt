@@ -86,13 +86,13 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | 2 | Thuê Partner | Xong | 16/11 | Sửa lỗi bố cục; dải đầu trang + ô phong cách; thẻ hiện phong cách; Xem thêm; bỏ nhóm HOT. Chưa làm: lọc giá/giới tính/đánh giá, hàng online |
 | 3 | Thuê Coach | Xong | 17/11 | Dải đầu trang màu Coach + 3 bước; thẻ ngang có rank, vị trí, dấu thẩm định; bỏ nhóm HOT; tab sắp xếp 2x2 trên mobile. Chưa làm: lọc vị trí/rank, Coach nổi bật theo game |
 | 4 | Dịch vụ Editor | Xong | 17/11 | Đổi tên Highlight → Dịch vụ Editor (slug `/dich-vu-editor/`); dải đầu trang màu Editor + 3 bước + phí kết nối; ô phong cách to có số Editor; thẻ portfolio 16:9; bỏ nhóm HOT. Chưa làm: lọc theo giá trị khác, video mẫu thật |
-| 5 | Hồ sơ Provider | Xong | 17/11 | Dải đầu theo màu dịch vụ; khung đặt đơn dính cột trái; Coach: rank + hình thức + minh chứng rank; Editor: khung kết nối + portfolio; thanh nút dính mobile. Chưa làm: ô link video Editor |
-| 6 | Tin nhắn | Xong | 17/11 | Mobile: danh sách và khung chat thành 2 màn, có nút quay lại; mở thẳng khung chat khi đã biết người. Chưa làm: thẻ đầu khung theo dịch vụ, lọc dịch vụ, báo giá + cảnh báo trong chat |
-| 7 | Bảng xếp hạng | Xong | 17/11 | 4 tab Đại gia/Partner/Coach/Editor theo màu dịch vụ; kỳ Tuần này/Tháng này/Tháng trước; sao + chỉ số riêng dịch vụ + nút Thuê/Kết nối; gọn mobile |
+| 5 | Hồ sơ Provider | Xong | 17/11 | Dải đầu theo màu dịch vụ; khung đặt đơn dính cột trái; Coach: rank + hình thức + minh chứng rank; Editor: khung kết nối + portfolio 5 mục + Xem tất cả; Partner không chọn game, không ảnh kỹ năng; nút Thuê/Đặt lịch/Kết nối mở popup thanh toán; thanh nút dính mobile. Chưa làm: ô link video Editor |
+| 6 | Tin nhắn | Xong | 17/11 | Mobile: danh sách và khung chat thành 2 màn, có nút quay lại; mở thẳng khung chat khi đã biết người. Khung chat Editor khóa tới khi trả phí kết nối; bỏ thẻ Đặt đơn trong chat. Chưa làm: thẻ đầu khung theo dịch vụ, lọc dịch vụ |
+| 7 | Bảng xếp hạng | Xong | 17/11 | 4 tab Đại gia/Partner/Coach/Editor theo màu dịch vụ; kỳ Tuần này/Tháng này/Tháng trước; sao + chỉ số riêng dịch vụ + nút Thuê/Kết nối (mở popup); Editor xếp theo lượt kết nối; nhãn TOP không bị che; gọn mobile |
 | 8 | Đăng nhập | Xong | 17/11 | Khối giới thiệu 3 dịch vụ + một ví; nút hiện/ẩn mật khẩu; báo lỗi dưới ô, focus rõ; Quên mật khẩu, nhắc an toàn; mobile form lên trước. Form vẫn minh họa |
 | 9 | Đăng ký | Xong | 17/11 | Như trang 8 + kiểm tra đủ 18 tuổi, ô xác nhận 18+, đồng ý Điều khoản + Chính sách; mật khẩu ≥ 8 ký tự có chữ và số |
 | 10 | Tổng quan | Xong | 17/11 | Khung chung: thẻ người dùng + chuyển Người thuê/Provider, mô tả trang, menu thành hàng cuộn trên mobile. Trang: Nhận khách + trạng thái 3 dịch vụ, 5 chỉ số, thu nhập theo dịch vụ, tin nhắn khách |
-| 11 | Thông tin cá nhân | Xong | 17/11 | Đổi ảnh bìa/đại diện, ngôn ngữ, múi giờ, SĐT + xác minh OTP (minh họa), cài đặt thông báo |
+| 11 | Thông tin cá nhân | Xong | 17/11 | Đổi ảnh bìa/đại diện, ngôn ngữ, múi giờ, SĐT + xác minh OTP (minh họa), cài đặt thông báo; nhãn game không giới hạn |
 | 12 | Danh sách theo dõi | Xong | 17/11 | Thẻ Provider có sẵn, lọc theo dịch vụ, Hủy/Theo dõi lại |
 | 13 | Lịch sử đặt đơn | Xong | 17/11 | Thẻ đơn theo màu dịch vụ; giờ × giá vs phí kết nối Editor (phiên 1 giờ); lọc dịch vụ; Xem chat, Khiếu nại, Thuê lại |
 | 14 | Ví | Xong | 17/11 | Tách kim cương để thuê / để rút, tỷ giá nạp-rút, chi tiêu theo dịch vụ, giao dịch gần đây |

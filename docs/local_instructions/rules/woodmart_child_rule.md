@@ -17,8 +17,11 @@
   - `inc/setup.php` (menu, `tmdt_menu()`), `inc/customizer.php` (`tmdt_option()`), `inc/post-types.php` (Provider, khung nhập), `inc/data.php` (`tmdt_get_providers()`, `tmdt_get_games()`), `inc/template-helpers.php` (`tmdt_url()`, `tmdt_icon()`, `tmdt_photo()`), `inc/enqueue.php` (CSS/JS, gỡ asset của Woodmart).
   - `front-page.php`, `header-tmdt.php`, `footer-tmdt.php`, `single-tmdt_provider.php`.
   - `page-templates/template-*.php`, `template-parts/*.php`.
-  - `assets/css/main.css` (biến thiết kế ở `:root`), `assets/js/main.js`.
-  - `tools/seed-demo.php`: script dòng lệnh tạo dữ liệu mẫu.
+  - `assets/css/main.css` (biến thiết kế ở `:root`), `assets/js/main.js`: phần dùng chung.
+  - `assets/css/pages/<nhóm>.css`, `assets/js/pages/<nhóm>.js`: phần riêng theo nhóm trang (`messages`, `auth`, `account`, `content`, `checkout`, `profile`), tự nạp trong `inc/enqueue.php` nếu file tồn tại. Thêm nhóm mới thì thêm tên vào mảng trong vòng nạp.
+  - Popup thanh toán: `template-parts/checkout.php` + `pages/checkout.js|css`, dữ liệu `tmdt_checkout_data()` (`window.tmdtCheckout`). Nút mở popup chỉ cần `data-checkout="<id Provider>"`.
+  - Bố cục: lề `--tmdt-gutter`; độ rộng `--tmdt-w-wide` / `--tmdt-w-main` / `--tmdt-w-narrow`; cỡ tiêu đề `--tmdt-fs-page` / `--tmdt-fs-section`.
+  - `tools/*.php`: script dòng lệnh tạo dữ liệu mẫu (thứ tự chạy ở `docs/tmdt_setup.md`).
 
 ## B. Quy tắc Bắt buộc
 - Template **không truy vấn trực tiếp**: lấy dữ liệu qua hàm trong `inc/data.php`, `inc/setup.php`, `inc/customizer.php`.

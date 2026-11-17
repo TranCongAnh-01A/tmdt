@@ -99,14 +99,7 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 				<span class="tmdt-chip tmdt-chip--soft"><?php echo esc_html( tmdt_service_label( $tmdt_c['type'] ) ); ?></span>
 			</header>
 
-			<div class="tmdt-ordercard">
-				<?php echo tmdt_game_tile( $tmdt_c['game'], $tmdt_c['game_short'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span class="tmdt-ordercard__info">
-					<strong><?php echo esc_html( $tmdt_c['game_name'] ); ?></strong>
-					<span><?php echo tmdt_price_html( $tmdt_c ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-				</span>
-				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_c['url'] ); ?>#dat-don" data-checkout="<?php echo (int) $tmdt_c['id']; ?>"><?php echo 'editor' === $tmdt_c['type'] ? esc_html__( 'Kết nối', 'woodmart-child' ) : esc_html__( 'Đặt đơn', 'woodmart-child' ); ?></a>
-			</div>
+			<?php // Không có khung Đặt đơn trong chat: thuê / kết nối bằng nút trên thẻ hoặc hồ sơ (popup thanh toán). ?>
 
 			<ol class="tmdt-thread__msgs" data-msgs>
 				<?php foreach ( tmdt_demo_messages( $tmdt_c ) as $tmdt_m ) : ?>

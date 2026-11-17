@@ -3,7 +3,7 @@
 > File này là **mục lục trung tâm**, giúp AI (và người mới) nắm nhanh toàn bộ cấu trúc tài liệu của dự án.
 > ⚠️ File nằm trong danh sách ngoại lệ (G.2) — **luôn ghi đè/cập nhật trực tiếp**, không đính kèm ngày tháng.
 
-**Cập nhật lần cuối:** 2026-11-16
+**Cập nhật lần cuối:** 2026-11-17
 
 ---
 
@@ -31,11 +31,12 @@
 | `spec/nen_tang_thue_game_spec_20261111.md` | 2026-11-11 | Spec ý tưởng sản phẩm, bản 0.4 (triển khai trên WordPress cho đồ án) | [./spec/nen_tang_thue_game_spec_20261111.md](./spec/nen_tang_thue_game_spec_20261111.md) |
 | `plan/giao_dien_plan_20261111.md` | 2026-11-11 | Hệ thống thiết kế, danh sách 30 màn hình, thứ tự làm, tiến độ, nội dung nào sửa ở đâu trong admin | [./plan/giao_dien_plan_20261111.md](./plan/giao_dien_plan_20261111.md) |
 | `plan/tinh_chinh_giao_dien_plan_20261116.md` | 2026-11-16 | Lộ trình tinh chỉnh / tạo giao diện chia theo trang (20 mục): file, model, cách kiểm tra, tiến độ, câu mở đầu | [./plan/tinh_chinh_giao_dien_plan_20261116.md](./plan/tinh_chinh_giao_dien_plan_20261116.md) |
+| `plan/plugin_thanh_toan_ban_giao_20261117.md` | 2026-11-17 | Bàn giao cho phiên plugin thanh toán nạp kim cương: form đã giữ sẵn, luồng cần làm, ngoài phạm vi, dọn dẹp | [./plan/plugin_thanh_toan_ban_giao_20261117.md](./plan/plugin_thanh_toan_ban_giao_20261117.md) |
 | `log/log_20261111.md` | 2026-11-11 | Khảo sát, CLAUDE.md, khung theme, spec 0.4, giao diện bản tối rồi bản sáng, gắn ảnh | [./log/log_20261111.md](./log/log_20261111.md) |
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
 | `log/log_20261116.md` | 2026-11-16 | Lập lộ trình theo trang; nạp ảnh nhân vật, icon game; đổi tên GGStudio; làm lại header, footer, thẻ, trang chủ theo mẫu người dùng | [./log/log_20261116.md](./log/log_20261116.md) |
-| `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17) | [./log/log_20261117.md](./log/log_20261117.md) |
+| `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17); rà nhất quán toàn site, popup thanh toán, Partner thuê tự do, chỉnh xếp hạng/chat/hồ sơ Editor | [./log/log_20261117.md](./log/log_20261117.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan
 `docs/` nằm trong repo git, tại `wp-content/themes/woodmart-child/docs/`. Các file `TEMPLATE_*` là mẫu trống để tạo tài liệu mới, giữ nguyên, không điền.
@@ -68,6 +69,7 @@ docs/
 │   ├── TEMPLATE_analysis.md
 │   ├── TEMPLATE_plan.md
 │   ├── giao_dien_plan_20261111.md
+│   ├── plugin_thanh_toan_ban_giao_20261117.md
 │   └── tinh_chinh_giao_dien_plan_20261116.md
 ├── review/                 # Báo cáo code review (Trigger: #review)
 │   └── TEMPLATE_review.md
