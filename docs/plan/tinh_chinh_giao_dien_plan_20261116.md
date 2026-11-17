@@ -86,7 +86,7 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | 2 | Thuê Partner | Xong | 16/11 | Sửa lỗi bố cục; dải đầu trang + ô phong cách; thẻ hiện phong cách; Xem thêm; bỏ nhóm HOT. Chưa làm: lọc giá/giới tính/đánh giá, hàng online |
 | 3 | Thuê Coach | Xong | 17/11 | Dải đầu trang màu Coach + 3 bước; thẻ ngang có rank, vị trí, dấu thẩm định; bỏ nhóm HOT; tab sắp xếp 2x2 trên mobile. Chưa làm: lọc vị trí/rank, Coach nổi bật theo game |
 | 4 | Dịch vụ Editor | Xong | 17/11 | Đổi tên Highlight → Dịch vụ Editor (slug `/dich-vu-editor/`); dải đầu trang màu Editor + 3 bước + phí kết nối; ô phong cách to có số Editor; thẻ portfolio 16:9; bỏ nhóm HOT. Chưa làm: lọc theo giá trị khác, video mẫu thật |
-| 5 | Hồ sơ Provider | Chưa làm | | |
+| 5 | Hồ sơ Provider | Xong | 17/11 | Dải đầu theo màu dịch vụ; khung đặt đơn dính cột trái; Coach: rank + hình thức + minh chứng rank; Editor: khung kết nối + portfolio; thanh nút dính mobile. Chưa làm: ô link video Editor |
 | 6 | Tin nhắn | Chưa làm | | |
 | 7 | Bảng xếp hạng | Chưa làm | | |
 | 8 | Đăng nhập | Chưa làm | | |

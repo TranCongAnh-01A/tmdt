@@ -218,13 +218,17 @@ if ( ! function_exists( 'tmdt_demo_reviews' ) ) {
 	 * @return array [ criteria => [ nhãn => sao ], tags => [ nhãn => số lần ], items => [...] ]
 	 */
 	function tmdt_demo_reviews( $p ) {
-		$criteria = 'editor' === $p['type']
-			? array( __( 'Chất lượng clip', 'woodmart-child' ) => 5, __( 'Đúng hẹn', 'woodmart-child' ) => 5, __( 'Trao đổi', 'woodmart-child' ) => 5 )
-			: array( __( 'Trình độ', 'woodmart-child' ) => 5, __( 'Thái độ', 'woodmart-child' ) => 5, __( 'Chất giọng', 'woodmart-child' ) => 5 );
-
-		$tags = 'editor' === $p['type']
-			? array( 'Dựng mượt' => 41, 'Chọn nhạc hay' => 33, 'Giao đúng hẹn' => 29, 'Sửa nhiệt tình' => 18 )
-			: array( 'Cao thủ' => 130, 'EQ rất cao' => 118, 'Gánh trận' => 97, 'Phối hợp tốt' => 88, 'Hài hước' => 76, 'Phản hồi nhanh' => 64 );
+		if ( 'editor' === $p['type'] ) {
+			$criteria = array( __( 'Chất lượng clip', 'woodmart-child' ) => 5, __( 'Đúng hẹn', 'woodmart-child' ) => 5, __( 'Trao đổi', 'woodmart-child' ) => 5 );
+			$tags     = array( 'Dựng mượt' => 41, 'Chọn nhạc hay' => 33, 'Giao đúng hẹn' => 29, 'Sửa nhiệt tình' => 18 );
+		} elseif ( 'coach' === $p['type'] ) {
+			// Coach không chơi hộ: nhãn nói về chỉ lỗi, giải thích, luyện tập (không dùng "Gánh trận", "Hài hước").
+			$criteria = array( __( 'Chuyên môn', 'woodmart-child' ) => 5, __( 'Dễ hiểu', 'woodmart-child' ) => 5, __( 'Thái độ', 'woodmart-child' ) => 5 );
+			$tags     = array( 'Chỉ lỗi đúng' => 130, 'Giải thích dễ hiểu' => 118, 'Lên rank thật' => 97, 'Bài tập hợp lý' => 88, 'Kiên nhẫn' => 76, 'Phản hồi nhanh' => 64 );
+		} else {
+			$criteria = array( __( 'Trình độ', 'woodmart-child' ) => 5, __( 'Thái độ', 'woodmart-child' ) => 5, __( 'Chất giọng', 'woodmart-child' ) => 5 );
+			$tags     = array( 'Cao thủ' => 130, 'EQ rất cao' => 118, 'Gánh trận' => 97, 'Phối hợp tốt' => 88, 'Hài hước' => 76, 'Phản hồi nhanh' => 64 );
+		}
 
 		$items = array(
 			array( 'name' => 'Người dùng ẩn danh', 'time' => '20:09 08-11-2026', 'stars' => 5, 'done' => 1, 'tags' => array( 'Cao thủ', 'EQ rất cao', 'Phản hồi nhanh' ), 'text' => 'Quá tuyệt vời, lần sau thuê tiếp.' ),
@@ -237,6 +241,18 @@ if ( ! function_exists( 'tmdt_demo_reviews' ) ) {
 		if ( 'editor' === $p['type'] ) {
 			foreach ( $items as $i => $item ) {
 				$items[ $i ]['tags'] = array_slice( array_keys( $tags ), $i % 2, 2 );
+			}
+		} elseif ( 'coach' === $p['type'] ) {
+			$coach_items = array(
+				array( array( 'Chỉ lỗi đúng', 'Giải thích dễ hiểu', 'Phản hồi nhanh' ), 'Chỉ ra đúng chỗ mình hay chết, nghe xong là hiểu.' ),
+				array( array( 'Lên rank thật', 'Bài tập hợp lý' ), 'Leo được 2 bậc sau 3 buổi luyện cùng.' ),
+				array( array( 'Kiên nhẫn' ), '' ),
+				array( array( 'Giải thích dễ hiểu', 'Kiên nhẫn', 'Phản hồi nhanh' ), 'Chơi cùng rất nghiêm túc, vừa chơi vừa chỉ.' ),
+				array( array( 'Chỉ lỗi đúng' ), 'Đáng tiền.' ),
+			);
+			foreach ( $items as $i => $item ) {
+				$items[ $i ]['tags'] = $coach_items[ $i ][0];
+				$items[ $i ]['text'] = $coach_items[ $i ][1];
 			}
 		}
 

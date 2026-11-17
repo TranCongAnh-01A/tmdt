@@ -3935,6 +3935,7 @@ a.tmdt-chip:hover,
 
 .tmdt-profile__tags {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 8px;
 }
 
@@ -4001,13 +4002,14 @@ a.tmdt-chip:hover,
 	grid-template-columns: 460px minmax(0, 1fr);
 	gap: 16px;
 	margin-top: 16px;
-	align-items: start;
+	align-items: stretch;
 }
 
 .tmdt-profile__left {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
+	min-width: 0;
 }
 
 .tmdt-profile__left .tmdt-panel + .tmdt-panel,
@@ -4025,6 +4027,246 @@ a.tmdt-chip:hover,
 .tmdt-profile__bio {
 	color: var(--tmdt-text-2);
 	white-space: pre-line;
+}
+
+/* Dải đầu và nút chính theo màu dịch vụ: Partner = màu chính, Coach = xanh lơ, Editor = tím. */
+.tmdt-profile--coach {
+	--tmdt-primary: var(--tmdt-coach);
+	--tmdt-primary-dark: var(--tmdt-coach-dark);
+	--tmdt-primary-soft: var(--tmdt-coach-soft);
+	--tmdt-grad-btn: linear-gradient(90deg, var(--tmdt-coach) 0%, var(--tmdt-coach-dark) 100%);
+}
+
+.tmdt-profile--editor {
+	--tmdt-primary: var(--tmdt-editor);
+	--tmdt-primary-dark: var(--tmdt-editor-dark);
+	--tmdt-primary-soft: var(--tmdt-editor-soft);
+	--tmdt-grad-btn: linear-gradient(90deg, var(--tmdt-editor) 0%, var(--tmdt-editor-dark) 100%);
+}
+
+.tmdt-profile--coach .tmdt-profile__band {
+	background: var(--tmdt-grad-coach);
+}
+
+.tmdt-profile--editor .tmdt-profile__band {
+	background: var(--tmdt-grad-editor);
+}
+
+/* Trên dải màu, nút Theo dõi dùng nền mờ để không chìm vào nền cùng màu. */
+.tmdt-profile__band .tmdt-btn--primary {
+	border: 1px solid var(--tmdt-on-dark-faint);
+	background: var(--tmdt-on-dark-chip);
+}
+
+.tmdt-profile__band .tmdt-btn--primary:hover {
+	background: var(--tmdt-on-dark-faint);
+}
+
+.tmdt-chip--strong {
+	font-weight: 700;
+}
+
+/* Khung đặt đơn: dính khi cuộn, luôn thấy nút Đặt đơn / Kết nối. Không cuộn bên trong:
+   nội dung đã gọn để vừa màn hình; màn thấp quá thì thôi dính (xem @media max-height bên dưới). */
+.tmdt-booking {
+	position: sticky;
+	top: calc(var(--tmdt-header-h, 72px) + 16px);
+}
+
+@media (max-height: 760px) {
+	.tmdt-booking {
+		position: static;
+	}
+}
+
+.tmdt-booking > .tmdt-panel__title:not(:first-child) {
+	margin-top: 20px;
+}
+
+.tmdt-booking .tmdt-gamepick {
+	gap: 12px;
+}
+
+.tmdt-booking .tmdt-gamepick__item {
+	width: calc(50% - 6px);
+	height: 84px;
+}
+
+/* Ô game thấp hơn bản gốc: thu icon để không đè lên tên game. */
+.tmdt-booking .tmdt-gamepick__icon {
+	top: 8px;
+	width: 44px;
+	height: 44px;
+	margin-left: -22px;
+	border-radius: 10px;
+}
+
+.tmdt-booking .tmdt-gamepick__name {
+	padding: 5px 8px;
+}
+
+.tmdt-booking .tmdt-orderline {
+	margin-top: 16px;
+}
+
+.tmdt-booking .tmdt-orderline h2 {
+	font-size: 18px;
+}
+
+.tmdt-booking .tmdt-orderline__price {
+	font-size: 24px;
+}
+
+.tmdt-booking .tmdt-btn--wide {
+	width: 100%;
+}
+
+.tmdt-booking .tmdt-hint {
+	margin-top: 12px;
+}
+
+.tmdt-modepick {
+	display: grid;
+	gap: 8px;
+}
+
+/* Hình thức Coach: dạng tích chọn, mỗi lựa chọn một dòng. */
+.tmdt-modepick__item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	border: 1.5px solid var(--tmdt-line);
+	border-radius: var(--tmdt-radius-sm);
+	background: var(--tmdt-surface, transparent);
+	color: var(--tmdt-text);
+	cursor: pointer;
+}
+
+.tmdt-modepick__item:hover {
+	border-color: var(--tmdt-primary);
+}
+
+/* Ẩn ô radio gốc nhưng vẫn bấm và dùng bàn phím được. */
+.tmdt-modepick__item input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.tmdt-modepick__tick {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	border: 1.5px solid var(--tmdt-line);
+	border-radius: 6px;
+	background: var(--tmdt-surface, transparent);
+	color: transparent;
+}
+
+.tmdt-modepick__item strong {
+	font-size: 15px;
+}
+
+.tmdt-modepick__item:has(input:checked) {
+	border-color: var(--tmdt-primary);
+	background: var(--tmdt-primary-soft);
+}
+
+.tmdt-modepick__item input:checked + .tmdt-modepick__tick {
+	border-color: var(--tmdt-primary);
+	background: var(--tmdt-primary);
+	color: var(--tmdt-on-primary, var(--tmdt-surface));
+}
+
+.tmdt-modepick__item input:focus-visible + .tmdt-modepick__tick {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+}
+
+.tmdt-booking__fee {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+	color: var(--tmdt-primary);
+	font-size: 30px;
+	font-weight: 700;
+}
+
+.tmdt-booking__fee small {
+	color: var(--tmdt-text-2);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.tmdt-booking__steps {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+	counter-reset: tmdt-step;
+}
+
+.tmdt-booking__steps li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	counter-increment: tmdt-step;
+}
+
+.tmdt-booking__steps li::before {
+	content: counter(tmdt-step);
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--tmdt-primary-soft);
+	color: var(--tmdt-primary);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.tmdt-skillpics figure {
+	position: relative;
+	margin: 0;
+}
+
+.tmdt-skillpics figure img {
+	display: block;
+}
+
+.tmdt-skillpics figcaption {
+	position: absolute;
+	left: 8px;
+	bottom: 8px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--tmdt-scrim-strong);
+	color: var(--tmdt-on-dark);
+	font-size: 12px;
+}
+
+.tmdt-skillpics--portfolio figure img {
+	aspect-ratio: 16 / 9;
+	object-position: center;
+}
+
+.tmdt-skillpics--proof figure img {
+	aspect-ratio: 4 / 3;
+	object-position: center top;
+}
+
+.tmdt-profile__bar {
+	display: none;
 }
 
 .tmdt-gallery__main {
@@ -5720,6 +5962,57 @@ a.tmdt-ranklist__name:hover {
 	.tmdt-profile__cols,
 	.tmdt-auth {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.tmdt-booking {
+		position: static;
+		max-height: none;
+		overflow: visible;
+		scroll-margin-top: calc(var(--tmdt-header-h, 72px) + 12px);
+	}
+
+	/* Thanh nút dính dưới màn hình: giá + nhắn tin + nút chính. */
+	.single-tmdt_provider {
+		padding-bottom: 64px;
+	}
+
+	.tmdt-profile__cta {
+		display: none;
+	}
+
+	.tmdt-profile__bar {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 95;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid var(--tmdt-line);
+		background: var(--tmdt-surface);
+		box-shadow: 0 -4px 16px var(--tmdt-primary-faint);
+	}
+
+	.tmdt-profile__bar-price {
+		display: flex;
+		align-items: baseline;
+		flex: 1;
+		margin: 0;
+		color: var(--tmdt-primary);
+		font-size: 20px;
+		font-weight: 700;
+	}
+
+	.tmdt-profile__bar-price small {
+		color: var(--tmdt-text-2);
+		font-size: 12px;
+		font-weight: 400;
+	}
+
+	.single-tmdt_provider .tmdt-chatfab {
+		display: none;
 	}
 
 	.tmdt-account {

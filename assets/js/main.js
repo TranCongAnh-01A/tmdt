@@ -226,6 +226,17 @@
 		});
 	});
 
+	/* Chọn hình thức (Coach) trên hồ sơ */
+	$$('[data-modepick]').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			$$('[data-modepick]', btn.parentNode).forEach(function (b) {
+				var on = b === btn;
+				b.classList.toggle('is-active', on);
+				b.setAttribute('aria-checked', on ? 'true' : 'false');
+			});
+		});
+	});
+
 	/* Tab: [data-tab] bật [data-tab-panel] cùng tên trong cùng khối (nếu có). */
 	$$('[data-tab]').forEach(function (btn) {
 		btn.addEventListener('click', function () {
