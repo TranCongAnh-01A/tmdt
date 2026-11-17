@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-dash-income",
+	"title": "Kênh Provider: Thu nhập",
+	"category": "tmdt",
+	"icon": "chart-line",
+	"description": "Biểu đồ thu nhập 7 ngày, tổng nhận và thu nhập tháng này theo dịch vụ (minh họa).",
+	"keywords": [
+		"provider",
+		"thu nhập",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Thu nhập"
+		},
+		"subtitle": {
+			"type": "string",
+			"default": "Tháng này theo dịch vụ"
+		},
+		"editorNote": {
+			"type": "string",
+			"default": "Phí kết nối thuộc về nền tảng. Phí dựng video hai bên tự thỏa thuận."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

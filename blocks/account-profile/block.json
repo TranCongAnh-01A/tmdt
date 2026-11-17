@@ -1,0 +1,127 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-profile",
+	"title": "Tài khoản: Thông tin cá nhân",
+	"category": "tmdt",
+	"icon": "admin-users",
+	"description": "Form sửa thông tin (minh họa): ảnh bìa, ảnh đại diện, các ô thông tin, nhãn game, ảnh bìa, cài đặt thông báo.",
+	"keywords": [
+		"thông tin",
+		"hồ sơ",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"cities": {
+			"type": "array",
+			"default": [
+				{
+					"name": "Hà Nội"
+				},
+				{
+					"name": "TP. Hồ Chí Minh"
+				},
+				{
+					"name": "Đà Nẵng"
+				},
+				{
+					"name": "Hải Phòng"
+				},
+				{
+					"name": "Cần Thơ"
+				},
+				{
+					"name": "Khác"
+				}
+			]
+		},
+		"langs": {
+			"type": "array",
+			"default": [
+				{
+					"value": "vi",
+					"label": "Tiếng Việt"
+				},
+				{
+					"value": "en",
+					"label": "English"
+				}
+			]
+		},
+		"zones": {
+			"type": "array",
+			"default": [
+				{
+					"value": "Asia/Ho_Chi_Minh",
+					"label": "GMT+7 (Việt Nam)"
+				},
+				{
+					"value": "Asia/Singapore",
+					"label": "GMT+8 (Singapore)"
+				},
+				{
+					"value": "Asia/Tokyo",
+					"label": "GMT+9 (Nhật Bản)"
+				}
+			]
+		},
+		"gamesTitle": {
+			"type": "string",
+			"default": "Nhãn game"
+		},
+		"coverTitle": {
+			"type": "string",
+			"default": "Ảnh bìa"
+		},
+		"coverHint": {
+			"type": "string",
+			"default": "Hãy tải ảnh thật lên, bạn sẽ trở nên gần gũi hơn."
+		},
+		"notifyTitle": {
+			"type": "string",
+			"default": "Cài đặt thông báo"
+		},
+		"notify": {
+			"type": "array",
+			"default": [
+				{
+					"value": "email",
+					"title": "Email",
+					"text": "Đơn mới, thanh toán, khiếu nại.",
+					"on": true
+				},
+				{
+					"value": "push",
+					"title": "Thông báo trên trình duyệt",
+					"text": "Tin nhắn mới khi đang mở web.",
+					"on": true
+				},
+				{
+					"value": "zalo",
+					"title": "Zalo",
+					"text": "Nhắc lịch chơi đã hẹn.",
+					"on": false
+				},
+				{
+					"value": "tele",
+					"title": "Telegram",
+					"text": "Nhắc lịch chơi đã hẹn.",
+					"on": false
+				}
+			]
+		},
+		"submit": {
+			"type": "string",
+			"default": "Xác nhận"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

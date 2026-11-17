@@ -68,7 +68,7 @@ tmdt/                              # Gốc site WordPress
 | Popup thanh toán | `<dialog>` dùng chung cho Thuê / Đặt lịch / Kết nối; Editor mở khóa chat sau khi trả phí | Xong (minh họa, không trừ kim cương thật) |
 | Trang nội dung | Điều khoản, chính sách, hỗ trợ, quy tắc cộng đồng | Xong (v2) |
 | Nội dung trong admin | Provider, Game, Dịch vụ, Menu, Tùy biến | Xong |
-| Giao diện dạng khối trong admin | Mỗi phần giao diện là một khối GGStudio trong trình soạn thảo Trang (xem trước thật, sửa chữ trực tiếp, sắp xếp, thêm/bớt); [phân tích + tiến độ](./plan/dua_giao_dien_vao_admin_analysis_20261117.md) | Đang làm: phase 0–2 xong (nền tảng, Bảng xếp hạng, Trang chủ, 3 trang thuê) |
+| Giao diện dạng khối trong admin | Mỗi phần giao diện là một khối GGStudio trong trình soạn thảo Trang (xem trước thật, sửa chữ trực tiếp, sắp xếp, thêm/bớt); [phân tích + tiến độ](./plan/dua_giao_dien_vao_admin_analysis_20261117.md) | Đang làm: phase 0–3 xong, 20/20 Trang có khối (28 khối GGStudio); còn phase 4 (dọn, tài liệu cho giảng viên) |
 | Bảng xếp hạng, Nạp kim cương, Ví, Lịch sử ví, Tin nhắn, Lịch sử đặt đơn, Theo dõi, Thông tin cá nhân, Đăng nhập/Đăng ký, Trở thành Provider, Tổng quan (Kênh Provider) | Giao diện với dữ liệu minh họa | Xong (v2); khu tài khoản (trang 10–17) tinh chỉnh 17/11 |
 | Plugin thanh toán | VNPay/PayOS cho nạp kim cương | Chưa làm (làm sau cùng, Opus review); [bàn giao](./plan/plugin_thanh_toan_ban_giao_20261117.md) |
 

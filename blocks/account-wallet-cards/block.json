@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-wallet-cards",
+	"title": "Ví: Số dư và tỷ giá",
+	"category": "tmdt",
+	"icon": "money",
+	"description": "Hai thẻ kim cương (đang có để thuê, nhận được khi làm Provider để rút) và tỷ giá nạp/rút (tỷ giá rút ở Tùy biến).",
+	"keywords": [
+		"ví",
+		"số dư",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"gemTitle": {
+			"type": "string",
+			"default": "Kim cương đang có"
+		},
+		"gemText": {
+			"type": "string",
+			"default": "Dùng để thuê Partner, Coach và kết nối Editor."
+		},
+		"gemBtn": {
+			"type": "string",
+			"default": "Nạp"
+		},
+		"earnTitle": {
+			"type": "string",
+			"default": "Kim cương nhận được (Provider)"
+		},
+		"earnBtn": {
+			"type": "string",
+			"default": "Rút"
+		},
+		"payout": {
+			"type": "string",
+			"default": "Cần KYC · xử lý 1–3 ngày làm việc"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

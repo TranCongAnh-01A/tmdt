@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-following",
+	"title": "Tài khoản: Danh sách theo dõi",
+	"category": "tmdt",
+	"icon": "heart",
+	"description": "Tiêu đề kèm 2 tab Theo dõi / Người hâm mộ, lọc theo dịch vụ, thẻ Provider có nút Hủy theo dõi (minh họa).",
+	"keywords": [
+		"theo dõi",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"tabFollowing": {
+			"type": "string",
+			"default": "Theo dõi"
+		},
+		"tabFans": {
+			"type": "string",
+			"default": "Người hâm mộ"
+		},
+		"unfollow": {
+			"type": "string",
+			"default": "Hủy theo dõi"
+		},
+		"refollow": {
+			"type": "string",
+			"default": "Theo dõi lại"
+		},
+		"fansEmpty": {
+			"type": "string",
+			"default": "Chưa có người hâm mộ nào."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false,
+		"className": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

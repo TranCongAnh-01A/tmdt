@@ -1,0 +1,105 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-apply",
+	"title": "Tài khoản: Đăng ký Provider",
+	"category": "tmdt",
+	"icon": "id",
+	"description": "Form đăng ký làm Provider (minh họa): banner, 5 bước, chọn dịch vụ (phí ở Tùy biến), thông tin Coach/Editor, KYC, gửi đơn.",
+	"keywords": [
+		"provider",
+		"đăng ký",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"bannerTitle": {
+			"type": "string",
+			"default": "Trở thành cao thủ"
+		},
+		"bannerSub": {
+			"type": "string",
+			"default": "Biến đam mê thành thu nhập"
+		},
+		"steps": {
+			"type": "array",
+			"default": [
+				{
+					"text": "Gửi đơn"
+				},
+				{
+					"text": "KYC"
+				},
+				{
+					"text": "Admin duyệt"
+				},
+				{
+					"text": "Ký hợp đồng"
+				},
+				{
+					"text": "Mở hồ sơ"
+				}
+			]
+		},
+		"svcTitle": {
+			"type": "string",
+			"default": "1. Chọn dịch vụ"
+		},
+		"svcNote": {
+			"type": "string",
+			"default": "chọn được nhiều"
+		},
+		"partnerText": {
+			"type": "string",
+			"default": "Chơi game cùng người thuê cho vui, tính tiền theo giờ."
+		},
+		"coachText": {
+			"type": "string",
+			"default": "Luyện cùng, chỉ lỗi, phân tích trận. Cần minh chứng rank."
+		},
+		"editorText": {
+			"type": "string",
+			"default": "Dựng highlight, montage. Người thuê trả phí kết nối để chat."
+		},
+		"coachTitle": {
+			"type": "string",
+			"default": "Thông tin Coach"
+		},
+		"coachHint": {
+			"type": "string",
+			"default": "Hồ sơ Coach chỉ hiện công khai sau khi Admin thẩm định minh chứng rank và kỹ năng."
+		},
+		"editorTitle": {
+			"type": "string",
+			"default": "Thông tin Editor"
+		},
+		"kycTitle": {
+			"type": "string",
+			"default": "2. Xác minh danh tính (KYC)"
+		},
+		"kycHint": {
+			"type": "string",
+			"default": "Bắt buộc trước khi ký hợp đồng và rút tiền. Ảnh chỉ dùng để Admin đối chiếu."
+		},
+		"refundHint": {
+			"type": "string",
+			"default": "Hoàn lại toàn bộ nếu Admin từ chối đơn."
+		},
+		"submit": {
+			"type": "string",
+			"default": "Gửi đơn đăng ký"
+		},
+		"doneNote": {
+			"type": "string",
+			"default": "Đã gửi đơn (minh họa). Admin sẽ duyệt trong 24 giờ, sau đó bạn ký hợp đồng điện tử."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

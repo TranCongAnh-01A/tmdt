@@ -219,6 +219,8 @@ Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Template 
 | Tên thương hiệu, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → GGStudio | `tmdt_option()` trong `inc/customizer.php` |
 | Bố cục và chữ trang chủ (banner, 3 ô dịch vụ, Đang online, Nổi bật, Dịch vụ Editor, Cách hoạt động, Bảng xếp hạng tháng, Vì sao an toàn, dải kêu gọi) — từ 17/11/2026 | Trang → Trang chủ → Sửa: các khối GGStudio "Trang chủ: ..." (bấm vào chữ để gõ, hoặc cột phải) | `blocks/home-*/` |
 | Bố cục và chữ dải đầu 3 trang thuê (dòng nhỏ, tiêu đề, mô tả, các bước Coach/Editor — dùng chung với hồ sơ Provider và popup), cách hiện danh sách — từ 17/11/2026 | Trang → Thuê Partner / Thuê Coach / Dịch vụ Editor → Sửa: khối "Trang thuê: Dải đầu trang", "Trang thuê: Danh sách Provider" | `blocks/rent-hero/`, `blocks/rent-list/` |
+| Tiêu đề, mô tả và nội dung 8 trang tài khoản (Theo dõi, Đơn, Kênh Provider, Ví, Lịch sử ví, Nạp, Thông tin cá nhân, Trở thành Provider): phương thức thanh toán, các bước đăng ký, tỉnh/thành, kênh thông báo… — từ 17/11/2026 | Trang → <tên trang> → Sửa: khối "Tài khoản: ...", "Ví: ...", "Kênh Provider: ..." (cột trái lấy từ Menu tài khoản) | `blocks/account-*/` |
+| Tin nhắn, Đăng nhập, Đăng ký — từ 17/11/2026 | Trang → Tin nhắn / Đăng nhập / Đăng ký → Sửa: khối "Tin nhắn: Hộp trò chuyện", "Đăng nhập / Đăng ký" | `blocks/chat/`, `blocks/auth/` |
 | Bố cục và chữ trang Bảng xếp hạng — từ 17/11/2026 | Trang → Bảng xếp hạng → Sửa: khối "Bảng xếp hạng" | `blocks/ranking/` |
 | Trang chủ | Cài đặt → Đọc: trang chủ tĩnh = "Trang chủ" | `front-page.php` |
 

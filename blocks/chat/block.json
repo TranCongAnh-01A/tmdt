@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/chat",
+	"title": "Tin nhắn: Hộp trò chuyện",
+	"category": "tmdt",
+	"icon": "format-chat",
+	"description": "Danh sách cuộc trò chuyện và khung chat (minh họa). ?voi=<slug Provider> trên đường dẫn để mở sẵn một cuộc trò chuyện.",
+	"keywords": [
+		"chat",
+		"tin nhắn",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

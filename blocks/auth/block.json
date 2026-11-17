@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/auth",
+	"title": "Đăng nhập / Đăng ký",
+	"category": "tmdt",
+	"icon": "lock",
+	"description": "Khung đăng nhập hoặc đăng ký (minh họa, chưa nối xác thực): cột giới thiệu 3 dịch vụ + form.",
+	"keywords": [
+		"đăng nhập",
+		"đăng ký",
+		"login",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"mode": {
+			"type": "string",
+			"enum": [
+				"login",
+				"register"
+			],
+			"default": "login"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"artTitle": {
+			"type": "string",
+			"default": "Một tài khoản cho cả 3 dịch vụ"
+		},
+		"services": {
+			"type": "array",
+			"default": [
+				{
+					"type": "partner",
+					"title": "Partner",
+					"sub": "Chơi cùng bạn"
+				},
+				{
+					"type": "coach",
+					"title": "Coach",
+					"sub": "Dạy và chơi cùng bạn luyện"
+				},
+				{
+					"type": "editor",
+					"title": "Editor",
+					"sub": "Dựng clip cho bạn"
+				}
+			]
+		},
+		"walletTitle": {
+			"type": "string",
+			"default": "Một ví kim cương dùng chung"
+		},
+		"walletText": {
+			"type": "string",
+			"default": "Nạp một lần, thuê Partner, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý."
+		},
+		"submit": {
+			"type": "string",
+			"default": ""
+		},
+		"safe": {
+			"type": "string",
+			"default": "{thuong_hieu} không bao giờ hỏi mật khẩu hay mã xác minh qua tin nhắn, và không yêu cầu chuyển tiền cho cá nhân."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

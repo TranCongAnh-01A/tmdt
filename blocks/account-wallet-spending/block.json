@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-wallet-spending",
+	"title": "Ví: Chi tiêu theo dịch vụ",
+	"category": "tmdt",
+	"icon": "chart-bar",
+	"description": "Thanh chi tiêu kim cương theo Partner / Coach / Editor và tổng đã chi (dữ liệu minh họa).",
+	"keywords": [
+		"ví",
+		"chi tiêu",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Chi tiêu"
+		},
+		"notePartner": {
+			"type": "string",
+			"default": "Theo giờ"
+		},
+		"noteCoach": {
+			"type": "string",
+			"default": "Theo giờ"
+		},
+		"noteEditor": {
+			"type": "string",
+			"default": "Phí kết nối 1 giờ"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

@@ -2,7 +2,8 @@
 /**
  * Template Name: GGStudio: Tin nhắn
  *
- * Trang Tin nhắn: hộp trò chuyện đầy đủ (?voi=<slug Provider> để mở sẵn một cuộc trò chuyện).
+ * Nội dung Trang (Trang → Sửa): khối "Tin nhắn: Hộp trò chuyện" (?voi=<slug Provider> để mở sẵn một cuộc trò chuyện).
+ * Trang chưa có khối thì vẽ bố cục mặc định (tmdt_block_layouts()['chat'] trong inc/blocks.php).
  *
  * @package woodmart-child
  */
@@ -10,9 +11,5 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header( 'tmdt' );
-?>
-<div class="tmdt-wrap tmdt-chatpage">
-	<?php get_template_part( 'template-parts/chat', null, array( 'mode' => 'page' ) ); ?>
-</div>
-<?php
+tmdt_the_blocks( 'chat' );
 get_footer( 'tmdt' );

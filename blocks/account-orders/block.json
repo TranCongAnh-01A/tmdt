@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-orders",
+	"title": "Tài khoản: Lịch sử đặt đơn",
+	"category": "tmdt",
+	"icon": "clipboard",
+	"description": "Đơn của người thuê theo 4 trạng thái, lọc theo dịch vụ (dữ liệu minh họa).",
+	"keywords": [
+		"đơn",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		},
+		"filterEmpty": {
+			"type": "string",
+			"default": "Không có đơn nào của dịch vụ này."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

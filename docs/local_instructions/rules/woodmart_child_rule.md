@@ -28,7 +28,7 @@
 - Template **không truy vấn trực tiếp**: lấy dữ liệu qua hàm trong `inc/data.php`, `inc/setup.php`, `inc/customizer.php`.
 - Màn hình mới = một file `page-templates/template-<ten>.php` có dòng `Template Name: GGStudio: <tên>`, gọi `get_header( 'tmdt' )` / `get_footer( 'tmdt' )`, rồi tạo Trang tương ứng trong admin (thêm vào `tools/seed-demo.php` để dựng lại được).
 - Đường dẫn tới màn hình khác dùng `tmdt_url( '<tên>' )`, không viết cứng URL.
-- Trang đã chuyển sang khối: template chỉ còn `get_header( 'tmdt' )` → `tmdt_the_blocks( '<bố cục>' )` → `get_footer( 'tmdt' )`; chữ và bố cục nằm trong khối, không đặt lại vào template hay Tùy biến. `render.php` escape mọi thuộc tính khi in (thuộc tính do người sửa Trang nhập).
+- Trang đã chuyển sang khối (mọi Trang GGStudio từ 17/11): template chỉ còn `get_header( 'tmdt' )` → `tmdt_the_blocks( '<bố cục>' )` → `get_footer( 'tmdt' )` (trang tài khoản thêm `account-start` với `'head' => false` và `account-end` quanh nó); chữ và bố cục nằm trong khối, không đặt lại vào template hay Tùy biến. `render.php` escape mọi thuộc tính khi in (thuộc tính do người sửa Trang nhập).
 - Màu, font, khoảng cách dùng biến `--tmdt-*` trong `main.css`; khoảng cách theo thang 4px (`--tmdt-s1` … `--tmdt-s8`).
 - Mọi phần tử bấm được có hover, focus nhìn thấy được và `cursor: pointer`.
 - Escape khi in ra; sanitize khi đọc `$_GET` / `$_POST`; nonce cho form lưu dữ liệu.

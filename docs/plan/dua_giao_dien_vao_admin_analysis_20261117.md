@@ -127,8 +127,8 @@ Plugin thanh toán vẫn làm **sau cùng**, sau phase 5. Khối `topup` giữ n
 |---|---|---|
 | 0. Nền tảng + Bảng xếp hạng | Xong 17/11 (commit `cf762ef`) | `inc/blocks.php`, `blocks/ranking/`, `assets/js/editor-blocks.js`, `assets/css/editor.css`, `tools/seed-page-blocks.php`. Trang Bảng xếp hạng = khối `tmdt/ranking` |
 | 1. Trang chủ | Xong 17/11 (commit `1c8100c`) | 9 khối `blocks/home-*` (banner, 3 ô dịch vụ, Đang online, Nổi bật, Dịch vụ Editor, Cách hoạt động, Bảng xếp hạng tháng, Vì sao an toàn, Kêu gọi Provider). Cột game trái giữ trong `front-page.php`. Danh sách Provider tính chung ở `tmdt_home_lists()` để không lặp người dù đổi thứ tự khối. Mục "GGStudio: nội dung trang chủ" và 4 ô banner đã gỡ khỏi Tùy biến |
-| 2. 3 trang thuê | Xong 17/11 (chờ commit) | 2 khối dùng chung, chọn dịch vụ trong khối: `blocks/rent-hero` (dòng nhỏ, tiêu đề, mô tả, các bước, phí kết nối Editor) và `blocks/rent-list` (số người, sắp xếp, ô phong cách, lưới thẻ, Xem thêm; bộ lọc vẫn qua đường dẫn). Cột game trái giữ trong `template-parts/list-page.php`. Các bước Coach/Editor đọc lại ở hồ sơ Provider và popup thanh toán qua `tmdt_rent_steps()`. Gỡ 21 ô chữ dải đầu khỏi Tùy biến |
-| 3. Tin nhắn, Đăng nhập/Đăng ký, khu tài khoản | Chưa | |
+| 2. 3 trang thuê | Xong 17/11 (commit `d483d1c`) | 2 khối dùng chung, chọn dịch vụ trong khối: `blocks/rent-hero` (dòng nhỏ, tiêu đề, mô tả, các bước, phí kết nối Editor) và `blocks/rent-list` (số người, sắp xếp, ô phong cách, lưới thẻ, Xem thêm; bộ lọc vẫn qua đường dẫn). Cột game trái giữ trong `template-parts/list-page.php`. Các bước Coach/Editor đọc lại ở hồ sơ Provider và popup thanh toán qua `tmdt_rent_steps()`. Gỡ 21 ô chữ dải đầu khỏi Tùy biến |
+| 3. Tin nhắn, Đăng nhập/Đăng ký, khu tài khoản | Xong 17/11 (chờ commit) | 16 khối: `account-head` (tiêu đề + mô tả, dùng chung 7 trang), `account-following` (có tab), `account-orders`, `account-history`, `account-topup` (form nạp, phương thức sửa được), `account-profile` (danh sách tỉnh/thành, ngôn ngữ, múi giờ, kênh thông báo sửa được), `account-apply` (5 bước, mô tả dịch vụ sửa được), 3 khối Ví, 4 khối Kênh Provider, `chat`, `auth` (chọn Đăng nhập/Đăng ký). Cột trái giữ trong `account-start.php` (`'head' => false`). 20/20 Trang có khối |
 | 4. Dọn + tài liệu cho giảng viên | Chưa | |
 | 5. Review (Opus) | Phiên khác | |
 
@@ -136,6 +136,7 @@ Plugin thanh toán vẫn làm **sau cùng**, sau phase 5. Khối `topup` giữ n
 1. Tạo `blocks/<tên>/block.json` (`"name": "tmdt/<tên>"`, `"category": "tmdt"`, `"apiVersion": 3`, `"editorScript": "tmdt-editor-blocks"`, `"render": "file:./render.php"`, thuộc tính kèm giá trị mặc định = chữ đang có).
 2. `render.php`: chép HTML từ template cũ, đổi chữ cố định thành `$attributes[...]`, bọc ngoài cùng bằng `get_block_wrapper_attributes()`. Chữ nào muốn sửa trực tiếp thì thêm `tmdt_block_edit( 'tên' )` vào thẻ chỉ chứa chữ đó.
 3. `fields.php`: trả mảng ô chỉnh (`text`, `textarea`, `number`, `select`, `toggle`, `media`, `items`). Không cần sửa JS.
+   Hàm phụ: `tmdt_block_text()` (chữ, có giá trị dự phòng), `tmdt_block_items()` (danh sách mục), `tmdt_brand_text()` (`{thuong_hieu}`), `tmdt_block_edit_span()` (chữ sửa trực tiếp nằm chung thẻ với thứ khác), `tmdt_block_head()` (đầu khối trang chủ).
 4. Thêm khối vào bố cục của Trang trong `tmdt_block_layouts()`; template của Trang gọi `tmdt_the_blocks( '<bố cục>' )`.
 5. Chép chữ từ Tùy biến: thêm vào `$tmdt_from_customizer` trong `tools/seed-page-blocks.php`, chạy script; xong thì gỡ ô đó khỏi Tùy biến (phase 4).
 6. Kiểm tra: `php -l`, `node --check`; mở Trang trong admin (bản xem trước, sửa trực tiếp, cột phải); ngoài web 1440/375 so với HTML cũ.

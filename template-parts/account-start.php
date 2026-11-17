@@ -4,7 +4,8 @@
  * + vùng nội dung. Đóng bằng template-parts/account-end.php.
  *
  * $args: title (tiêu đề trang; mặc định là tên Trang), desc (một dòng mô tả dưới tiêu đề),
- *        tabs (mảng [ key => nhãn ] nếu tiêu đề là các tab).
+ *        tabs (mảng [ key => nhãn ] nếu tiêu đề là các tab),
+ *        head (false: không in tiêu đề vì khối GGStudio của Trang đã in, xem blocks/account-head).
  *
  * @package woodmart-child
  */
@@ -74,7 +75,9 @@ $tmdt_modes         = array(
 	</aside>
 
 	<div class="tmdt-account__main">
-		<?php if ( ! empty( $args['tabs'] ) ) : ?>
+		<?php if ( isset( $args['head'] ) && false === $args['head'] ) : ?>
+			<?php // Tiêu đề do khối "Tài khoản: Tiêu đề trang" (hoặc khối có tab) trong nội dung Trang in ra. ?>
+		<?php elseif ( ! empty( $args['tabs'] ) ) : ?>
 			<?php // Trang có tab vẫn có tiêu đề trang như mọi trang tài khoản khác. ?>
 			<h1 class="tmdt-account__title"><?php echo esc_html( isset( $args['title'] ) ? $args['title'] : get_the_title() ); ?></h1>
 			<div class="tmdt-account__tabs" role="tablist">

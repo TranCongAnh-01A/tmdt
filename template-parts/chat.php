@@ -2,7 +2,8 @@
 /**
  * Hộp trò chuyện: danh sách cuộc trò chuyện + khung chat (minh họa, tin gửi chỉ hiện trên trình duyệt).
  *
- * $args: mode ('drawer' = bảng trượt bên phải, mở bằng nút [data-chat-open]; 'page' = nằm trong trang Tin nhắn).
+ * $args: mode ('drawer' = bảng trượt bên phải, mở bằng nút [data-chat-open]; 'page' = nằm trong trang Tin nhắn),
+ *        title (trang Tin nhắn: tiêu đề, mặc định tên Trang), title_edit (thuộc tính sửa trực tiếp, do khối truyền).
  *
  * @package woodmart-child
  */
@@ -65,7 +66,7 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 					<span><?php esc_html_e( 'Ẩn hộp thoại', 'woodmart-child' ); ?></span>
 				</button>
 			<?php else : ?>
-				<h1><?php the_title(); ?></h1>
+				<h1<?php echo isset( $args['title_edit'] ) ? $args['title_edit'] : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chuỗi từ tmdt_block_edit(), đã escape. ?>><?php echo esc_html( ! empty( $args['title'] ) ? $args['title'] : get_the_title() ); ?></h1>
 			<?php endif; ?>
 		</div>
 		<ul role="tablist" aria-orientation="vertical">

@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-history",
+	"title": "Tài khoản: Lịch sử ví",
+	"category": "tmdt",
+	"icon": "list-view",
+	"description": "Bảng giao dịch kim cương theo loại Nạp / Chi / Nhận / Hoàn (dữ liệu minh họa).",
+	"keywords": [
+		"ví",
+		"giao dịch",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"showDates": {
+			"type": "boolean",
+			"default": true
+		},
+		"search": {
+			"type": "string",
+			"default": "Tìm kiếm"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

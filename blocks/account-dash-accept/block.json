@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-dash-accept",
+	"title": "Kênh Provider: Nhận khách",
+	"category": "tmdt",
+	"icon": "yes-alt",
+	"description": "Công tắc nhận khách, link hồ sơ công khai và trạng thái từng dịch vụ đã đăng ký (minh họa).",
+	"keywords": [
+		"provider",
+		"nhận khách",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Nhận khách"
+		},
+		"hint": {
+			"type": "string",
+			"default": "Tắt khi bận: hồ sơ vẫn hiện nhưng khách không gửi yêu cầu thuê được."
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

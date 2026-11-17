@@ -209,6 +209,95 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 					array( 'tmdt/rent-list', array( 'type' => 'editor' ) ),
 				),
 			),
+			'chat' => array(
+				'title'  => __( 'Tin nhắn', 'woodmart-child' ),
+				'page'   => 'tin-nhan',
+				'blocks' => array(
+					array( 'tmdt/chat', array() ),
+				),
+			),
+			'login' => array(
+				'title'  => __( 'Đăng nhập', 'woodmart-child' ),
+				'page'   => 'dang-nhap',
+				'blocks' => array(
+					array( 'tmdt/auth', array( 'mode' => 'login' ) ),
+				),
+			),
+			'register' => array(
+				'title'  => __( 'Đăng ký', 'woodmart-child' ),
+				'page'   => 'dang-ky',
+				'blocks' => array(
+					array( 'tmdt/auth', array( 'mode' => 'register' ) ),
+				),
+			),
+			'following' => array(
+				'title'  => __( 'Danh sách theo dõi', 'woodmart-child' ),
+				'page'   => 'theo-doi',
+				'blocks' => array(
+					array( 'tmdt/account-following', array() ),
+				),
+			),
+			'orders' => array(
+				'title'  => __( 'Lịch sử đặt đơn', 'woodmart-child' ),
+				'page'   => 'don-cua-toi',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Partner và Coach tính theo giờ. Editor là phí kết nối để mở chat trong 1 giờ.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-orders', array() ),
+				),
+			),
+			'dashboard' => array(
+				'title'  => __( 'Kênh Provider', 'woodmart-child' ),
+				'page'   => 'kenh-provider',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Theo dõi dịch vụ đang cung cấp, thu nhập và khách đang nhắn tin.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-dash-accept', array() ),
+					array( 'tmdt/account-dash-stats', array() ),
+					array( 'tmdt/account-dash-income', array() ),
+					array( 'tmdt/account-dash-inbox', array() ),
+				),
+			),
+			'wallet' => array(
+				'title'  => __( 'Ví kim cương', 'woodmart-child' ),
+				'page'   => 'vi',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Kim cương nạp dùng để thuê. Kim cương nhận được khi làm Provider thì rút về ngân hàng.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-wallet-cards', array() ),
+					array( 'tmdt/account-wallet-spending', array() ),
+					array( 'tmdt/account-wallet-recent', array() ),
+				),
+			),
+			'wallet_history' => array(
+				'title'  => __( 'Lịch sử ví', 'woodmart-child' ),
+				'page'   => 'lich-su-vi',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Nạp, chi cho từng dịch vụ, kim cương nhận được khi làm Provider và tiền hoàn.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-history', array() ),
+				),
+			),
+			'topup' => array(
+				'title'  => __( 'Nạp kim cương', 'woodmart-child' ),
+				'page'   => 'nap-kim-cuong',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Nạp tiền để nhận kim cương, dùng thuê Partner, Coach và kết nối Editor.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-topup', array() ),
+				),
+			),
+			'profile' => array(
+				'title'  => __( 'Thông tin cá nhân', 'woodmart-child' ),
+				'page'   => 'thong-tin-ca-nhan',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Thông tin hiện trên hồ sơ của bạn. Số điện thoại cần xác minh trước khi thanh toán hoặc nhận khách.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-profile', array() ),
+				),
+			),
+			'apply' => array(
+				'title'  => __( 'Trở thành Provider', 'woodmart-child' ),
+				'page'   => 'dang-ky-provider',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Một tài khoản đăng ký được nhiều dịch vụ, không giới hạn số game. Admin từ chối thì hoàn phí đăng ký.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-apply', array() ),
+				),
+			),
 			'ranking' => array(
 				'title'  => __( 'Bảng xếp hạng', 'woodmart-child' ),
 				'page'   => 'bang-xep-hang',
@@ -394,6 +483,38 @@ if ( ! function_exists( 'tmdt_block_head' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_block_items' ) ) {
+	/**
+	 * Danh sách mục (thuộc tính dạng mảng) của khối, mỗi mục chắc chắn là mảng có đủ các ô.
+	 *
+	 * @param array $attributes Thuộc tính khối.
+	 * @param string $key       Tên thuộc tính.
+	 * @param array  $fields    Ô mặc định của mỗi mục: [ ô => giá trị ].
+	 * @return array
+	 */
+	function tmdt_block_items( $attributes, $key, $fields ) {
+		$out = array();
+		if ( isset( $attributes[ $key ] ) && is_array( $attributes[ $key ] ) ) {
+			foreach ( $attributes[ $key ] as $item ) {
+				$out[] = wp_parse_args( (array) $item, $fields );
+			}
+		}
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_brand_text' ) ) {
+	/**
+	 * Thay {thuong_hieu} trong chữ của khối bằng tên thương hiệu (Tùy biến → GGStudio).
+	 *
+	 * @param string $text Chữ.
+	 * @return string
+	 */
+	function tmdt_brand_text( $text ) {
+		return str_replace( '{thuong_hieu}', tmdt_brand_name(), (string) $text );
+	}
+}
+
 if ( ! function_exists( 'tmdt_is_block_preview' ) ) {
 	/**
 	 * Đang vẽ bản xem trước cho trình soạn thảo (REST /wp/v2/block-renderer/) hay không.
@@ -406,6 +527,20 @@ if ( ! function_exists( 'tmdt_is_block_preview' ) ) {
 		}
 		$route = isset( $GLOBALS['wp']->query_vars['rest_route'] ) ? (string) $GLOBALS['wp']->query_vars['rest_route'] : '';
 		return 0 === strpos( $route, '/wp/v2/block-renderer/' );
+	}
+}
+
+if ( ! function_exists( 'tmdt_block_edit_span' ) ) {
+	/**
+	 * Chữ sửa trực tiếp được khi nó nằm chung thẻ với thứ khác (vd tiêu đề + số đếm nhỏ): trong bản xem trước
+	 * bọc chữ bằng <span data-tmdt-edit>, ngoài web in chữ như cũ (không thêm thẻ).
+	 *
+	 * @param string $path Tên thuộc tính (như tmdt_block_edit()).
+	 * @param string $text Chữ (chưa escape).
+	 * @return string HTML đã escape.
+	 */
+	function tmdt_block_edit_span( $path, $text ) {
+		return tmdt_is_block_preview() ? '<span' . tmdt_block_edit( $path ) . '>' . esc_html( $text ) . '</span>' : esc_html( $text );
 	}
 }
 

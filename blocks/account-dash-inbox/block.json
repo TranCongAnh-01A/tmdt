@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-dash-inbox",
+	"title": "Kênh Provider: Tin nhắn khách thuê",
+	"category": "tmdt",
+	"icon": "email",
+	"description": "Danh sách khách đang nhắn tin và link mở hộp tin nhắn (minh họa).",
+	"keywords": [
+		"provider",
+		"tin nhắn",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Tin nhắn khách thuê"
+		},
+		"more": {
+			"type": "string",
+			"default": "Mở hộp tin nhắn"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

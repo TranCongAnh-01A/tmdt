@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-head",
+	"title": "Tài khoản: Tiêu đề trang",
+	"category": "tmdt",
+	"icon": "heading",
+	"description": "Tiêu đề và một dòng mô tả ở đầu các trang tài khoản (cột trái giữ nguyên trong khung trang).",
+	"keywords": [
+		"tiêu đề",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"desc": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

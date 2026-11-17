@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-dash-stats",
+	"title": "Kênh Provider: Chỉ số",
+	"category": "tmdt",
+	"icon": "chart-pie",
+	"description": "5 thẻ chỉ số: xếp hạng, điểm đánh giá, đơn tháng này, thời gian trả lời, tỷ lệ chat thành đơn (minh họa).",
+	"keywords": [
+		"provider",
+		"chỉ số",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Chỉ số"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

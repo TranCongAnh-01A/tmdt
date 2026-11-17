@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-wallet-recent",
+	"title": "Ví: Giao dịch gần đây",
+	"category": "tmdt",
+	"icon": "backup",
+	"description": "Vài giao dịch mới nhất và link tới Lịch sử ví (dữ liệu minh họa).",
+	"keywords": [
+		"ví",
+		"giao dịch",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Giao dịch gần đây"
+		},
+		"more": {
+			"type": "string",
+			"default": "Xem tất cả"
+		},
+		"count": {
+			"type": "number",
+			"default": 5
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

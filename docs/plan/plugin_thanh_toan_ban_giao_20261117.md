@@ -6,14 +6,14 @@
 
 ## 1. Phần giao diện đã có (không làm lại)
 - Toàn bộ 18 trang giao diện đã tinh chỉnh xong ngày 17/11/2026 ([tiến độ](./tinh_chinh_giao_dien_plan_20261116.md) mục 6). Phiên plugin **chỉ** gắn thanh toán, không sửa giao diện khác nếu người dùng chưa yêu cầu.
-- Trang **Nạp kim cương**: `page-templates/template-topup.php`, slug `/nap-kim-cuong/` (`tmdt_url( 'topup' )`). Plugin bám vào các phần đã giữ sẵn:
+- Trang **Nạp kim cương**: slug `/nap-kim-cuong/` (`tmdt_url( 'topup' )`). **Từ 17/11/2026 form nằm trong khối GGStudio** "Tài khoản: Nạp kim cương": HTML ở `blocks/account-topup/render.php` (`page-templates/template-topup.php` chỉ còn khung cột trái + `tmdt_the_blocks( 'topup' )`). Plugin bám vào các phần đã giữ sẵn:
 
 | Phần | Giá trị |
 |---|---|
 | Form | `<form class="tmdt-form tmdt-topup" data-demo-form data-topup>`. Bỏ `data-demo-form` khi gắn thật (thuộc tính này chặn gửi và hiện dòng "Bản minh họa") |
 | ID tài khoản nhận | `name="id-nap"` |
 | Gói | `name="goi"`, `value` = số VNĐ, kèm `data-gems`, `data-unit` |
-| Phương thức | `name="phuong-thuc"`: `qr` (VietQR), `atm` (thẻ nội địa), `card` (Visa/Mastercard) |
+| Phương thức | `name="phuong-thuc"`: `qr` (VietQR), `atm` (thẻ nội địa), `card` (Visa/Mastercard). Danh sách sửa được trong khối (Trang → Nạp kim cương → Sửa → cột phải "Phương thức thanh toán", ô "Mã" là `value`); phương thức đầu tiên được chọn sẵn. Khi gắn plugin, đặt mã khớp với cổng thanh toán |
 | Đồng ý | ô `data-agree` mở khóa nút `data-agree-target` "Thanh toán ngay" |
 
 - **Bảng mệnh giá**: Tùy biến → GGStudio → `tmdt_packages` (mỗi dòng `VNĐ|kim cương|bonus`), đọc qua `tmdt_topup_packages()` trong `inc/demo-data.php`. Máy chủ phải **tra lại số kim cương từ bảng này theo `goi`**, không tin `data-gems` gửi lên. Dòng đầu `2000|7|` là **gói test 2.000đ** (thêm 17/11 để thử cổng thanh toán với số tiền nhỏ, đang được chọn sẵn); xong thì xoá dòng đó trong Tùy biến hoặc trong mặc định `inc/customizer.php`.

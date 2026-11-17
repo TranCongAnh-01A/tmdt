@@ -6,7 +6,9 @@
  * main.js chặn submit qua data-demo-form, auth.js chỉ kiểm tra ô ngay trên trình duyệt.
  * Kiểm tra tuổi, mật khẩu... ở đây chỉ để minh họa; bản thật phải kiểm tra lại ở máy chủ.
  *
- * $args: mode (login | register).
+ * $args: mode (login | register); chữ do khối "Đăng nhập / Đăng ký" (blocks/auth) truyền vào, thiếu thì dùng mặc định:
+ *        title (trống = tên Trang), art_title, services ([ [ type, title, sub ] ]), wallet_title, wallet_text,
+ *        submit (trống = theo chế độ), safe ({thuong_hieu} = tên thương hiệu), wrapper (thuộc tính thẻ bọc ngoài).
  *
  * @package woodmart-child
  */
@@ -20,11 +22,35 @@ $tmdt_brand    = tmdt_brand_name();
 // Ngày sinh muộn nhất còn đủ 18 tuổi (gợi ý cho ô ngày; auth.js tính lại theo ngày của máy người dùng).
 $tmdt_max_birth = wp_date( 'Y-m-d', strtotime( '-18 years', current_time( 'timestamp' ) ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 
-$tmdt_services = array(
+$tmdt_icons = array(
 	'partner' => 'users',
 	'coach'   => 'target',
 	'editor'  => 'clapper',
 );
+$tmdt_text  = wp_parse_args(
+	$args,
+	array(
+		'title'        => '',
+		'art_title'    => __( 'Một tài khoản cho cả 3 dịch vụ', 'woodmart-child' ),
+		'services'     => array(),
+		'wallet_title' => __( 'Một ví kim cương dùng chung', 'woodmart-child' ),
+		'wallet_text'  => __( 'Nạp một lần, thuê Partner, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý.', 'woodmart-child' ),
+		'submit'       => '',
+		/* translators: {thuong_hieu}: tên thương hiệu */
+		'safe'         => __( '{thuong_hieu} không bao giờ hỏi mật khẩu hay mã xác minh qua tin nhắn, và không yêu cầu chuyển tiền cho cá nhân.', 'woodmart-child' ),
+		'wrapper'      => 'class="tmdt-wrap tmdt-auth"',
+	)
+);
+if ( ! $tmdt_text['services'] ) {
+	foreach ( array_keys( $tmdt_icons ) as $tmdt_type ) {
+		$tmdt_text['services'][] = array(
+			'type'  => $tmdt_type,
+			'title' => tmdt_option( 'tmdt_svc_' . $tmdt_type . '_title' ),
+			'sub'   => tmdt_option( 'tmdt_svc_' . $tmdt_type . '_sub' ),
+		);
+	}
+}
+$tmdt_submit = '' !== trim( (string) $tmdt_text['submit'] ) ? $tmdt_text['submit'] : ( $tmdt_register ? __( 'Tạo tài khoản', 'woodmart-child' ) : __( 'Đăng nhập', 'woodmart-child' ) );
 
 $tmdt_fields = array();
 if ( $tmdt_register ) {
@@ -70,17 +96,21 @@ if ( $tmdt_register ) {
 	);
 }
 ?>
-<div class="tmdt-wrap tmdt-auth">
+<div <?php echo $tmdt_text['wrapper']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- chuỗi cố định hoặc từ get_block_wrapper_attributes(). ?>>
 	<aside class="tmdt-auth__art" aria-labelledby="tmdt-auth-art-title">
 		<p class="tmdt-auth__kicker"><?php echo esc_html( $tmdt_brand ); ?></p>
-		<h2 id="tmdt-auth-art-title"><?php esc_html_e( 'Một tài khoản cho cả 3 dịch vụ', 'woodmart-child' ); ?></h2>
+		<h2 id="tmdt-auth-art-title"<?php echo tmdt_block_edit( 'artTitle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_text['art_title'] ); ?></h2>
 		<ul class="tmdt-auth__svc">
-			<?php foreach ( $tmdt_services as $tmdt_type => $tmdt_ico ) : ?>
+			<?php foreach ( (array) $tmdt_text['services'] as $tmdt_i => $tmdt_svc ) : ?>
+				<?php
+				$tmdt_svc  = wp_parse_args( (array) $tmdt_svc, array( 'type' => 'partner', 'title' => '', 'sub' => '' ) );
+				$tmdt_type = isset( $tmdt_icons[ $tmdt_svc['type'] ] ) ? $tmdt_svc['type'] : 'partner';
+				?>
 				<li class="tmdt-auth__svc-item tmdt-auth__svc-item--<?php echo esc_attr( $tmdt_type ); ?>">
-					<span class="tmdt-auth__svc-ico"><?php echo tmdt_icon( $tmdt_ico, 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+					<span class="tmdt-auth__svc-ico"><?php echo tmdt_icon( $tmdt_icons[ $tmdt_type ], 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<span class="tmdt-auth__svc-text">
-						<strong><?php echo esc_html( tmdt_option( 'tmdt_svc_' . $tmdt_type . '_title' ) ); ?></strong>
-						<span><?php echo esc_html( tmdt_option( 'tmdt_svc_' . $tmdt_type . '_sub' ) ); ?></span>
+						<strong<?php echo tmdt_block_edit( 'services.' . (int) $tmdt_i . '.title' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_svc['title'] ); ?></strong>
+						<span<?php echo tmdt_block_edit( 'services.' . (int) $tmdt_i . '.sub' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_svc['sub'] ); ?></span>
 					</span>
 				</li>
 			<?php endforeach; ?>
@@ -88,14 +118,14 @@ if ( $tmdt_register ) {
 		<p class="tmdt-auth__wallet">
 			<span class="tmdt-auth__wallet-ico"><?php echo tmdt_icon( 'gem', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 			<span>
-				<strong><?php esc_html_e( 'Một ví kim cương dùng chung', 'woodmart-child' ); ?></strong>
-				<?php esc_html_e( 'Nạp một lần, thuê Partner, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý.', 'woodmart-child' ); ?>
+				<strong<?php echo tmdt_block_edit( 'walletTitle' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_text['wallet_title'] ); ?></strong>
+				<?php echo tmdt_block_edit_span( 'walletText', $tmdt_text['wallet_text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</span>
 		</p>
 	</aside>
 
 	<form class="tmdt-panel tmdt-auth__form tmdt-form" data-demo-form data-auth-form novalidate aria-labelledby="tmdt-auth-title">
-		<h1 id="tmdt-auth-title"><?php the_title(); ?></h1>
+		<h1 id="tmdt-auth-title"<?php echo tmdt_block_edit( 'title' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( '' !== trim( (string) $tmdt_text['title'] ) ? $tmdt_text['title'] : get_the_title() ); ?></h1>
 		<div class="tmdt-auth__social">
 			<button class="tmdt-btn tmdt-btn--outline" type="button" data-demo-action><?php echo tmdt_icon( 'google', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Google</span></button>
 			<button class="tmdt-btn tmdt-btn--outline" type="button" data-demo-action><?php echo tmdt_icon( 'facebook', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Facebook</span></button>
@@ -169,7 +199,7 @@ if ( $tmdt_register ) {
 			</div>
 		<?php endif; ?>
 
-		<button class="tmdt-btn tmdt-btn--primary" type="submit"><?php echo $tmdt_register ? esc_html__( 'Tạo tài khoản', 'woodmart-child' ) : esc_html__( 'Đăng nhập', 'woodmart-child' ); ?></button>
+		<button class="tmdt-btn tmdt-btn--primary" type="submit"<?php echo tmdt_block_edit( 'submit' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_submit ); ?></button>
 		<p class="tmdt-demo-note" role="status" hidden>
 			<?php
 			echo $tmdt_register
@@ -180,15 +210,8 @@ if ( $tmdt_register ) {
 
 		<p class="tmdt-auth__safe">
 			<?php echo tmdt_icon( 'shield', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<span>
-				<?php
-				printf(
-					/* translators: %s: tên thương hiệu */
-					esc_html__( '%s không bao giờ hỏi mật khẩu hay mã xác minh qua tin nhắn, và không yêu cầu chuyển tiền cho cá nhân.', 'woodmart-child' ),
-					esc_html( $tmdt_brand )
-				);
-				?>
-			</span>
+			<?php // Không sửa trực tiếp: chữ có thể chứa {thuong_hieu}, sửa ở cột phải. ?>
+			<span><?php echo esc_html( tmdt_brand_text( $tmdt_text['safe'] ) ); ?></span>
 		</p>
 
 		<p class="tmdt-auth__switch">
