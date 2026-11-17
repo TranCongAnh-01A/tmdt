@@ -268,9 +268,10 @@ if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 	/**
 	 * Bảng xếp hạng minh họa (spec 4.9: xếp hạng Partner / Coach / Editor theo tháng).
 	 * - spend (đại gia): người thuê chi nhiều kim cương nhất; stat = số đơn.
-	 * - partner / coach / editor: Provider thật của từng dịch vụ, nhận nhiều kim cương nhất.
-	 *   stat = số giờ chơi (Partner), số buổi (Coach), số lượt kết nối (Editor).
-	 *   Kim cương = stat × giá (Partner, Coach) hoặc stat × phí kết nối (Editor; phí dựng tính ngoài web).
+	 * - partner / coach: Provider thật của từng dịch vụ, nhận nhiều kim cương nhất.
+	 *   stat = số giờ chơi (Partner), số buổi (Coach); kim cương = stat × giá.
+	 * - editor: xếp theo số lượt kết nối (stat), amount = 0 vì phí kết nối thuộc về nền tảng,
+	 *   Editor không nhận kim cương trên web (spec 4.4, 5); phí dựng hai bên tự thỏa thuận ngoài web.
 	 * Kỳ: week (tuần này), month (tháng này), last (tháng trước).
 	 *
 	 * @return array [ board => [ period => [ [ name, amount, stat, provider|null ] ] ] ]
@@ -294,7 +295,6 @@ if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 			$out[ $type ] = array();
 			$pro[ $type ] = tmdt_get_providers( $type );
 		}
-		$fee = tmdt_editor_connect_fee();
 
 		foreach ( $periods as $key => $factor ) {
 			$shift = array_search( $key, array_keys( $periods ), true );
@@ -319,7 +319,7 @@ if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 
 					$list[] = array(
 						'name'     => $p['name'],
-						'amount'   => $stat * ( 'editor' === $type ? $fee : (int) $p['price'] ),
+						'amount'   => 'editor' === $type ? 0 : $stat * (int) $p['price'],
 						'stat'     => $stat,
 						'provider' => $p,
 					);

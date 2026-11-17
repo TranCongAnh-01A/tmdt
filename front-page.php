@@ -328,7 +328,7 @@ $tmdt_earn = array(
 				<span class="tmdt-block__icon tmdt-block__icon--amber"><?php echo tmdt_icon( 'trophy', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				<div class="tmdt-block__title">
 					<h2 id="tmdt-rank-title"><?php esc_html_e( 'Bảng xếp hạng tháng', 'woodmart-child' ); ?></h2>
-					<p><?php esc_html_e( 'Top 3 của từng dịch vụ, xếp theo số đánh giá', 'woodmart-child' ); ?></p>
+					<p><?php esc_html_e( 'Top 3 tháng này: Partner, Coach theo kim cương nhận được; Editor theo lượt kết nối', 'woodmart-child' ); ?></p>
 				</div>
 				<a class="tmdt-block__more" href="<?php echo esc_url( tmdt_url( 'ranking' ) ); ?>"><?php esc_html_e( 'Xem đầy đủ', 'woodmart-child' ); ?><?php echo tmdt_icon( 'chevron', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 			</header>

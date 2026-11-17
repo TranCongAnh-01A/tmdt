@@ -23,6 +23,16 @@ cd C:/laragon/www/tmdt
 C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-child/tools/seed-demo.php
 ```
 
+`seed-demo.php` chỉ tạo trang khi chưa có, và vẫn chứa nội dung **cũ** của 4 trang chữ. Muốn dữ liệu giống site hiện tại (17/11/2026) thì chạy tiếp các script dưới đây, **đúng thứ tự** (cùng thư mục `C:/laragon/www/tmdt`, cùng `php.exe` như trên). Script nào chạy lại cũng không tạo trùng.
+
+| Thứ tự | Script trong `wp-content/themes/woodmart-child/tools/` | Làm gì |
+|---|---|---|
+| 1 | `seed-demo.php` | Dịch vụ, game, trang, menu, trang chủ tĩnh |
+| 2 | `seed-zzz.php` | Ảnh nhân vật làm Provider mẫu + icon game (cần thư mục ảnh gốc ghi trong đầu file) |
+| 3 | `seed-partner-styles.php` | Gán phong cách cho Partner mẫu |
+| 4 | `rename-editor-service.php` | Đổi tên "Highlight" → "Dịch vụ Editor", slug `/dich-vu-editor/` |
+| 5 | `seed-content-pages.php` | Viết lại nội dung 4 trang chữ (Điều khoản, Chính sách, Hỗ trợ, Quy tắc) |
+
 ## 4. Lấy code và lưu thay đổi
 Code nằm trong repo GitHub https://github.com/TranCongAnh-01A/tmdt (chỉ thư mục `woodmart-child`, gồm cả `docs/`).
 

@@ -652,21 +652,30 @@ if ( ! function_exists( 'tmdt_service_stats' ) ) {
 
 if ( ! function_exists( 'tmdt_home_ranking' ) ) {
 	/**
-	 * Top 3 mỗi dịch vụ cho khối "Bảng xếp hạng tháng" ở trang chủ: cả 3 dịch vụ cùng xếp theo số đánh giá.
+	 * Top 3 mỗi dịch vụ cho khối "Bảng xếp hạng tháng" ở trang chủ. Lấy đúng số liệu "Tháng này" của trang
+	 * Bảng xếp hạng (tmdt_demo_rankings()) để hai nơi luôn khớp nhau và cùng con số chính:
+	 * Partner, Coach theo kim cương nhận được; Editor theo lượt kết nối (Editor không nhận kim cương trên web).
 	 *
 	 * @return array partner|coach|editor => [ [ provider, metric ] ]
 	 */
 	function tmdt_home_ranking() {
-		$out = array();
+		$data = tmdt_demo_rankings();
+		$out  = array();
 
 		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
 			$out[ $type ] = array();
 
-			foreach ( tmdt_get_providers( $type, array( 'sort' => 'reviews', 'limit' => 3 ) ) as $p ) {
+			foreach ( array_slice( $data[ $type ]['month'], 0, 3 ) as $row ) {
+				if ( 'editor' === $type ) {
+					/* translators: %s: số lượt kết nối */
+					$noop   = _n_noop( '%s lượt kết nối', '%s lượt kết nối', 'woodmart-child' );
+					$metric = esc_html( sprintf( translate_nooped_plural( $noop, $row['stat'], 'woodmart-child' ), number_format_i18n( $row['stat'] ) ) );
+				} else {
+					$metric = tmdt_diamonds( $row['amount'], 13 );
+				}
 				$out[ $type ][] = array(
-					'provider' => $p,
-					/* translators: %s: số đánh giá */
-					'metric'   => esc_html( sprintf( __( '%s đánh giá', 'woodmart-child' ), number_format_i18n( $p['reviews'] ) ) ),
+					'provider' => $row['provider'],
+					'metric'   => $metric,
 				);
 			}
 		}

@@ -66,12 +66,25 @@ $tmdt_meta = function ( $row, $board ) use ( $tmdt_boards ) {
 	if ( $p && $p['reviews'] ) {
 		$parts[] = '<span class="tmdt-rankmeta__star">' . tmdt_icon( 'star', 12 ) . esc_html( number_format_i18n( $p['rating'], 1 ) ) . '</span>';
 	}
-	$noop    = $tmdt_boards[ $board ]['stat'];
-	$parts[] = '<span>' . esc_html( sprintf( translate_nooped_plural( $noop, $row['stat'], 'woodmart-child' ), number_format_i18n( $row['stat'] ) ) ) . '</span>';
+	// Editor: số lượt kết nối đã là con số chính bên phải, không lặp lại ở dòng phụ.
+	if ( 'editor' !== $board ) {
+		$noop    = $tmdt_boards[ $board ]['stat'];
+		$parts[] = '<span>' . esc_html( sprintf( translate_nooped_plural( $noop, $row['stat'], 'woodmart-child' ), number_format_i18n( $row['stat'] ) ) ) . '</span>';
+	}
 	if ( $p && 'coach' === $board && '' !== $p['rank'] ) {
 		$parts[] = '<span class="tmdt-rankmeta__rank">' . esc_html( $p['rank'] ) . '</span>';
 	}
 	return '<span class="tmdt-rankmeta">' . implode( '', $parts ) . '</span>';
+};
+
+// Con số chính bên phải: kim cương (Đại gia, Partner, Coach) hoặc số lượt kết nối (Editor không nhận kim cương:
+// phí kết nối thuộc về nền tảng, spec 4.4 và 5).
+$tmdt_score = function ( $row, $board ) use ( $tmdt_boards ) {
+	if ( 'editor' === $board ) {
+		$noop = $tmdt_boards['editor']['stat'];
+		return esc_html( sprintf( translate_nooped_plural( $noop, $row['stat'], 'woodmart-child' ), number_format_i18n( $row['stat'] ) ) );
+	}
+	return tmdt_diamonds( $row['amount'], 15 );
 };
 ?>
 <div class="tmdt-wrap tmdt-rank" data-ranking data-tone="<?php echo esc_attr( $tmdt_board0 ); ?>">
@@ -119,7 +132,7 @@ $tmdt_meta = function ( $row, $board ) use ( $tmdt_boards ) {
 								<span class="tmdt-podium__name"><?php echo esc_html( $tmdt_row['name'] ); ?></span>
 							<?php endif; ?>
 							<?php echo $tmdt_meta( $tmdt_row, $tmdt_board ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span class="tmdt-podium__amount"><?php echo tmdt_diamonds( $tmdt_row['amount'], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<span class="tmdt-podium__amount"><?php echo $tmdt_score( $tmdt_row, $tmdt_board ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 						</li>
 					<?php endforeach; ?>
 				</ol>
@@ -137,7 +150,7 @@ $tmdt_meta = function ( $row, $board ) use ( $tmdt_boards ) {
 								<?php endif; ?>
 								<?php echo $tmdt_meta( $tmdt_row, $tmdt_board ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</span>
-							<span class="tmdt-ranklist__amount"><?php echo tmdt_diamonds( $tmdt_row['amount'], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+							<span class="tmdt-ranklist__amount"><?php echo $tmdt_score( $tmdt_row, $tmdt_board ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<?php if ( $tmdt_cta && $tmdt_row['provider'] ) : ?>
 								<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-ranklist__cta" href="<?php echo esc_url( $tmdt_row['provider']['url'] . '#dat-don' ); ?>">
 									<?php echo esc_html( $tmdt_cta ); ?><span class="screen-reader-text"> <?php echo esc_html( $tmdt_row['name'] ); ?></span>
