@@ -1737,13 +1737,6 @@ a.tmdt-chip:hover,
 	padding: 24px clamp(16px, 2vw, 32px) 0;
 }
 
-.tmdt-listpage--partner {
-	display: block;
-	width: min(1400px, 100% - 32px);
-	margin: 0 auto;
-	padding: 24px 0 0;
-}
-
 .tmdt-home__main,
 .tmdt-listpage__main {
 	min-width: 0;
@@ -3228,6 +3221,38 @@ a.tmdt-chip:hover,
 	color: #fff;
 }
 
+/* Số người bên trái, thanh sắp xếp bên phải, cùng một hàng. */
+.tmdt-listhead {
+	align-items: center;
+}
+
+.tmdt-listhead .tmdt-sortbar {
+	margin: 0 0 0 auto;
+}
+
+.tmdt-listhead--sub {
+	margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+	/* Điện thoại: thanh sắp xếp chiếm cả hàng, các tab chia đều để thấy hết; quá nhiều tab thì cuộn ngang. */
+	.tmdt-listhead .tmdt-sortbar {
+		flex-wrap: nowrap;
+		gap: 4px;
+		width: 100%;
+		margin-left: 0;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.tmdt-listhead .tmdt-sortbar a {
+		flex: 1 0 auto;
+		padding: 7px 10px;
+		text-align: center;
+		white-space: nowrap;
+	}
+}
+
 .tmdt-note {
 	display: flex;
 	align-items: center;
@@ -3241,6 +3266,97 @@ a.tmdt-chip:hover,
 
 .tmdt-listpage .tmdt-chips {
 	margin-bottom: 14px;
+}
+
+/* Trang Thuê Partner: dải đầu trang + ô phong cách, thẻ hiện phong cách, nút Xem thêm */
+.tmdt-phero {
+	margin-bottom: 20px;
+	padding: 28px 32px;
+	border-radius: var(--tmdt-radius);
+	background: var(--tmdt-grad-banner);
+	color: #fff;
+}
+
+.tmdt-phero__kicker {
+	margin-bottom: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	opacity: 0.85;
+}
+
+.tmdt-phero h1 {
+	color: #fff;
+	font-size: 32px;
+	font-weight: 800;
+}
+
+.tmdt-phero__lead {
+	max-width: 640px;
+	margin-top: 8px;
+	opacity: 0.9;
+}
+
+.tmdt-phero__styles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+.tmdt-phero .tmdt-chip--glass {
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.tmdt-phero .tmdt-chip--glass:hover {
+	background: rgba(255, 255, 255, 0.4);
+	color: #fff;
+}
+
+.tmdt-phero .tmdt-chip--glass.is-active {
+	background: #fff;
+	color: var(--tmdt-primary-dark);
+}
+
+.tmdt-listhead--sub h2 {
+	font-size: 22px;
+	font-weight: 800;
+}
+
+.tmdt-card__styles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.tmdt-card__styles li {
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--tmdt-primary-soft);
+	color: var(--tmdt-primary-dark);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.tmdt-loadmore {
+	display: flex;
+	justify-content: center;
+	margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+	.tmdt-phero {
+		padding: 20px 16px;
+	}
+
+	.tmdt-phero h1 {
+		font-size: 24px;
+	}
 }
 
 /* ===== 10. Hồ sơ Provider ===== */
@@ -5086,10 +5202,6 @@ a.tmdt-ranklist__name:hover {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 16px;
 		padding: 16px 16px 40px;
-	}
-
-	.tmdt-listpage--partner {
-		width: auto;
 	}
 
 	.tmdt-accnav {

@@ -99,7 +99,22 @@
 		var backdrop = $('.tmdt-chat-backdrop');
 		var lastFocus = null;
 
-		var openChat = function (open) {
+		var showThread = function (id) {
+				var found = false;
+				$$('[data-thread]', chat).forEach(function (t) {
+					var on = t.getAttribute('data-thread') === id;
+					t.hidden = !on;
+					if (on) { found = true; }
+				});
+				$$('[data-conv]', chat).forEach(function (b) {
+					var on = b.getAttribute('data-conv') === id;
+					b.classList.toggle('is-active', on);
+					b.setAttribute('aria-selected', on ? 'true' : 'false');
+				});
+				return found;
+			};
+
+			var openChat = function (open) {
 			if (!drawer) { return; }
 			chat.hidden = !open;
 			if (backdrop) { backdrop.hidden = !open; }
@@ -115,7 +130,9 @@
 		$$('[data-chat-open]').forEach(function (btn) {
 			btn.addEventListener('click', function (e) {
 				e.preventDefault();
-				if (drawer) { openChat(true); } else { var i = $('.tmdt-thread:not([hidden]) input', chat); if (i) { i.focus(); } }
+				var who = btn.getAttribute('data-chat-with');
+					if (drawer && who) { showThread(who); }
+					if (drawer) { openChat(true); } else { var i = $('.tmdt-thread:not([hidden]) input', chat); if (i) { i.focus(); } }
 			});
 		});
 		$$('[data-chat-close]').forEach(function (btn) {

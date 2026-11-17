@@ -24,7 +24,7 @@ $tmdt_promo   = tmdt_option( 'tmdt_promo_title' );
 // Nhóm "Hot" (nhóm do hàm tmdt_game_groups() tự thêm, biểu tượng 'flame') nhận theo biểu tượng, không theo vị trí.
 $tmdt_has_hot = ! empty( $tmdt_groups ) && 'flame' === $tmdt_groups[0]['icon'];
 
-if ( $tmdt_home && $tmdt_has_hot ) {
+if ( ( $tmdt_home || ! empty( $args['no_hot'] ) ) && $tmdt_has_hot ) {
 	$tmdt_groups = array_slice( $tmdt_groups, 1 );
 }
 ?>
@@ -36,7 +36,7 @@ if ( $tmdt_home && $tmdt_has_hot ) {
 			<?php endif; ?>
 
 			<?php foreach ( $tmdt_groups as $tmdt_i => $tmdt_group ) : ?>
-				<?php $tmdt_hot = ! $tmdt_home && $tmdt_has_hot && 0 === $tmdt_i; ?>
+				<?php $tmdt_hot = ! $tmdt_home && empty( $args['no_hot'] ) && $tmdt_has_hot && 0 === $tmdt_i; ?>
 				<section class="tmdt-gamegroup tmdt-gamegroup--<?php echo esc_attr( $tmdt_group['icon'] ); ?>" data-collapse>
 					<button class="tmdt-gamegroup__head" type="button" aria-expanded="true" data-collapse-toggle>
 						<span class="tmdt-gamegroup__icon"><?php echo tmdt_icon( $tmdt_group['icon'], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>

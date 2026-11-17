@@ -18,7 +18,8 @@ $tmdt_game   = isset( $_GET['game'] ) ? sanitize_title( wp_unslash( $_GET['game'
 $tmdt_search = isset( $_GET['tim'] ) ? sanitize_text_field( wp_unslash( $_GET['tim'] ) ) : '';
 $tmdt_online = ! empty( $_GET['online'] );
 $tmdt_sort   = isset( $_GET['sap-xep'] ) ? sanitize_key( wp_unslash( $_GET['sap-xep'] ) ) : '';
-$tmdt_style  = isset( $_GET['phong-cach'] ) && 'editor' === $tmdt_type ? sanitize_text_field( wp_unslash( $_GET['phong-cach'] ) ) : '';
+$tmdt_style  = isset( $_GET['phong-cach'] ) && in_array( $tmdt_type, array( 'editor', 'partner' ), true ) ? sanitize_text_field( wp_unslash( $_GET['phong-cach'] ) ) : '';
+$tmdt_show   = isset( $_GET['hien'] ) ? absint( $_GET['hien'] ) : 0; // Partner: số thẻ đang hiện (nút Xem thêm).
 // phpcs:enable
 
 $tmdt_list = tmdt_get_providers(
@@ -39,7 +40,7 @@ $tmdt_sorts = array(
 	'reviews'   => __( 'Được thuê nhiều', 'woodmart-child' ),
 	'price_asc' => __( 'Giá thấp', 'woodmart-child' ),
 );
-if ( 'editor' === $tmdt_type ) {
+if ( in_array( $tmdt_type, array( 'editor', 'partner' ), true ) ) {
 	unset( $tmdt_sorts['price_asc'] );
 }
 
@@ -69,12 +70,26 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 }
 ?>
 <div class="tmdt-listpage tmdt-listpage--<?php echo esc_attr( $tmdt_type ); ?>">
-	<?php get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game ) ); ?>
+	<?php get_template_part( 'template-parts/game-sidebar', null, array( 'base' => $tmdt_base, 'current' => $tmdt_game, 'no_hot' => 'partner' === $tmdt_type ) ); ?>
 
 	<div class="tmdt-listpage__main">
-		<header class="tmdt-listhead">
+		<?php if ( 'partner' === $tmdt_type ) : ?>
+			<section class="tmdt-phero">
+				<?php if ( '' !== tmdt_option( 'tmdt_partner_kicker' ) ) : ?>
+					<p class="tmdt-phero__kicker"><?php echo esc_html( tmdt_option( 'tmdt_partner_kicker' ) ); ?></p>
+				<?php endif; ?>
+				<h1><?php echo esc_html( tmdt_option( 'tmdt_partner_title' ) ); ?></h1>
+				<p class="tmdt-phero__lead"><?php echo esc_html( tmdt_option( 'tmdt_partner_lead' ) ); ?></p>
+			</section>
+		<?php endif; ?>
+
+		<header class="tmdt-listhead<?php echo 'partner' === $tmdt_type ? ' tmdt-listhead--sub' : ''; ?>">
 			<div>
-				<h1><?php echo esc_html( $tmdt_title ); ?></h1>
+				<?php if ( 'partner' !== $tmdt_type ) : ?>
+					<h1><?php echo esc_html( $tmdt_title ); ?></h1>
+				<?php elseif ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) : ?>
+					<h2><?php echo esc_html( $tmdt_games[ $tmdt_game ]['name'] ); ?></h2>
+				<?php endif; ?>
 				<p>
 					<?php
 					/* translators: %d: số Provider */
@@ -86,10 +101,12 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 					?>
 				</p>
 			</div>
-			<a class="tmdt-switch<?php echo $tmdt_online ? ' is-on' : ''; ?>" href="<?php echo esc_url( $tmdt_link( 'online', $tmdt_online ? '' : '1' ) ); ?>" role="switch" aria-checked="<?php echo $tmdt_online ? 'true' : 'false'; ?>">
-				<span class="tmdt-switch__track"><span></span></span>
-				<?php esc_html_e( 'Chỉ người đang online', 'woodmart-child' ); ?>
-			</a>
+			<?php // Thanh sắp xếp nằm cùng hàng với số người: đỡ một dòng trống, nhìn gọn hơn. ?>
+			<nav class="tmdt-sortbar" aria-label="<?php esc_attr_e( 'Sắp xếp', 'woodmart-child' ); ?>">
+				<?php foreach ( $tmdt_sorts as $tmdt_key => $tmdt_label ) : ?>
+					<a class="<?php echo $tmdt_key === $tmdt_sort ? 'is-active' : ''; ?>" href="<?php echo esc_url( $tmdt_link( 'sap-xep', $tmdt_key ) ); ?>"<?php echo $tmdt_key === $tmdt_sort ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $tmdt_label ); ?></a>
+				<?php endforeach; ?>
+			</nav>
 		</header>
 
 		<?php if ( 'editor' === $tmdt_type ) : ?>
@@ -113,20 +130,35 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 			<?php endif; ?>
 		<?php endif; ?>
 
-		<nav class="tmdt-sortbar" aria-label="<?php esc_attr_e( 'Sắp xếp', 'woodmart-child' ); ?>">
-			<?php foreach ( $tmdt_sorts as $tmdt_key => $tmdt_label ) : ?>
-				<a class="<?php echo $tmdt_key === $tmdt_sort ? 'is-active' : ''; ?>" href="<?php echo esc_url( $tmdt_link( 'sap-xep', $tmdt_key ) ); ?>"<?php echo $tmdt_key === $tmdt_sort ? ' aria-current="true"' : ''; ?>><?php echo esc_html( $tmdt_label ); ?></a>
-			<?php endforeach; ?>
-		</nav>
-
 		<?php if ( $tmdt_list ) : ?>
-			<div class="tmdt-grid tmdt-grid--4">
+			<?php
+			// Partner: hiện từng đợt 12 thẻ, nút "Xem thêm" mở thêm (đỡ dài trên điện thoại).
+			$tmdt_total = count( $tmdt_list );
+			$tmdt_step  = 12;
+			if ( 'partner' === $tmdt_type ) {
+				$tmdt_shown = max( $tmdt_step, $tmdt_show );
+				$tmdt_list  = array_slice( $tmdt_list, 0, $tmdt_shown );
+			} else {
+				$tmdt_shown = $tmdt_total;
+			}
+			?>
+			<div class="tmdt-grid tmdt-grid--<?php echo 'partner' === $tmdt_type ? 'feature' : '4'; ?>" id="danh-sach">
 				<?php
 				foreach ( $tmdt_list as $tmdt_p ) {
-					get_template_part( 'template-parts/card-provider', null, array( 'provider' => $tmdt_p ) );
+					get_template_part( 'template-parts/card-provider', null, array( 'provider' => $tmdt_p, 'variant' => 'partner' === $tmdt_type ? 'feature' : '' ) );
 				}
 				?>
 			</div>
+			<?php if ( $tmdt_total > $tmdt_shown ) : ?>
+				<div class="tmdt-loadmore">
+					<a class="tmdt-btn tmdt-btn--outline" href="<?php echo esc_url( add_query_arg( 'hien', $tmdt_shown + $tmdt_step, $tmdt_link( '', '' ) ) . '#danh-sach' ); ?>">
+						<?php
+						/* translators: 1: số đang hiện, 2: tổng số */
+						echo esc_html( sprintf( __( 'Xem thêm (%1$d/%2$d)', 'woodmart-child' ), $tmdt_shown, $tmdt_total ) );
+						?>
+					</a>
+				</div>
+			<?php endif; ?>
 		<?php else : ?>
 			<div class="tmdt-panel">
 				<?php get_template_part( 'template-parts/empty-state', null, array( 'text' => __( 'Không có ai khớp bộ lọc này.', 'woodmart-child' ) ) ); ?>

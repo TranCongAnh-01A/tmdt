@@ -60,7 +60,7 @@ if ( 'feature' === $tmdt_variant ) :
 		</div>
 		<div class="tmdt-fcard__actions">
 			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
-			<a class="tmdt-card__chat" href="<?php echo esc_url( $tmdt_chat ); ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+			<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
 		</div>
 	</article>
 	<?php
@@ -111,9 +111,16 @@ else :
 				<?php echo $tmdt_price; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 			<p class="tmdt-card__bio"><?php echo esc_html( $tmdt_p['bio'] ); ?></p>
+			<?php if ( 'partner' === $tmdt_type && ! empty( $args['show_styles'] ) && $tmdt_p['styles'] ) : ?>
+				<ul class="tmdt-card__styles">
+					<?php foreach ( array_slice( $tmdt_p['styles'], 0, 2 ) as $tmdt_s ) : ?>
+						<li><?php echo esc_html( $tmdt_s ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 			<div class="tmdt-card__actions">
 				<a class="tmdt-card__cta" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo esc_html( $tmdt_cta[0] ); ?></a>
-				<a class="tmdt-card__chat" href="<?php echo esc_url( $tmdt_chat ); ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
 			</div>
 		</div>
 	</article>

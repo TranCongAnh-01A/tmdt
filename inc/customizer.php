@@ -81,7 +81,12 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			'tmdt_promo_title' => 'Quà chào đón thành viên',
 			'tmdt_promo_text'  => 'Nạp lần đầu tặng thêm 20% kim cương.',
 			'tmdt_promo_btn'   => 'Nạp ngay',
-			'tmdt_connect_fee' => 15,
+			// Dải đầu trang Thuê Partner.
+				'tmdt_partner_kicker' => 'Giải trí · Kéo rank · Tâm sự',
+				'tmdt_partner_title'  => 'Tìm bạn chơi cùng',
+				'tmdt_partner_lead'   => 'Chọn người hợp tính cách, nhắn tin làm quen rồi mới thuê. Có người vui vẻ, có người nghiêm túc kéo rank, có người chỉ cần ngồi nghe bạn kể chuyện.',
+				'tmdt_partner_styles' => 'Vui vẻ, Kéo rank, Tâm sự, Chỉ chơi',
+				'tmdt_connect_fee' => 15,
 			// Bảng mệnh giá nạp (spec mục 4.5): mỗi dòng "số tiền VNĐ | số kim cương | bonus (có/để trống)".
 			'tmdt_packages'    => "20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
 			// Phí đăng ký Provider theo dịch vụ (spec mục 13: chưa chốt số tiền, đây là số minh họa).
@@ -140,6 +145,10 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_hero_line2'  => array( __( 'Trang chủ: tiêu đề dòng 2', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_hero_lead'   => array( __( 'Trang chủ: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_hero_kicker' => array( __( 'Trang chủ: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_partner_kicker' => array( __( 'Thuê Partner: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_partner_title'  => array( __( 'Thuê Partner: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_partner_lead'   => array( __( 'Thuê Partner: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_partner_styles' => array( __( 'Thuê Partner: các ô phong cách (cách nhau bằng dấu phẩy, khớp phong cách ghi ở Provider)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_title' => array( __( 'Hộp khuyến mãi (cột game): tiêu đề, để trống thì ẩn hộp', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_text'  => array( __( 'Hộp khuyến mãi: nội dung', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),

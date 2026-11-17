@@ -95,7 +95,7 @@ if ( ! function_exists( 'tmdt_provider_fields' ) ) {
 			'price'    => array( __( 'Giá (kim cương/giờ)', 'woodmart-child' ), 'number', __( 'Editor để trống: phí kết nối do nền tảng quy định.', 'woodmart-child' ) ),
 			'rating'   => array( __( 'Điểm đánh giá (1–5)', 'woodmart-child' ), 'decimal', '' ),
 			'reviews'  => array( __( 'Số lượt đánh giá', 'woodmart-child' ), 'number', '' ),
-			'styles'   => array( __( 'Phong cách dựng (Editor)', 'woodmart-child' ), 'text', __( 'Cách nhau bằng dấu phẩy. Ví dụ: Montage, Cinematic', 'woodmart-child' ) ),
+			'styles'   => array( __( 'Phong cách (Partner: tính cách chơi; Editor: kiểu dựng)', 'woodmart-child' ), 'text', __( 'Cách nhau bằng dấu phẩy. Partner: Vui vẻ, Kéo rank, Tâm sự, Chỉ chơi. Editor: Montage, Cinematic', 'woodmart-child' ) ),
 			'works'    => array( __( 'Số video mẫu (Editor)', 'woodmart-child' ), 'number', '' ),
 			'online'   => array( __( 'Đang online', 'woodmart-child' ), 'checkbox', '' ),
 			'verified' => array( __( 'Đã thẩm định rank (Coach)', 'woodmart-child' ), 'checkbox', '' ),

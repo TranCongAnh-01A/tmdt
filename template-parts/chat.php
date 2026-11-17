@@ -37,6 +37,19 @@ if ( $tmdt_active ) {
 	array_unshift( $tmdt_convs, $tmdt_active );
 }
 
+// Hộp trượt: thêm khung chat (không nằm trong danh sách bên trái) cho mọi Provider, để nút chat trên thẻ mở đúng người.
+$tmdt_threads = $tmdt_convs;
+if ( 'drawer' === $tmdt_mode ) {
+	$tmdt_have = wp_list_pluck( $tmdt_convs, 'id' );
+	foreach ( array( 'partner', 'coach', 'editor' ) as $tmdt_t ) {
+		foreach ( tmdt_get_providers( $tmdt_t ) as $tmdt_x ) {
+			if ( ! in_array( $tmdt_x['id'], $tmdt_have, true ) ) {
+				$tmdt_threads[] = $tmdt_x;
+			}
+		}
+	}
+}
+
 $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 ngày' );
 ?>
 <section class="tmdt-chat tmdt-chat--<?php echo esc_attr( $tmdt_mode ); ?>" id="tmdt-chat" data-chat<?php echo 'drawer' === $tmdt_mode ? ' hidden' : ''; ?> aria-label="<?php esc_attr_e( 'Trò chuyện', 'woodmart-child' ); ?>">
@@ -68,7 +81,7 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 		</ul>
 	</div>
 
-	<?php foreach ( $tmdt_convs as $tmdt_i => $tmdt_c ) : ?>
+	<?php foreach ( $tmdt_threads as $tmdt_i => $tmdt_c ) : ?>
 		<div class="tmdt-thread" role="tabpanel" data-thread="<?php echo (int) $tmdt_c['id']; ?>"<?php echo 0 === $tmdt_i ? '' : ' hidden'; ?>>
 			<header class="tmdt-thread__head">
 				<a href="<?php echo esc_url( $tmdt_c['url'] ); ?>" class="tmdt-thread__who">
