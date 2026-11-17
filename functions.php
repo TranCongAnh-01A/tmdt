@@ -19,6 +19,7 @@ require_once TMDT_CHILD_DIR . '/inc/data.php';
 require_once TMDT_CHILD_DIR . '/inc/demo-data.php';
 require_once TMDT_CHILD_DIR . '/inc/template-helpers.php';
 require_once TMDT_CHILD_DIR . '/inc/enqueue.php';
+require_once TMDT_CHILD_DIR . '/inc/blocks.php';
 require_once TMDT_CHILD_DIR . '/inc/hooks.php';
 require_once TMDT_CHILD_DIR . '/inc/shortcodes.php';
 

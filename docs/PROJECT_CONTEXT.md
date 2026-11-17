@@ -28,9 +28,9 @@
 - **Luồng chính:**
 ```mermaid
 flowchart LR
-    A[Admin: Trang, Menu, Provider, Game, Tùy biến] --> B[(MySQL)]
+    A[Admin: Trang (khối GGStudio), Menu, Provider, Game, Tùy biến] --> B[(MySQL)]
     B --> C[inc/data.php, inc/setup.php, inc/customizer.php]
-    C --> D[Template: front-page, page-templates, single-tmdt_provider]
+    C --> D[Template: front-page, page-templates, single-tmdt_provider; khối blocks/*/render.php]
     D --> E[Trình duyệt]
 ```
 - Chi tiết nội dung nào sửa ở đâu: mục 7 của [plan giao diện](./plan/giao_dien_plan_20261111.md).
@@ -48,7 +48,8 @@ tmdt/                              # Gốc site WordPress
 └── wp-content/themes/woodmart-child/   # Toàn bộ code + tài liệu (git repo riêng, GitHub TranCongAnh-01A/tmdt)
     ├── docs/              # Tài liệu (cấu trúc theo MCP agents-mcp-server)
     ├── front-page.php, header-tmdt.php, footer-tmdt.php, single-tmdt_provider.php
-    ├── inc/               # setup, customizer, post-types, data, template-helpers, enqueue
+    ├── inc/               # setup, customizer, post-types, data, template-helpers, enqueue, blocks (khối Gutenberg)
+    ├── blocks/            # Khối GGStudio: mỗi khối block.json + render.php + fields.php
     ├── page-templates/    # 18 template trang (template-*.php)
     ├── template-parts/    # card-provider, list-page, chat, checkout (popup thanh toán), account-start/end, account-ledger, auth...
     ├── assets/css/main.css, assets/js/main.js   # Dùng chung; biến thiết kế ở :root
@@ -67,6 +68,7 @@ tmdt/                              # Gốc site WordPress
 | Popup thanh toán | `<dialog>` dùng chung cho Thuê / Đặt lịch / Kết nối; Editor mở khóa chat sau khi trả phí | Xong (minh họa, không trừ kim cương thật) |
 | Trang nội dung | Điều khoản, chính sách, hỗ trợ, quy tắc cộng đồng | Xong (v2) |
 | Nội dung trong admin | Provider, Game, Dịch vụ, Menu, Tùy biến | Xong |
+| Giao diện dạng khối trong admin | Mỗi phần giao diện là một khối GGStudio trong trình soạn thảo Trang (xem trước thật, sửa chữ trực tiếp, sắp xếp, thêm/bớt); [phân tích + tiến độ](./plan/dua_giao_dien_vao_admin_analysis_20261117.md) | Đang làm: phase 0 xong (nền tảng + Bảng xếp hạng) |
 | Bảng xếp hạng, Nạp kim cương, Ví, Lịch sử ví, Tin nhắn, Lịch sử đặt đơn, Theo dõi, Thông tin cá nhân, Đăng nhập/Đăng ký, Trở thành Provider, Tổng quan (Kênh Provider) | Giao diện với dữ liệu minh họa | Xong (v2); khu tài khoản (trang 10–17) tinh chỉnh 17/11 |
 | Plugin thanh toán | VNPay/PayOS cho nạp kim cương | Chưa làm (làm sau cùng, Opus review); [bàn giao](./plan/plugin_thanh_toan_ban_giao_20261117.md) |
 

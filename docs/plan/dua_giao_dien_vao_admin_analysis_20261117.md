@@ -111,5 +111,32 @@ Plugin thanh toán vẫn làm **sau cùng**, sau phase 5. Khối `topup` giữ n
 3. Giảng viên cần mức nào: chỉ **sửa chữ/ảnh**, hay cả **sắp xếp, thêm/bớt khối**? (Hướng B làm được cả hai.)
 4. Bấm "Dismiss" thông báo Elementor của Woodmart, hay để nguyên và giải thích trong báo cáo?
 
+**Người dùng trả lời (17/11):**
+1. Chọn **hướng B**, chuyển **toàn bộ** giao diện sang khối.
+2. Nhóm khối "GGStudio" trong bảng chèn khối của trình soạn thảo Trang **được chấp nhận**. Không thêm menu, nút hay trang cài đặt mới trong admin.
+3. Cần **cả hai**: sửa chữ/ảnh và sắp xếp, thêm/bớt khối.
+4. Chưa trả lời (để nguyên thông báo, giải thích trong báo cáo nếu được hỏi).
+- Thêm: **không cài plugin** (không Elementor, không ACF), **không công cụ build**; JS trình soạn thảo viết thuần.
+- Điều chỉnh khi làm phase 0: phần chữ tĩnh cũng làm thành khối GGStudio render bằng PHP (không dùng khối có sẵn như mục 5.1) để web giữ y như cũ; bù lại có **sửa chữ trực tiếp trên bản xem trước**. Lý do ở [quyết định thiết kế](../misc/quyet_dinh_thiet_ke.md).
+
 ## 9. Đoạn tóm tắt để báo cáo giảng viên
 > Website dùng theme Woodmart với child theme tự viết theo kiểu **theme cổ điển**: giao diện là các mẫu trang (page template) bằng PHP, còn **dữ liệu** quản lý trong admin: loại nội dung Provider (62 bài, 9 trường), phân loại Dịch vụ và Game, 4 menu, 71 tùy chọn trong Tùy biến, Thư viện ảnh/video, và 20 Trang gắn mẫu trang. Vì giao diện nằm trong mẫu trang nên trình soạn thảo của Trang đang trống. Bước tiếp theo, nhóm chuyển từng phần giao diện thành **khối Gutenberg** của theme (khối động render bằng PHP, dùng lại code hiện có). Khi đó mở Trang trong admin sẽ thấy và sắp xếp được các phần, sửa chữ ngay tại chỗ, không cần cài page builder (Elementor) hay plugin nào thêm.
+
+## 10. Tiến độ thực hiện
+| Phase | Trạng thái | Ghi chú |
+|---|---|---|
+| 0. Nền tảng + Bảng xếp hạng | Xong 17/11 (chờ commit) | `inc/blocks.php`, `blocks/ranking/`, `assets/js/editor-blocks.js`, `assets/css/editor.css`, `tools/seed-page-blocks.php`. Trang Bảng xếp hạng = khối `tmdt/ranking` |
+| 1. Trang chủ | Chưa | |
+| 2. 3 trang thuê | Chưa | |
+| 3. Tin nhắn, Đăng nhập/Đăng ký, khu tài khoản | Chưa | |
+| 4. Dọn + tài liệu cho giảng viên | Chưa | |
+| 5. Review (Opus) | Phiên khác | |
+
+### Cách thêm một khối (cho phase sau)
+1. Tạo `blocks/<tên>/block.json` (`"name": "tmdt/<tên>"`, `"category": "tmdt"`, `"apiVersion": 3`, `"editorScript": "tmdt-editor-blocks"`, `"render": "file:./render.php"`, thuộc tính kèm giá trị mặc định = chữ đang có).
+2. `render.php`: chép HTML từ template cũ, đổi chữ cố định thành `$attributes[...]`, bọc ngoài cùng bằng `get_block_wrapper_attributes()`. Chữ nào muốn sửa trực tiếp thì thêm `tmdt_block_edit( 'tên' )` vào thẻ chỉ chứa chữ đó.
+3. `fields.php`: trả mảng ô chỉnh (`text`, `textarea`, `number`, `select`, `toggle`, `media`, `items`). Không cần sửa JS.
+4. Thêm khối vào bố cục của Trang trong `tmdt_block_layouts()`; template của Trang gọi `tmdt_the_blocks( '<bố cục>' )`.
+5. Chép chữ từ Tùy biến: thêm vào `$tmdt_from_customizer` trong `tools/seed-page-blocks.php`, chạy script; xong thì gỡ ô đó khỏi Tùy biến (phase 4).
+6. Kiểm tra: `php -l`, `node --check`; mở Trang trong admin (bản xem trước, sửa trực tiếp, cột phải); ngoài web 1440/375 so với HTML cũ.
+

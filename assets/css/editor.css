@@ -1,0 +1,106 @@
+/*
+ * CSS riêng của trình soạn thảo khối (wp-admin → Trang → Sửa).
+ * Nạp sau main.css qua add_editor_style (inc/blocks.php); WordPress tự giới hạn trong vùng soạn thảo.
+ * Không ảnh hưởng ngoài web.
+ */
+
+/* Nền và chữ của vùng soạn thảo giống trang GGStudio ngoài web (body.tmdt-app trong main.css).
+   Thêm body.editor-styles-wrapper để thắng CSS Woodmart (.editor-styles-wrapper { font-family: var(--wd-text-font) }). */
+body,
+body.editor-styles-wrapper {
+	background: var(--tmdt-bg-wash), var(--tmdt-bg);
+	color: var(--tmdt-text);
+	font-family: var(--tmdt-font);
+}
+
+/* Khối GGStudio rộng hết vùng soạn thảo, như ngoài web (mặc định trình soạn thảo bó hẹp mỗi khối). */
+.wp-block[data-type^="tmdt/"] {
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* Khung xem trước: chữ, cỡ chữ như body.tmdt-app. */
+.tmdt-editor-preview {
+	font-family: var(--tmdt-font);
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--tmdt-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Trả lại kiểu chữ như ngoài web bên trong khung xem trước. Trình soạn thảo còn chép CSS của Woodmart
+ * (lề đoạn văn 20px, cỡ tiêu đề cố định, gạch đầu dòng, chữ đậm 600...). Các luật dưới đây mạnh hơn
+ * CSS đó (html body + thẻ) nhưng yếu hơn mọi lớp .tmdt-* của main.css, nên main.css vẫn quyết định.
+ */
+html body :where(.tmdt-editor-preview) :is(h1, h2, h3, h4, h5, h6, p, legend) {
+	margin: 0;
+	color: inherit;
+	font-family: inherit;
+	font-style: normal;
+	text-transform: none;
+}
+
+html body :where(.tmdt-editor-preview) :is(h1, h2, h3, h4, h5, h6) {
+	font-size: revert;
+	font-weight: revert;
+}
+
+html body :where(.tmdt-editor-preview) p {
+	line-height: inherit;
+}
+
+html body :where(.tmdt-editor-preview) :is(ul, ol) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+html body :where(.tmdt-editor-preview) :is(ul, ol) :is(li),
+html body :where(.tmdt-editor-preview) :is(li) > :is(ul, ol) {
+	margin: 0;
+}
+
+html body :where(.tmdt-editor-preview) label {
+	display: revert;
+	margin: 0;
+	color: inherit;
+	font-weight: inherit;
+}
+
+html body :where(.tmdt-editor-preview) :is(strong, b) {
+	font-weight: revert;
+}
+
+html body :where(.tmdt-editor-preview) a {
+	color: inherit;
+	transition: none;
+}
+
+/* Bản xem trước chỉ để nhìn: bấm vào là chọn khối, không mở link hay nút. Tương tác thử ngoài web. */
+.tmdt-editor-preview > * {
+	pointer-events: none;
+}
+
+/* Chữ sửa trực tiếp được (data-tmdt-edit, xem tmdt_block_edit()): rê chuột thấy khung nét đứt, đang gõ thì khung liền. */
+.tmdt-editor-preview [data-tmdt-edit] {
+	pointer-events: auto;
+	cursor: text;
+	border-radius: 4px;
+}
+
+.tmdt-editor-preview [data-tmdt-edit]:hover {
+	outline: 1px dashed currentColor;
+	outline-offset: 3px;
+}
+
+.tmdt-editor-preview [data-tmdt-edit][contenteditable] {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 3px;
+}
+
+/* Tiêu đề Trang ở đầu vùng soạn thảo dùng font giao diện. */
+.editor-post-title__input {
+	font-family: var(--tmdt-font);
+}
