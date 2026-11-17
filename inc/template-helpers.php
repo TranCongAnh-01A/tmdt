@@ -44,7 +44,7 @@ if ( ! function_exists( 'tmdt_is_app_page' ) ) {
 	 * @return bool
 	 */
 	function tmdt_is_app_page() {
-		if ( is_front_page() || is_singular( 'tmdt_provider' ) ) {
+		if ( is_front_page() || is_singular( 'tmdt_provider' ) || is_search() || is_404() ) {
 			return true;
 		}
 
@@ -540,6 +540,78 @@ if ( ! function_exists( 'tmdt_demo_gallery' ) ) {
 		);
 
 		foreach ( $more as $id ) {
+			if ( ! in_array( (int) $id, $ids, true ) ) {
+				$ids[] = (int) $id;
+			}
+		}
+
+		return array_slice( $ids, 0, $limit );
+	}
+}
+
+if ( ! function_exists( 'tmdt_seed_media' ) ) {
+	/**
+	 * ID các file trong Thư viện theo mã _tmdt_seed (giữ đúng thứ tự, bỏ mã chưa có).
+	 * Dùng cho ảnh minh chứng rank và video / ảnh sản phẩm mẫu (tools/seed-proof-works.php).
+	 *
+	 * @param string[] $seeds Mã.
+	 * @return int[]
+	 */
+	function tmdt_seed_media( $seeds ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => count( $seeds ),
+				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'     => '_tmdt_seed',
+						'value'   => $seeds,
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+		$by = array();
+		foreach ( $found as $post ) {
+			$by[ get_post_meta( $post->ID, '_tmdt_seed', true ) ] = (int) $post->ID;
+		}
+		$out = array();
+		foreach ( $seeds as $seed ) {
+			if ( isset( $by[ $seed ] ) ) {
+				$out[] = $by[ $seed ];
+			}
+		}
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_provider_gallery' ) ) {
+	/**
+	 * Ảnh của riêng một Provider: ảnh đại diện + ảnh trong Thư viện đã đính kèm vào Provider đó
+	 * (Thư viện → chế độ danh sách → Đính kèm). Không lấy ảnh của người khác.
+	 *
+	 * @param array $provider Provider đã format.
+	 * @param int   $limit    Số ảnh tối đa.
+	 * @return int[] ID ảnh.
+	 */
+	function tmdt_provider_gallery( $provider, $limit = 5 ) {
+		$ids = $provider['thumb_id'] ? array( (int) $provider['thumb_id'] ) : array();
+
+		$attached = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_mime_type' => 'image',
+				'post_status'    => 'inherit',
+				'post_parent'    => (int) $provider['id'],
+				'posts_per_page' => $limit + 1,
+				'fields'         => 'ids',
+				'orderby'        => 'menu_order ID',
+				'order'          => 'ASC',
+			)
+		);
+
+		foreach ( $attached as $id ) {
 			if ( ! in_array( (int) $id, $ids, true ) ) {
 				$ids[] = (int) $id;
 			}

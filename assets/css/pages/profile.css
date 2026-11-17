@@ -22,3 +22,186 @@
 .tmdt-works figure[hidden] {
 	display: none;
 }
+
+/* Khung ảnh hồ sơ: các góc nhìn khác của cùng một ảnh (khi Provider chưa có đủ ảnh riêng). */
+.tmdt-gallery img[data-view="full"] {
+	object-fit: contain;
+	object-position: center;
+}
+
+.tmdt-gallery img[data-view="face"] {
+	object-position: center 6%;
+	transform: scale(1.9);
+	transform-origin: 50% 12%;
+}
+
+.tmdt-gallery img[data-view="mid"] {
+	object-position: center 42%;
+	transform: scale(1.25);
+	transform-origin: 50% 42%;
+}
+
+.tmdt-gallery img[data-view="low"] {
+	object-position: center 80%;
+}
+
+.tmdt-gallery__main,
+.tmdt-gallery__thumbs button {
+	overflow: hidden;
+}
+
+/* Sản phẩm thật (video, ảnh chụp màn hình) và minh chứng rank: ảnh ngang, lấy giữa khung. */
+.tmdt-works figure.is-real img,
+.tmdt-skillpics--proof figure img {
+	aspect-ratio: 16 / 9;
+	object-position: center;
+}
+
+.tmdt-works video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: var(--tmdt-radius-sm);
+	background: var(--tmdt-footer-bg);
+	object-fit: cover;
+}
+
+.tmdt-works figure:has(video) figcaption {
+	top: 8px;
+	bottom: auto;
+}
+
+.tmdt-skillpics--proof a {
+	display: block;
+	border-radius: var(--tmdt-radius-sm);
+}
+
+.tmdt-skillpics--proof a:focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+}
+
+/* Ô ảnh / video bấm để phóng to. */
+.tmdt-zoomable {
+	position: relative;
+	display: block;
+	border-radius: var(--tmdt-radius-sm);
+	overflow: hidden;
+	cursor: zoom-in;
+}
+
+.tmdt-zoomable img,
+.tmdt-zoomable video {
+	transition: transform .25s ease;
+}
+
+.tmdt-zoomable:hover img,
+.tmdt-zoomable:hover video {
+	transform: scale(1.03);
+}
+
+.tmdt-zoomable:focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+}
+
+.tmdt-zoomable--video {
+	cursor: pointer;
+}
+
+.tmdt-zoomable--video video {
+	pointer-events: none;
+}
+
+.tmdt-zoomable__play {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	border-radius: 50%;
+	background: var(--tmdt-scrim-strong);
+	color: var(--tmdt-on-dark);
+	transform: translate(-50%, -50%);
+	transition: transform .2s ease, background .2s ease;
+}
+
+.tmdt-zoomable--video:hover .tmdt-zoomable__play {
+	background: var(--tmdt-primary);
+	transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Khung phóng to: giữa màn hình, gần đầy (không phải toàn màn hình). */
+.tmdt-zoom {
+	/* Khung ôm sát ảnh / video (kích thước do profile.js tính) để nút đóng nằm ngay góc nội dung. */
+	width: fit-content;
+	max-width: none;
+	height: fit-content;
+	max-height: none;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	overflow: visible;
+}
+
+.tmdt-zoom::backdrop {
+	background: rgb(10 12 24 / .82);
+}
+
+.tmdt-zoom__stage {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	height: 100%;
+}
+
+/* Kích thước ảnh / video do profile.js tính (vừa khung, giữ tỉ lệ, không bị khuất); đây chỉ là giới hạn dự phòng. */
+.tmdt-zoom__media {
+	display: block;
+	max-width: 88vw;
+	max-height: 80vh;
+	border-radius: var(--tmdt-radius);
+	background: #000;
+	box-shadow: 0 20px 60px rgb(0 0 0 / .5);
+	object-fit: contain;
+}
+
+.tmdt-zoom__close {
+	position: absolute;
+	right: 0;
+	top: -6px;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 50%;
+	background: var(--tmdt-surface);
+	color: var(--tmdt-heading);
+	box-shadow: 0 4px 16px rgb(0 0 0 / .3);
+	cursor: pointer;
+	transform: translateY(-100%);
+}
+
+.tmdt-zoom__close:hover {
+	background: var(--tmdt-p-50);
+}
+
+.tmdt-zoom__close:focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+	/* Điện thoại: khung ôm sát ảnh/video để nút đóng nằm ngay trên nội dung. */
+	.tmdt-zoom__media {
+		max-width: 96vw;
+	}
+
+	.tmdt-zoom__close {
+		top: -4px;
+	}
+}

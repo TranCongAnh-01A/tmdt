@@ -16,7 +16,7 @@
 | Phương thức | `name="phuong-thuc"`: `qr` (VietQR), `atm` (thẻ nội địa), `card` (Visa/Mastercard) |
 | Đồng ý | ô `data-agree` mở khóa nút `data-agree-target` "Thanh toán ngay" |
 
-- **Bảng mệnh giá**: Tùy biến → GGStudio → `tmdt_packages` (mỗi dòng `VNĐ|kim cương|bonus`), đọc qua `tmdt_topup_packages()` trong `inc/demo-data.php`. Máy chủ phải **tra lại số kim cương từ bảng này theo `goi`**, không tin `data-gems` gửi lên.
+- **Bảng mệnh giá**: Tùy biến → GGStudio → `tmdt_packages` (mỗi dòng `VNĐ|kim cương|bonus`), đọc qua `tmdt_topup_packages()` trong `inc/demo-data.php`. Máy chủ phải **tra lại số kim cương từ bảng này theo `goi`**, không tin `data-gems` gửi lên. Dòng đầu `2000|7|` là **gói test 2.000đ** (thêm 17/11 để thử cổng thanh toán với số tiền nhỏ, đang được chọn sẵn); xong thì xoá dòng đó trong Tùy biến hoặc trong mặc định `inc/customizer.php`.
 - Tỷ giá rút: `tmdt_payout_rate` (Tùy biến). Rút tiền không nằm trong phạm vi plugin.
 - Số dư hiện đang là dữ liệu mẫu (`tmdt_demo_user()['balance']`, dùng ở header, ví, popup `tmdt_checkout_data()`). Lịch sử ví là `tmdt_demo_ledger()`.
 - JS: đoạn `[data-topup]` trong `assets/js/main.js` và phần nạp trong `assets/js/pages/account.js` (cập nhật khung "Chi tiết đơn hàng"). Giữ chúng chạy được.

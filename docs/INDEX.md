@@ -32,6 +32,8 @@
 | `plan/giao_dien_plan_20261111.md` | 2026-11-11 | Hệ thống thiết kế, danh sách 30 màn hình, thứ tự làm, tiến độ, nội dung nào sửa ở đâu trong admin | [./plan/giao_dien_plan_20261111.md](./plan/giao_dien_plan_20261111.md) |
 | `plan/tinh_chinh_giao_dien_plan_20261116.md` | 2026-11-16 | Lộ trình tinh chỉnh / tạo giao diện chia theo trang (20 mục): file, model, cách kiểm tra, tiến độ, câu mở đầu | [./plan/tinh_chinh_giao_dien_plan_20261116.md](./plan/tinh_chinh_giao_dien_plan_20261116.md) |
 | `plan/plugin_thanh_toan_ban_giao_20261117.md` | 2026-11-17 | Bàn giao cho phiên plugin thanh toán nạp kim cương: form đã giữ sẵn, luồng cần làm, ngoài phạm vi, dọn dẹp | [./plan/plugin_thanh_toan_ban_giao_20261117.md](./plan/plugin_thanh_toan_ban_giao_20261117.md) |
+| `audit/giao_dien_audit_20261117.md` | 2026-11-17 | Kiểm tra toàn bộ giao diện trước khi đưa nội dung vào admin: kết quả, đã sửa (tìm kiếm, 404), việc cần quyết, nội dung còn trong code | [./audit/giao_dien_audit_20261117.md](./audit/giao_dien_audit_20261117.md) |
+| `plan/dua_giao_dien_vao_admin_analysis_20261117.md` | 2026-11-17 | Phân tích vì sao Trang trong admin trống, hiện trạng quản lý, so sánh 5 hướng, đề xuất khối Gutenberg GGStudio, lộ trình, câu hỏi, đoạn báo cáo giảng viên | [./plan/dua_giao_dien_vao_admin_analysis_20261117.md](./plan/dua_giao_dien_vao_admin_analysis_20261117.md) |
 | `log/log_20261111.md` | 2026-11-11 | Khảo sát, CLAUDE.md, khung theme, spec 0.4, giao diện bản tối rồi bản sáng, gắn ảnh | [./log/log_20261111.md](./log/log_20261111.md) |
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
@@ -43,7 +45,8 @@
 ```
 docs/
 ├── audit/                  # Báo cáo kiểm toán (Trigger: #audit)
-│   └── TEMPLATE_audit_YYYYMMDD.md
+│   ├── TEMPLATE_audit_YYYYMMDD.md
+│   └── giao_dien_audit_20261117.md
 ├── brief/                  # Brief dự án, quy trình làm việc với AI
 │   ├── project_brief.md
 │   └── ai_role_workflow.md
@@ -68,6 +71,7 @@ docs/
 ├── plan/                   # Kế hoạch (Trigger: #plan)
 │   ├── TEMPLATE_analysis.md
 │   ├── TEMPLATE_plan.md
+│   ├── dua_giao_dien_vao_admin_analysis_20261117.md
 │   ├── giao_dien_plan_20261111.md
 │   ├── plugin_thanh_toan_ban_giao_20261117.md
 │   └── tinh_chinh_giao_dien_plan_20261116.md

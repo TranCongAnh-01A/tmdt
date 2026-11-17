@@ -6675,3 +6675,24 @@ a.tmdt-ranklist__name:hover {
 		display: none;
 	}
 }
+
+/* Trang tìm kiếm + 404 (search.php, 404.php). */
+.tmdt-searchpage__group {
+	margin-top: 24px;
+}
+
+.tmdt-searchpage__group .tmdt-panel__title {
+	margin-bottom: 14px;
+}
+
+.tmdt-searchpage__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 16px;
+}
+
+.tmdt-notfound {
+	text-align: center;
+}

@@ -42,6 +42,8 @@
 | 17/11 | Bỏ thẻ "Đặt đơn" trong khung chat | Đặt và trả tiền chỉ ở popup trên trang Provider (quyết định popup thanh toán) | Thẻ đặt đơn trong chat |
 | 17/11 | Bỏ số "N video mẫu" ở thẻ Editor và hồ sơ; hồ sơ Editor hiện 5 sản phẩm mới nhất + nút "Xem tất cả (N)" / "Thu gọn" | Người dùng yêu cầu; danh sách dài làm trang hồ sơ quá dài | Hiện hết 12 sản phẩm, kèm số đếm |
 | 17/11 | Nhãn game ở Thông tin cá nhân (người thuê) **không giới hạn** số lượng (`data-pick-max="0"`); form Trở thành Provider vẫn tối đa 3 | Người thuê chỉ đánh dấu game mình chơi; Provider cần giới hạn để hồ sơ tập trung | Tối đa 3 nhãn ở cả hai |
+| 17/11 | Khung ảnh hồ sơ Provider chỉ hiện ảnh của chính Provider (ảnh đại diện + ảnh đính kèm trong Thư viện); thiếu ảnh thì 5 ô nhỏ là các góc nhìn (toàn thân, cận mặt, nửa trên, nửa dưới) của chính ảnh đại diện | Người dùng yêu cầu: ảnh nhân vật khác trong hồ sơ gây hiểu nhầm | Ghép ảnh mới nhất của người khác |
+| 17/11 | Minh chứng rank (Coach) và 5 sản phẩm đầu (Editor: 2 video + 3 ảnh) dùng file thật của người dùng, nạp vào Thư viện bằng `tools/seed-proof-works.php`; mọi hồ sơ mẫu dùng chung | Người dùng cung cấp ảnh rank và video thật; quản lý được trong Thư viện | Ảnh nhân vật minh họa |
 | 17/11 | CSS/JS riêng theo nhóm trang ở `assets/css/pages/`, `assets/js/pages/` (messages, auth, account, content, checkout, profile), tự nạp nếu file tồn tại | Nhiều phiên sửa song song không ghi đè `main.css`/`main.js` của nhau | Gom hết vào `main.css`/`main.js` |
 
 ## Còn để ngỏ

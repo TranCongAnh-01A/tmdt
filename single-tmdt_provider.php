@@ -18,14 +18,27 @@ while ( have_posts() ) :
 	$tmdt_p       = tmdt_format_provider( get_post() );
 	$tmdt_stats   = tmdt_demo_profile_stats( $tmdt_p );
 	$tmdt_reviews = tmdt_demo_reviews( $tmdt_p );
-	$tmdt_gallery = tmdt_demo_gallery( $tmdt_p, 5 );
+	$tmdt_gallery = tmdt_provider_gallery( $tmdt_p, 5 ); // Chỉ ảnh của chính Provider này.
+	// Đủ 5 ô: ảnh thật trước; thiếu thì lấy thêm góc nhìn khác (toàn thân, khuôn mặt...) của chính ảnh đại diện.
+	$tmdt_shots = array();
+	foreach ( $tmdt_gallery as $tmdt_img ) {
+		$tmdt_shots[] = array( $tmdt_img, '' );
+	}
+	foreach ( array( 'full', 'face', 'mid', 'low' ) as $tmdt_view ) {
+		if ( count( $tmdt_shots ) >= 5 || ! $tmdt_gallery ) {
+			break;
+		}
+		$tmdt_shots[] = array( $tmdt_gallery[0], $tmdt_view );
+	}
 	$tmdt_games   = wp_get_object_terms( $tmdt_p['id'], 'tmdt_game' );
 	$tmdt_games   = is_wp_error( $tmdt_games ) ? array() : $tmdt_games;
 	$tmdt_all     = tmdt_get_games();
 	$tmdt_editor  = 'editor' === $tmdt_p['type'];
 	$tmdt_coach   = 'coach' === $tmdt_p['type'];
 	$tmdt_cta     = $tmdt_editor ? __( 'Kết nối', 'woodmart-child' ) : ( $tmdt_coach ? __( 'Đặt lịch', 'woodmart-child' ) : __( 'Đặt đơn', 'woodmart-child' ) );
-	$tmdt_proof   = array_slice( array_reverse( $tmdt_gallery ), 0, 3 );
+	// Minh chứng rank: ảnh chụp màn hình rank trong Thư viện (tools/seed-proof-works.php); chưa có thì dùng ảnh minh họa.
+	$tmdt_proof   = tmdt_seed_media( array( 'proof-1', 'proof-2', 'proof-3' ) );
+	$tmdt_proof   = $tmdt_proof ? $tmdt_proof : array_slice( array_reverse( tmdt_demo_gallery( $tmdt_p, 5 ) ), 0, 3 );
 	?>
 	<div class="tmdt-wrap tmdt-profile tmdt-profile--<?php echo esc_attr( $tmdt_p['type'] ); ?>">
 		<header class="tmdt-profile__band">
@@ -86,21 +99,20 @@ while ( have_posts() ) :
 			<aside class="tmdt-profile__left">
 				<div class="tmdt-panel tmdt-panel--flush tmdt-gallery" data-gallery>
 					<div class="tmdt-gallery__main">
-						<?php
-						foreach ( $tmdt_gallery as $tmdt_i => $tmdt_img ) :
-							$tmdt_src = wp_get_attachment_image_url( $tmdt_img, 'large' );
-							?>
-							<img src="<?php echo esc_url( $tmdt_src ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: 1: tên, 2: số thứ tự */ __( 'Ảnh %2$d của %1$s', 'woodmart-child' ), $tmdt_p['name'], $tmdt_i + 1 ) ); ?>" data-gallery-item="<?php echo (int) $tmdt_i; ?>"<?php echo $tmdt_i ? ' hidden' : ''; ?>>
+						<?php foreach ( $tmdt_shots as $tmdt_i => $tmdt_shot ) : ?>
+							<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_shot[0], 'large' ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: 1: tên, 2: số thứ tự */ __( 'Ảnh %2$d của %1$s', 'woodmart-child' ), $tmdt_p['name'], $tmdt_i + 1 ) ); ?>" data-gallery-item="<?php echo (int) $tmdt_i; ?>"<?php echo $tmdt_shot[1] ? ' data-view="' . esc_attr( $tmdt_shot[1] ) . '"' : ''; ?><?php echo $tmdt_i ? ' hidden' : ''; ?>>
 						<?php endforeach; ?>
 						<span class="tmdt-gallery__tag"><?php echo esc_html( tmdt_service_label( $tmdt_p['type'] ) ); ?></span>
 					</div>
+					<?php if ( count( $tmdt_shots ) > 1 ) : ?>
 					<div class="tmdt-gallery__thumbs">
-						<?php foreach ( $tmdt_gallery as $tmdt_i => $tmdt_img ) : ?>
+						<?php foreach ( $tmdt_shots as $tmdt_i => $tmdt_shot ) : ?>
 							<button type="button" class="<?php echo $tmdt_i ? '' : 'is-active'; ?>" data-gallery-thumb="<?php echo (int) $tmdt_i; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: số thứ tự */ __( 'Xem ảnh %d', 'woodmart-child' ), $tmdt_i + 1 ) ); ?>">
-								<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'medium' ) ); ?>" alt="" loading="lazy">
+								<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_shot[0], 'medium_large' ) ); ?>" alt="" loading="lazy"<?php echo $tmdt_shot[1] ? ' data-view="' . esc_attr( $tmdt_shot[1] ) . '"' : ''; ?>>
 							</button>
 						<?php endforeach; ?>
 					</div>
+					<?php endif; ?>
 					<p class="tmdt-gallery__meta"><span><?php esc_html_e( 'Ngày tham gia', 'woodmart-child' ); ?></span><b><?php echo esc_html( $tmdt_stats['joined'] ); ?></b></p>
 				</div>
 
@@ -204,7 +216,10 @@ while ( have_posts() ) :
 					<?php if ( $tmdt_editor ) : ?>
 						<?php
 						// Sản phẩm đã làm: hiện 5 cái đầu, nút "Xem tất cả" mở phần còn lại (assets/js/pages/profile.js).
-						$tmdt_works = array_reverse( tmdt_demo_gallery( $tmdt_p, 12 ) );
+						// 2 video + 3 ảnh trong Thư viện đứng đầu (tools/seed-proof-works.php), sau đó là ảnh minh họa, tổng 12.
+						$tmdt_works = tmdt_seed_media( array( 'work-video-1', 'work-video-2', 'proof-1', 'proof-2', 'proof-3' ) );
+						$tmdt_real  = count( $tmdt_works );
+						$tmdt_works = array_slice( array_merge( $tmdt_works, array_reverse( tmdt_demo_gallery( $tmdt_p, 12 ) ) ), 0, 12 );
 						$tmdt_first = 5;
 						?>
 						<div class="tmdt-panel__head tmdt-works__head">
@@ -219,9 +234,20 @@ while ( have_posts() ) :
 							<?php endif; ?>
 						</div>
 						<div class="tmdt-skillpics tmdt-skillpics--portfolio tmdt-works" id="tmdt-works">
-							<?php foreach ( $tmdt_works as $tmdt_i => $tmdt_img ) : ?>
-								<figure<?php echo $tmdt_i >= $tmdt_first ? ' hidden data-works-more' : ''; ?>>
-									<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'medium_large' ) ); ?>" alt="" loading="lazy">
+							<?php
+							foreach ( $tmdt_works as $tmdt_i => $tmdt_img ) :
+								$tmdt_video = 0 === strpos( (string) get_post_mime_type( $tmdt_img ), 'video/' );
+								?>
+								<figure class="<?php echo $tmdt_i < $tmdt_real ? 'is-real' : ''; ?>"<?php echo $tmdt_i >= $tmdt_first ? ' hidden data-works-more' : ''; ?>>
+									<?php if ( $tmdt_video ) : ?>
+										<a class="tmdt-zoomable tmdt-zoomable--video" href="<?php echo esc_url( wp_get_attachment_url( $tmdt_img ) ); ?>" data-zoom="video" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: tên video */ __( 'Phát %s', 'woodmart-child' ), get_the_title( $tmdt_img ) ) ); ?>">
+											<video src="<?php echo esc_url( wp_get_attachment_url( $tmdt_img ) ); ?>#t=0.5" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>
+											<span class="tmdt-zoomable__play" aria-hidden="true"><?php echo tmdt_icon( 'play', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+										</a>
+										<figcaption><?php esc_html_e( 'Video', 'woodmart-child' ); ?></figcaption>
+									<?php else : ?>
+										<a class="tmdt-zoomable" href="<?php echo esc_url( wp_get_attachment_url( $tmdt_img ) ); ?>" data-zoom="image" aria-label="<?php esc_attr_e( 'Phóng to ảnh', 'woodmart-child' ); ?>"><img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'medium_large' ) ); ?>" alt="<?php echo esc_attr( get_post_meta( $tmdt_img, '_wp_attachment_image_alt', true ) ); ?>" loading="lazy"></a>
+									<?php endif; ?>
 								</figure>
 							<?php endforeach; ?>
 						</div>
@@ -231,13 +257,18 @@ while ( have_posts() ) :
 						<div class="tmdt-skillpics tmdt-skillpics--proof">
 							<?php foreach ( $tmdt_proof as $tmdt_i => $tmdt_img ) : ?>
 								<figure>
-									<img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'large' ) ); ?>" alt="" loading="lazy">
+									<a class="tmdt-zoomable" href="<?php echo esc_url( wp_get_attachment_url( $tmdt_img ) ); ?>" data-zoom="image" aria-label="<?php esc_attr_e( 'Phóng to ảnh', 'woodmart-child' ); ?>"><img src="<?php echo esc_url( wp_get_attachment_image_url( $tmdt_img, 'large' ) ); ?>" alt="<?php echo esc_attr( get_post_meta( $tmdt_img, '_wp_attachment_image_alt', true ) ); ?>" loading="lazy"></a>
 									<figcaption><?php echo esc_html( $tmdt_labels[ $tmdt_i ] ); ?></figcaption>
 								</figure>
 							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
 				</section>
+				<?php // Khung phóng to ảnh / video (assets/js/pages/profile.js): giữa màn hình, gần đầy, video chỉ phát ở đây. ?>
+				<dialog class="tmdt-zoom" data-zoom-dialog aria-label="<?php esc_attr_e( 'Xem phóng to', 'woodmart-child' ); ?>">
+					<button class="tmdt-zoom__close" type="button" data-zoom-close aria-label="<?php esc_attr_e( 'Đóng', 'woodmart-child' ); ?>"><?php echo tmdt_icon( 'close', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+					<div class="tmdt-zoom__stage" data-zoom-stage></div>
+				</dialog>
 				<?php endif; ?>
 
 				<section class="tmdt-panel tmdt-panel--flush">

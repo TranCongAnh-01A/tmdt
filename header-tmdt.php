@@ -67,10 +67,10 @@ if ( is_singular( 'tmdt_provider' ) ) {
 			</nav>
 		<?php endif; ?>
 
-		<form class="tmdt-search" role="search" action="<?php echo esc_url( tmdt_url( 'partners' ) ); ?>" method="get">
+		<form class="tmdt-search" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
 			<label class="screen-reader-text" for="tmdt-search-q"><?php esc_html_e( 'Tìm Provider', 'woodmart-child' ); ?></label>
 			<?php echo tmdt_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<input id="tmdt-search-q" type="search" name="tim" placeholder="<?php esc_attr_e( 'Tìm Partner, Coach, Editor…', 'woodmart-child' ); ?>">
+			<input id="tmdt-search-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm Partner, Coach, Editor…', 'woodmart-child' ); ?>">
 		</form>
 
 		<?php if ( $tmdt_guest ) : ?>

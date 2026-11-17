@@ -32,6 +32,7 @@ C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-
 | 3 | `seed-partner-styles.php` | Gán phong cách cho Partner mẫu |
 | 4 | `rename-editor-service.php` | Đổi tên "Highlight" → "Dịch vụ Editor", slug `/dich-vu-editor/` |
 | 5 | `seed-content-pages.php` | Viết lại nội dung 4 trang chữ (Điều khoản, Chính sách, Hỗ trợ, Quy tắc) |
+| 6 | `seed-proof-works.php "<thư mục>"` | Ảnh minh chứng rank (hồ sơ Coach) + 2 video, 3 ảnh sản phẩm (hồ sơ Editor). Cần thư mục có `hinh1..3.png`, `video1..2.mp4` (mặc định ghi trong đầu file) |
 
 ## 4. Lấy code và lưu thay đổi
 Code nằm trong repo GitHub https://github.com/TranCongAnh-01A/tmdt (chỉ thư mục `woodmart-child`, gồm cả `docs/`).
