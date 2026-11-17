@@ -18,6 +18,7 @@
 | Hướng dẫn bộ docs | Ý nghĩa từng file/thư mục, quy ước đặt tên | [./INTRO.md](./INTRO.md) |
 | Brief dự án | Thông tin dự án theo từng giai đoạn (ý tưởng → kiểm thử) | [./brief/project_brief.md](./brief/project_brief.md) |
 | Quy trình làm việc với AI | Cách phối hợp với AI, công cụ, cách kiểm tra | [./brief/ai_role_workflow.md](./brief/ai_role_workflow.md) |
+| Hướng dẫn sửa nội dung trong admin | Cho giảng viên: sửa gì ở đâu, cách dùng khối GGStudio, khôi phục, trang nào có khối nào | [./misc/huong_dan_sua_noi_dung_admin.md](./misc/huong_dan_sua_noi_dung_admin.md) |
 | Quyết định thiết kế | Bảng các quyết định đã chốt kèm lý do, việc còn để ngỏ | [./misc/quyet_dinh_thiet_ke.md](./misc/quyet_dinh_thiet_ke.md) |
 
 ## 2. Rule Con theo Module (docs/local_instructions/rules/)
@@ -38,7 +39,7 @@
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
 | `log/log_20261116.md` | 2026-11-16 | Lập lộ trình theo trang; nạp ảnh nhân vật, icon game; đổi tên GGStudio; làm lại header, footer, thẻ, trang chủ theo mẫu người dùng | [./log/log_20261116.md](./log/log_20261116.md) |
-| `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17); rà nhất quán toàn site, popup thanh toán, Partner thuê tự do, chỉnh xếp hạng/chat/hồ sơ Editor; kiểm tra toàn bộ giao diện; khối Gutenberg phase 0–3 | [./log/log_20261117.md](./log/log_20261117.md) |
+| `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17); rà nhất quán toàn site, popup thanh toán, Partner thuê tự do, chỉnh xếp hạng/chat/hồ sơ Editor; kiểm tra toàn bộ giao diện; khối Gutenberg phase 0–4 | [./log/log_20261117.md](./log/log_20261117.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan
 `docs/` nằm trong repo git, tại `wp-content/themes/woodmart-child/docs/`. Các file `TEMPLATE_*` là mẫu trống để tạo tài liệu mới, giữ nguyên, không điền.

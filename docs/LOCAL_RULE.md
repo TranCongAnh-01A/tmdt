@@ -13,7 +13,7 @@
 | Git | Repo ở gốc dự án | Repo chỉ bao thư mục `woodmart-child`; `docs/` nằm trong repo tại `woodmart-child/docs/` | Không đưa lõi WordPress lên git |
 
 ## B. Quy tắc Riêng của Dự án
-- Không gắn cứng nội dung vào PHP: menu lấy từ Thiết lập Menu, màn hình là Trang gán template, Partner/Coach/Editor là post type **Provider**, chữ ở hero và phí kết nối Editor nằm trong Tùy biến.
+- Không gắn cứng nội dung vào PHP: menu lấy từ Thiết lập Menu, màn hình là Trang gán template, Partner/Coach/Editor là post type **Provider**, chữ và bố cục từng trang nằm trong khối GGStudio của Trang (từ 17/11/2026), thiết lập chung (tên thương hiệu, phí, gói nạp…) nằm trong Tùy biến.
 - Không thêm nút, trang cài đặt hay công cụ lạ vào admin; chỉ dùng chỗ WordPress vốn có.
 - Plugin: chỉ plugin thanh toán (VNPay/PayOS), làm sau cùng. Code tích hợp mỗi plugin để riêng một file `inc/plugin-<tên>.php`, bọc kiểm tra plugin đang bật.
 - Thiết kế: bám theo [plan giao diện](./plan/giao_dien_plan_20261111.md); mặc định không dùng gradient, bóng phát sáng, kính mờ, eyebrow, số liệu tự bịa. **Ngoại lệ:** yêu cầu giống ảnh mẫu PlayDuo của người dùng (gradient, chữ VIP/NEW mờ...) được ưu tiên, theo `CLAUDE.md`.

@@ -205,39 +205,34 @@ Ghi chú kỹ thuật:
 - Các form nghiệp vụ không gửi dữ liệu lên máy chủ; bấm gửi chỉ hiện dòng "minh họa".
 - Thuộc tính `hidden` luôn ẩn phần tử nhờ quy tắc `.tmdt-app [hidden]` trong `pages.css`.
 
-## 7. Nội dung quản lý trong admin (cập nhật 12/11/2026)
+## 7. Nội dung quản lý trong admin (cập nhật 17/11/2026)
 
-Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Template chỉ đọc và hiển thị.
+Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Hướng dẫn đầy đủ cho giảng viên (cách sửa khối, khôi phục, trang nào có khối nào): [misc/huong_dan_sua_noi_dung_admin.md](../misc/huong_dan_sua_noi_dung_admin.md).
 
 | Nội dung | Chỗ sửa trong admin | Code đọc ở đâu |
 |---|---|---|
-| Menu header, 2 cột menu ở footer | Giao diện → Thiết lập Menu (vị trí "GGStudio: Menu chính", "Chân trang, cột 1/2") | `tmdt_menu()` trong `inc/setup.php` |
-| Các màn hình | Trang. Mỗi trang gán một template "GGStudio: …" | `page-templates/template-*.php` |
-| Partner / Coach / Editor | Provider (thanh bên). Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
-| Game | Provider → Game. Ô "Mô tả" của game là tên viết tắt (LMHT, VAL…) | `tmdt_get_games()` |
+| Chữ, bố cục, thứ tự các phần của 16 trang GGStudio (trang chủ, 3 trang thuê, xếp hạng, tin nhắn, đăng nhập/đăng ký, 8 trang tài khoản) | Trang → chọn trang → Sửa: các khối nhóm **GGStudio** (bấm vào chữ để gõ, hoặc cột phải; sắp xếp, thêm, bớt khối) | `blocks/<tên>/` (28 khối), bố cục mặc định `tmdt_block_layouts()` trong `inc/blocks.php` |
+| Các bước Coach/Editor (dùng chung dải đầu trang thuê, hồ sơ Provider, popup thanh toán) | Trang → Thuê Coach / Dịch vụ Editor → khối "Trang thuê: Dải đầu trang" | `tmdt_rent_steps()` |
+| Phương thức thanh toán, các bước đăng ký Provider, tỉnh/thành, ngôn ngữ, múi giờ, kênh thông báo | Trang → Nạp kim cương / Trở thành Provider / Thông tin cá nhân → khối tương ứng | `blocks/account-topup/`, `account-apply/`, `account-profile/` |
+| 4 trang chữ (Điều khoản, Chính sách, Hỗ trợ, Quy tắc) | Trang → Sửa (khối có sẵn của WordPress) | `page-templates/template-content.php` (`the_content()`) |
+| Menu header, 2 cột menu ở footer, menu Tài khoản | Giao diện → Menu (4 vị trí "GGStudio: …") | `tmdt_menu()`, `tmdt_menu_tree()` |
+| Logo | Giao diện → Tùy biến → Nhận diện site → Logo | `tmdt_logo()` |
+| Tên thương hiệu, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider, tỷ giá rút, hộp khuyến mãi (cột game), chân trang, mạng xã hội | Giao diện → Tùy biến → GGStudio (16 ô) | `tmdt_option()` trong `inc/customizer.php` |
+| Partner / Coach / Editor | Provider. Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
+| Game (nhóm Game PC / Game Mobile) | Provider → Game. Ô "Mô tả" là tên viết tắt (LMHT, VAL…) | `tmdt_get_games()`, `tmdt_game_groups()` |
 | Loại dịch vụ | Provider → Dịch vụ (đường dẫn tĩnh phải là `partner`, `coach`, `editor`) | `tmdt_get_providers( $type )` |
-| Tên thương hiệu, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → GGStudio | `tmdt_option()` trong `inc/customizer.php` |
-| Bố cục và chữ trang chủ (banner, 3 ô dịch vụ, Đang online, Nổi bật, Dịch vụ Editor, Cách hoạt động, Bảng xếp hạng tháng, Vì sao an toàn, dải kêu gọi) — từ 17/11/2026 | Trang → Trang chủ → Sửa: các khối GGStudio "Trang chủ: ..." (bấm vào chữ để gõ, hoặc cột phải) | `blocks/home-*/` |
-| Bố cục và chữ dải đầu 3 trang thuê (dòng nhỏ, tiêu đề, mô tả, các bước Coach/Editor — dùng chung với hồ sơ Provider và popup), cách hiện danh sách — từ 17/11/2026 | Trang → Thuê Partner / Thuê Coach / Dịch vụ Editor → Sửa: khối "Trang thuê: Dải đầu trang", "Trang thuê: Danh sách Provider" | `blocks/rent-hero/`, `blocks/rent-list/` |
-| Tiêu đề, mô tả và nội dung 8 trang tài khoản (Theo dõi, Đơn, Kênh Provider, Ví, Lịch sử ví, Nạp, Thông tin cá nhân, Trở thành Provider): phương thức thanh toán, các bước đăng ký, tỉnh/thành, kênh thông báo… — từ 17/11/2026 | Trang → <tên trang> → Sửa: khối "Tài khoản: ...", "Ví: ...", "Kênh Provider: ..." (cột trái lấy từ Menu tài khoản) | `blocks/account-*/` |
-| Tin nhắn, Đăng nhập, Đăng ký — từ 17/11/2026 | Trang → Tin nhắn / Đăng nhập / Đăng ký → Sửa: khối "Tin nhắn: Hộp trò chuyện", "Đăng nhập / Đăng ký" | `blocks/chat/`, `blocks/auth/` |
-| Bố cục và chữ trang Bảng xếp hạng — từ 17/11/2026 | Trang → Bảng xếp hạng → Sửa: khối "Bảng xếp hạng" | `blocks/ranking/` |
+| Ảnh, video | Thư viện | `tmdt_photo()`, `tmdt_provider_gallery()` |
 | Trang chủ | Cài đặt → Đọc: trang chủ tĩnh = "Trang chủ" | `front-page.php` |
 
-Template trang hiện có:
-- `GGStudio: Danh sách Partner / Coach / Editor`: lọc theo game bằng `?game=<slug>`, tìm bằng `?q=<từ khóa>`.
-- `GGStudio: Trang nội dung`: trang chữ, soạn trong trình soạn thảo.
-- `single-tmdt_provider.php`: hồ sơ Provider (bản cơ bản).
+Mỗi Trang vẫn gán một **Mẫu trang** "GGStudio: …" (`page-templates/`): mẫu trang chỉ còn là khung (header, cột trái nếu có, footer) quanh nội dung Trang (`tmdt_the_blocks()`). Trang chưa có khối thì web vẽ bố cục mặc định.
 
-Dữ liệu mẫu được tạo bằng `tools/seed-demo.php` (chỉ chạy bằng dòng lệnh, chạy lại không tạo trùng, chỉ thêm chứ không xoá). Phải dùng bản PHP 8.3.30 của Laragon vì bản 8.3.36 chưa bật MySQL:
+Còn trong code (không đưa vào admin, có lý do): số liệu nghiệp vụ minh họa (`inc/demo-data.php`: số dư, đơn, ví, tin nhắn, xếp hạng, đánh giá); nhãn giao diện (tên tab, nút) bọc `__()`.
 
-```bash
-C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-child/tools/seed-demo.php
-```
-
-Còn viết cứng trong code (chưa đưa vào admin): bảng so sánh 3 dịch vụ, 3 bước thuê, 4 lý do tin cậy, dải đăng ký Provider trên trang chủ; chữ ở footer; số dư kim cương trên header (số minh họa). Các trang Bảng xếp hạng, Nạp kim cương, Ví, Tin nhắn, Đăng nhập, Đăng ký mới có trang trống ghi "đang xây dựng".
+Dữ liệu mẫu và khối được tạo bằng các script trong `tools/` (thứ tự chạy ở [tmdt_setup.md](../tmdt_setup.md), bước cuối là `seed-page-blocks.php`). Phải dùng PHP 8.3.30 của Laragon vì bản 8.3.36 chưa bật MySQL.
 
 ## Giao diện v2 (bố cục PlayDuo)
+
+> Từ 17/11/2026 phần thân của các template trong bảng dưới đã chuyển vào khối `blocks/` (mục 7); template chỉ còn khung.
 
 | Ảnh mẫu | Màn hình GGStudio | File |
 |---|---|---|

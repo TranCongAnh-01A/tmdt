@@ -64,6 +64,9 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 	/**
 	 * Giá trị mặc định của các tùy chọn.
+	 * Ngoài các ô còn trong Tùy biến, mảng này giữ chữ mặc định cũ của trang chủ (tmdt_home_fields()) và dải đầu
+	 * 3 trang thuê: các chữ đó đã chuyển vào khối GGStudio (17/11/2026), không còn ô; giá trị ở đây chỉ dùng làm
+	 * mặc định cho khối Trang thuê (tmdt_rent_hero_defaults()) và trang Đăng nhập/Đăng ký khi khối chưa đặt chữ riêng.
 	 *
 	 * @return array
 	 */
@@ -72,20 +75,15 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			wp_list_pluck( tmdt_home_fields(), 2 ),
 			array(
 			'tmdt_brand'       => 'GGStudio',
-			'tmdt_hero_line1'  => 'Chơi cùng, học hỏi, dựng clip.',
-			'tmdt_hero_line2'  => 'Nhắn tin trước, trả tiền sau.',
-			'tmdt_hero_lead'   => 'Thuê Partner chơi cùng cho vui, Coach xem lại trận hoặc chơi cùng để luyện tryhard, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ.',
-			// Dòng chữ nhỏ trên tiêu đề banner.
-			'tmdt_hero_kicker' => 'Partner · Coach · Editor trong một nền tảng',
+			// Chữ banner trang chủ: đã chuyển vào khối "Trang chủ: Banner" (blocks/home-hero/block.json).
 			// Hộp khuyến mãi cuối cột game bên trái (để trống tiêu đề thì ẩn hộp).
 			'tmdt_promo_title' => 'Quà chào đón thành viên',
 			'tmdt_promo_text'  => 'Nạp lần đầu tặng thêm 20% kim cương.',
 			'tmdt_promo_btn'   => 'Nạp ngay',
-			// Dải đầu trang Thuê Partner.
+			// Dải đầu 3 trang thuê: mặc định cho khối "Trang thuê: Dải đầu trang" (không còn ô trong Tùy biến).
 				'tmdt_partner_kicker' => 'Giải trí · Kéo rank · Tâm sự',
 				'tmdt_partner_title'  => 'Tìm bạn chơi cùng',
 				'tmdt_partner_lead'   => 'Chọn người hợp tính cách, nhắn tin làm quen rồi mới thuê. Có người vui vẻ, có người nghiêm túc kéo rank, có người chỉ cần ngồi nghe bạn kể chuyện.',
-				'tmdt_partner_styles' => 'Vui vẻ, Kéo rank, Tâm sự, Chỉ chơi',
 				'tmdt_coach_kicker'   => 'Học để tự leo rank',
 				'tmdt_coach_title'    => 'Lên rank bằng kỹ năng của chính bạn',
 				'tmdt_coach_lead'     => 'Coach không chơi hộ. Họ xem lại trận và chỉ lỗi, hoặc vào trận chơi cùng bạn theo kiểu tryhard để luyện, có nhận xét sau trận. Rank của Coach do Admin thẩm định.',
@@ -152,14 +150,14 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 		$wp_customize->add_section(
 			'tmdt_site',
 			array(
-				'title'    => __( 'GGStudio', 'woodmart-child' ),
-				'priority' => 20,
+				'title'       => __( 'GGStudio', 'woodmart-child' ),
+				'description' => __( 'Thiết lập dùng chung toàn site: tên thương hiệu, phí, bảng gói nạp, tỷ giá rút, hộp khuyến mãi, chân trang. Chữ và bố cục của từng trang sửa trong Trang → (tên trang) → Sửa, ở các khối GGStudio.', 'woodmart-child' ),
+				'priority'    => 20,
 			)
 		);
 
 		$controls = array(
 			'tmdt_brand'       => array( __( 'Tên thương hiệu', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_partner_styles' => array( __( 'Thuê Partner: các ô phong cách (cách nhau bằng dấu phẩy, khớp phong cách ghi ở Provider)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_title' => array( __( 'Hộp khuyến mãi (cột game): tiêu đề, để trống thì ẩn hộp', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_text'  => array( __( 'Hộp khuyến mãi: nội dung', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
