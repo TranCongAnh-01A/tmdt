@@ -4,9 +4,9 @@
  * Hộp khuyến mãi cuối cột sửa ở Tùy biến → GGStudio (để trống tiêu đề thì ẩn).
  *
  * Hai chế độ:
- * - Trang lọc (Thuê Coach, Highlight): nhóm "Hot" (kèm số Provider) + các nhóm game, link lọc theo game ở trang hiện tại.
+ * - Trang lọc (Thuê Coach, Dịch vụ Editor): nhóm "Hot" (kèm số Provider) + các nhóm game, link lọc theo game ở trang hiện tại.
  * - Trang chủ ('home' => true): bỏ nhóm "Hot" (trùng tên với nhóm bên dưới); bấm tên game mở Thuê Partner của game đó,
- *   hai nút nhỏ bên phải mở Thuê Coach và Highlight của game đó.
+ *   hai nút nhỏ bên phải mở Thuê Coach và Dịch vụ Editor của game đó.
  *
  * $args: base (đường dẫn trang lọc), current (slug game đang chọn), all_label (chữ của mục "Tất cả"), home (bool).
  *

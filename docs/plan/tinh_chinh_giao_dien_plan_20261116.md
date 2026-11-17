@@ -27,7 +27,7 @@ Mỗi dòng là một "trang" để chỉnh. Khi chỉnh một trang mà phải 
 | 1 | Trang chủ | `front-page.php`, `main.css` mục 8 | Thẻ Provider, cột game, hộp chat |
 | 2 | Thuê Partner | `page-templates/template-partners.php` → `template-parts/list-page.php` | Thẻ Provider, `list-page.php` (cả 3 trang thuê) |
 | 3 | Thuê Coach | `template-coaches.php` → `list-page.php` | Như trên, cột game |
-| 4 | Highlight (Editor) | `template-editors.php` → `list-page.php` | Như trên, cột game |
+| 4 | Dịch vụ Editor (trước là Highlight) | `template-editors.php` → `list-page.php` | Như trên, cột game |
 | 5 | Hồ sơ Provider | `single-tmdt_provider.php`, `main.css` mục 10 | Hộp chat |
 | 6 | Tin nhắn | `template-chat.php`, `template-parts/chat.php`, `main.js` ("Hộp trò chuyện") | Hộp chat trượt trên mọi trang |
 | 7 | Bảng xếp hạng | `template-ranking.php`, `main.css` mục 12, `main.js` | — |
@@ -85,7 +85,7 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | 1 | Trang chủ | Xong | 16/11 | Áp mẫu người dùng; sau đó thành trang tổng hợp 3 dịch vụ (3 ô dịch vụ, cách hoạt động, xếp hạng tháng, vì sao an toàn, kêu gọi Provider) |
 | 2 | Thuê Partner | Xong | 16/11 | Sửa lỗi bố cục; dải đầu trang + ô phong cách; thẻ hiện phong cách; Xem thêm; bỏ nhóm HOT. Chưa làm: lọc giá/giới tính/đánh giá, hàng online |
 | 3 | Thuê Coach | Xong | 17/11 | Dải đầu trang màu Coach + 3 bước; thẻ ngang có rank, vị trí, dấu thẩm định; bỏ nhóm HOT; tab sắp xếp 2x2 trên mobile. Chưa làm: lọc vị trí/rank, Coach nổi bật theo game |
-| 4 | Highlight | Chưa làm | | |
+| 4 | Dịch vụ Editor | Xong | 17/11 | Đổi tên Highlight → Dịch vụ Editor (slug `/dich-vu-editor/`); dải đầu trang màu Editor + 3 bước + phí kết nối; ô phong cách to có số Editor; thẻ portfolio 16:9; bỏ nhóm HOT. Chưa làm: lọc theo giá trị khác, video mẫu thật |
 | 5 | Hồ sơ Provider | Chưa làm | | |
 | 6 | Tin nhắn | Chưa làm | | |
 | 7 | Bảng xếp hạng | Chưa làm | | |

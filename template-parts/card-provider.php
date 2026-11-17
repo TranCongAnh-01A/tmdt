@@ -3,9 +3,9 @@
  * Thẻ Provider. Ba kiểu:
  * - '' (mặc định): thẻ gọn, ảnh 4:5, tên + giá, mô tả 1 dòng, nút thuê + nhắn tin (trang chủ, trang danh sách).
  * - 'feature': thẻ lớn ở khối "Nổi bật" trang chủ: ảnh, tên, giá, mô tả 2 dòng, chip các game Provider nhận, nút thuê.
- * - 'editor': thẻ vuông cho Editor ở khối "Editor & Highlight".
+ * - 'editor': thẻ vuông cho Editor ở khối "Dịch vụ Editor".
  *
- * $args: provider (mảng từ tmdt_format_provider), variant ('' | 'feature' | 'editor'), groups (data-groups cho bộ lọc).
+ * $args: provider (mảng từ tmdt_format_provider), variant ('' | 'feature' | 'coach' | 'editor' | 'portfolio'), groups (data-groups cho bộ lọc).
  *
  * @package woodmart-child
  */
@@ -99,6 +99,36 @@ elseif ( 'coach' === $tmdt_variant ) :
 			<div class="tmdt-ccard__foot">
 				<?php echo $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+			</div>
+		</div>
+	</article>
+	<?php
+elseif ( 'portfolio' === $tmdt_variant ) :
+	// Thẻ portfolio cho trang Dịch vụ Editor: khung video mẫu 16:9, phong cách dựng, số video mẫu, nút Kết nối.
+	?>
+	<article class="tmdt-pcard">
+		<a class="tmdt-pcard__media" href="<?php echo esc_url( $tmdt_p['url'] ); ?>" tabindex="-1" aria-hidden="true">
+			<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--cover' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php if ( $tmdt_p['works'] ) : ?>
+				<span class="tmdt-pcard__works"><?php echo tmdt_icon( 'film', 13 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php /* translators: %d: số video mẫu */ echo esc_html( sprintf( __( '%d video mẫu', 'woodmart-child' ), $tmdt_p['works'] ) ); ?></span>
+			<?php endif; ?>
+			<?php echo $tmdt_dot . $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</a>
+		<div class="tmdt-pcard__body">
+			<div class="tmdt-card__row">
+				<a class="tmdt-pcard__name" href="<?php echo esc_url( $tmdt_p['url'] ); ?>"><?php echo esc_html( $tmdt_p['name'] ); ?></a>
+			</div>
+			<?php if ( $tmdt_p['styles'] ) : ?>
+				<ul class="tmdt-pcard__styles">
+					<?php foreach ( array_slice( $tmdt_p['styles'], 0, 3 ) as $tmdt_s ) : ?>
+						<li><?php echo esc_html( $tmdt_s ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+			<p class="tmdt-pcard__bio"><?php echo esc_html( $tmdt_p['bio'] ); ?></p>
+			<div class="tmdt-pcard__foot">
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-pcard__btn" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( 'film', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?> · <?php echo tmdt_diamonds( $tmdt_amount, 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
 			</div>
 		</div>

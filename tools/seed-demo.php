@@ -44,7 +44,7 @@ function tmdt_seed_log( $what, $status ) {
 $services = array(
 	'partner' => 'Partner (Duo)',
 	'coach'   => 'Coach',
-	'editor'  => 'Editor (Highlight)',
+	'editor'  => 'Editor',
 );
 
 // slug => [ tên, tên viết tắt (lưu ở ô Mô tả) ].
@@ -244,7 +244,7 @@ $pages = array(
 	'trang-chu'          => array( 'Trang chủ', '', '' ),
 	'thue-partner'       => array( 'Thuê Partner', 'page-templates/template-partners.php', '<p>Thuê theo giờ để có người chơi cùng: giải trí, kéo rank, xả stress hoặc trò chuyện. Chơi game gì, lúc nào, hai bên tự hẹn qua chat.</p>' ),
 	'thue-coach'         => array( 'Thuê Coach', 'page-templates/template-coaches.php', '<p>Coach đã được thẩm định rank. Họ không chơi hộ: họ xem lại trận và chỉ lỗi, hoặc chơi cùng bạn kiểu tryhard để luyện, rồi dạy tư duy để bạn tự leo.</p>' ),
-	'highlight'          => array( 'Dịch vụ Highlight', 'page-templates/template-editors.php', '<p>Chọn Editor theo phong cách dựng, trả kim cương kết nối để mở chat 1 giờ. Phí dựng và cách gửi video do hai bên tự thỏa thuận ngoài nền tảng.</p>' ),
+	'dich-vu-editor'    => array( 'Dịch vụ Editor', 'page-templates/template-editors.php', '<p>Chọn Editor theo phong cách dựng, trả kim cương kết nối để mở chat 1 giờ. Phí dựng và cách gửi video do hai bên tự thỏa thuận ngoài nền tảng.</p>' ),
 	'bang-xep-hang'      => array( 'Bảng xếp hạng', 'page-templates/template-ranking.php', '' ),
 	'nap-kim-cuong'      => array( 'Nạp kim cương', 'page-templates/template-topup.php', '' ),
 	'vi'                 => array( 'Ví kim cương', 'page-templates/template-wallet.php', '' ),
@@ -260,7 +260,7 @@ $pages = array(
 	'ho-tro'             => array( 'Trung tâm hỗ trợ', 'page-templates/template-content.php', '<h2>Thuê một buổi diễn ra thế nào?</h2><p>Bạn nhắn tin cho Provider để hẹn giờ và nói rõ yêu cầu. Chốt xong, bạn bấm Thanh toán trong khung chat; số kim cương bằng đơn giá nhân số giờ.</p><h2>Tôi khiếu nại ở đâu?</h2><p>Bạn mở khiếu nại trong 48 giờ sau khi đơn hoàn thành, kèm ảnh chụp màn hình và lịch sử chat. Đội kiểm duyệt trả lời trong 72 giờ.</p><h2>Cảnh báo an toàn</h2><p>Nền tảng không bao giờ yêu cầu bạn chuyển tiền cho cá nhân, cung cấp mật khẩu hay mã xác minh.</p>' ),
 	'dieu-khoan'         => array( 'Điều khoản sử dụng', 'page-templates/template-content.php', '<p>Nền tảng chỉ dành cho người từ 18 tuổi trở lên.</p><h2>Thanh toán</h2><p>Mọi giao dịch thuê thực hiện bằng kim cương ngay trên web. Kim cương đã nạp không hoàn hủy, trừ các trường hợp nêu trong chính sách hoàn tiền của từng dịch vụ.</p><h2>Hủy đơn</h2><ul><li>Người thuê hủy trước giờ hẹn từ 2 giờ trở lên: hoàn 100%.</li><li>Người thuê hủy trước giờ hẹn dưới 2 giờ: hoàn 50%.</li><li>Provider hủy: hoàn 100% cho người thuê.</li></ul>' ),
 	'chinh-sach-bao-mat' => array( 'Chính sách bảo mật', 'page-templates/template-content.php', '<p>Chúng tôi thu thập thông tin cần thiết để vận hành dịch vụ: tài khoản, số điện thoại, lịch sử giao dịch và lịch sử chat theo đơn.</p><p>Giấy tờ xác minh của Provider được lưu mã hóa và chỉ đội vận hành có quyền mới được xem. Dữ liệu cá nhân được xử lý theo Nghị định 13/2023/NĐ-CP.</p>' ),
-	'quy-tac-cong-dong'  => array( 'Quy tắc cộng đồng', 'page-templates/template-content.php', '<h2>Không được phép</h2><ul><li>Cày thuê, mua bán tài khoản game.</li><li>Hack, cheat.</li><li>Nội dung 18+, dịch vụ gợi dục hoặc hẹn hò trá hình.</li><li>Quấy rối, xúc phạm người khác.</li><li>Rủ giao dịch ngoài nền tảng. Riêng dịch vụ Highlight, Editor và người thuê được tự trao đổi công việc sau khi đã trả kim cương kết nối.</li></ul><h2>Xử lý vi phạm</h2><p>Tùy mức độ: cảnh cáo, đóng băng ví hoặc khóa tài khoản vĩnh viễn.</p>' ),
+	'quy-tac-cong-dong'  => array( 'Quy tắc cộng đồng', 'page-templates/template-content.php', '<h2>Không được phép</h2><ul><li>Cày thuê, mua bán tài khoản game.</li><li>Hack, cheat.</li><li>Nội dung 18+, dịch vụ gợi dục hoặc hẹn hò trá hình.</li><li>Quấy rối, xúc phạm người khác.</li><li>Rủ giao dịch ngoài nền tảng. Riêng dịch vụ Editor, hai bên được tự trao đổi công việc sau khi đã trả kim cương kết nối.</li></ul><h2>Xử lý vi phạm</h2><p>Tùy mức độ: cảnh cáo, đóng băng ví hoặc khóa tài khoản vĩnh viễn.</p>' ),
 );
 
 $page_ids = array();
@@ -323,8 +323,8 @@ if ( isset( $page_ids['trang-chu'] ) && ! get_option( 'page_on_front' ) ) {
 /* ---------- 5. Menu ---------- */
 // Tên menu => [ vị trí, danh sách slug trang ].
 $menus = array(
-	'Menu chính'          => array( 'tmdt-primary', array( 'thue-partner', 'thue-coach', 'highlight', 'bang-xep-hang' ) ),
-	'Dịch vụ'             => array( 'tmdt-footer-1', array( 'thue-partner', 'thue-coach', 'highlight', 'dang-ky-provider', 'kenh-provider' ) ),
+	'Menu chính'          => array( 'tmdt-primary', array( 'thue-partner', 'thue-coach', 'dich-vu-editor', 'bang-xep-hang' ) ),
+	'Dịch vụ'             => array( 'tmdt-footer-1', array( 'thue-partner', 'thue-coach', 'dich-vu-editor', 'dang-ky-provider', 'kenh-provider' ) ),
 	'Hỗ trợ & chính sách' => array( 'tmdt-footer-2', array( 'ho-tro', 'dieu-khoan', 'chinh-sach-bao-mat', 'quy-tac-cong-dong' ) ),
 );
 

@@ -1,8 +1,8 @@
 <?php
 /**
- * Trang chủ: nơi tổng hợp 3 dịch vụ (Partner, Coach, Highlight).
+ * Trang chủ: nơi tổng hợp 3 dịch vụ (Partner, Coach, Editor).
  * Thứ tự: banner (kèm dòng "vừa thuê") → 3 ô dịch vụ → Đang online → Nổi bật (lọc theo dịch vụ) →
- * Editor & Highlight → Cách hoạt động → Bảng xếp hạng tháng → Vì sao an toàn → Kêu gọi làm Provider.
+ * Dịch vụ Editor → Cách hoạt động → Bảng xếp hạng tháng → Vì sao an toàn → Kêu gọi làm Provider.
  *
  * Chữ banner, hộp khuyến mãi, phí kết nối Editor sửa ở Giao diện → Tùy biến → GGStudio.
  * Provider, game lấy từ admin. Mỗi người chỉ xuất hiện một lần trong các khối trừ bảng xếp hạng.
@@ -39,7 +39,7 @@ foreach ( $tmdt_filters as $tmdt_key => $tmdt_list ) {
 }
 $tmdt_shown = array_keys( $tmdt_featured );
 
-// Editor & Highlight: các Editor chưa xuất hiện ở khối "Nổi bật".
+// Dịch vụ Editor: các Editor chưa xuất hiện ở khối "Nổi bật".
 $tmdt_editors = array_slice(
 	array_values(
 		array_filter(
@@ -54,7 +54,7 @@ $tmdt_editors = array_slice(
 );
 $tmdt_shown = array_merge( $tmdt_shown, wp_list_pluck( $tmdt_editors, 'id' ) );
 
-// Đang online: người đang online chưa nằm trong khối "Nổi bật" và "Editor & Highlight".
+// Đang online: người đang online chưa nằm trong khối "Nổi bật" và "Dịch vụ Editor".
 $tmdt_online = array_values(
 	array_filter(
 		tmdt_all_providers( 'reviews' ),
@@ -288,7 +288,7 @@ $tmdt_earn = array(
 				<header class="tmdt-block__head">
 					<span class="tmdt-block__icon tmdt-block__icon--purple"><?php echo tmdt_icon( 'clapper', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 					<div class="tmdt-block__title">
-						<h2 id="tmdt-editor-title"><?php esc_html_e( 'Editor & Highlight', 'woodmart-child' ); ?></h2>
+						<h2 id="tmdt-editor-title"><?php esc_html_e( 'Dịch vụ Editor', 'woodmart-child' ); ?></h2>
 						<p><?php esc_html_e( 'Dựng montage, clip ngắn TikTok/Reels, video phân tích trận đấu', 'woodmart-child' ); ?></p>
 					</div>
 					<a class="tmdt-block__more" href="<?php echo esc_url( tmdt_url( 'editors' ) ); ?>"><?php esc_html_e( 'Xem thêm', 'woodmart-child' ); ?><?php echo tmdt_icon( 'chevron', 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>

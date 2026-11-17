@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: GGStudio: Dịch vụ Highlight
+ * Template Name: GGStudio: Dịch vụ Editor
  *
  * Danh sách Provider dịch vụ editor. Bố cục chung ở template-parts/list-page.php.
  *

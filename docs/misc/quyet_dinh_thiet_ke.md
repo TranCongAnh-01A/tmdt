@@ -33,6 +33,8 @@
 | 12/11 | Thêm menu "Tài khoản" (2 cấp) và game cha Game PC / Game Mobile | Cột trái khu tài khoản và cột game phải sửa được trong admin | Viết cứng danh sách trong PHP |
 | 12/11 | `docs/` theo cấu trúc mẫu của MCP `agents-mcp-server` | Thống nhất với công cụ người dùng đang dùng | `docs/README.md` tự đặt |
 | 17/11 | Coach có thêm hình thức chơi cùng người thuê kiểu tryhard để luyện (vừa chơi vừa chỉ, có nhận xét sau trận), ngoài xem lại trận / chỉ lỗi; vẫn không chơi hộ. Partner là chơi vui, giải trí | Người dùng yêu cầu. Mở rộng so với spec mục 4.3 (không sửa file spec) | Coach chỉ xem lại trận |
+| 17/11 | Đổi tên dịch vụ "Highlight" thành "Dịch vụ Editor", đổi đường dẫn `/highlight/` → `/dich-vu-editor/` (slug phân loại `editor` giữ nguyên). Chữ "highlight" mô tả việc Editor làm vẫn giữ | Người dùng yêu cầu; tên theo người làm (Partner, Coach, Editor) cho đồng bộ | Tên "Highlight" |
+| 17/11 | Trang Dịch vụ Editor có bố cục riêng: dải đầu trang + 3 bước + phí kết nối, ô phong cách, thẻ portfolio 16:9 (video mẫu, phong cách, nút Kết nối · N kim cương); bỏ nhóm HOT, không có tab Giá thấp | Editor trả phí kết nối cố định, chọn theo portfolio và phong cách, khác Partner (dọc) và Coach (ngang) | Trang giống Partner/Coach cũ |
 
 ## Còn để ngỏ
 - Tên thương hiệu chính thức (đang tạm là GGStudio, đổi trong Tùy biến).

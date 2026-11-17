@@ -1,4 +1,4 @@
-# Thiết kế giao diện: Nền tảng thuê Game Partner, Coach & Highlight
+# Thiết kế giao diện: Nền tảng thuê Game Partner, Coach & Editor
 
 _Cập nhật 12/11/2026 · Đi kèm [Spec bản 0.4](../spec/nen_tang_thue_game_spec_20261111.md)_
 
@@ -158,7 +158,7 @@ Dùng **wp-admin**, không thiết kế ở frontend. Khi demo, chỉ cần th�
 | Trang chủ | `front-page.php` | Trang chủ (`/`) |
 | Danh sách Partner | `page-templates/template-partners.php` → `template-parts/provider-list.php` → `list-partner.php` | Thuê Partner (`/thue-partner/`) |
 | Danh sách Coach | `template-coaches.php` → `list-coach.php` | Thuê Coach (`/thue-coach/`) |
-| Danh sách Editor | `template-editors.php` → `list-editor.php` | Dịch vụ Highlight (`/highlight/`) |
+| Danh sách Editor | `template-editors.php` → `list-editor.php` | Dịch vụ Editor (`/dich-vu-editor/`) |
 | Hồ sơ Provider | `single-tmdt_provider.php` | Mỗi Provider (`/provider/<slug>/`) |
 | Bảng xếp hạng | `template-ranking.php` | Bảng xếp hạng (`/bang-xep-hang/`) |
 | Nạp kim cương | `template-topup.php` | Nạp kim cương (`/nap-kim-cuong/`) |
@@ -185,7 +185,7 @@ CSS/JS: `assets/css/main.css` (hệ thống thiết kế, trang chủ, thẻ), `
 | Trang chủ | Xong | |
 | Thuê Partner | Xong | Bố cục **mosaic**: người đầu tiên chiếm ô lớn; công tắc "chỉ người đang online", sắp xếp (phù hợp, đánh giá, giá), tìm kiếm. Không lọc theo game |
 | Thuê Coach | Xong | Đầu trang **nền mực**; **hai cột**: cột trái chọn game (dính khi cuộn) + "Coach khác Partner thế nào", cột phải danh sách dòng có ảnh dọc; sắp xếp dạng tab |
-| Dịch vụ Highlight | Xong | Đầu trang có **khối phí kết nối**; **dải 3 bước** kết nối nền mực; lọc theo **phong cách dựng** (chip) và game; thẻ **ngang dạng portfolio** (Editor đầu tiên rộng hết hàng) |
+| Dịch vụ Editor | Xong | Đầu trang có **khối phí kết nối**; **dải 3 bước** kết nối nền mực; lọc theo **phong cách dựng** (chip) và game; thẻ **ngang dạng portfolio** (Editor đầu tiên rộng hết hàng) |
 | Hồ sơ Provider | Xong (bản cơ bản) | Chưa có tab theo game, đánh giá chi tiết, minh chứng rank, portfolio |
 | Bảng xếp hạng | Xong | 3 tab Partner/Coach/Editor; bục 3 người đầu + bảng các hạng sau |
 | Nạp kim cương | Xong (chưa nối cổng) | 3 bước + chi tiết đơn; bảng mệnh giá từ Tùy biến; đồng ý điều khoản mới bấm được; hộp xác nhận 18+ và cảnh báo lừa đảo |
@@ -237,7 +237,7 @@ Còn viết cứng trong code (chưa đưa vào admin): bảng so sánh 3 dịch
 | Ảnh mẫu | Màn hình GGStudio | File |
 |---|---|---|
 | Trang-chủ, thanh-cuộn-bên-trái | Trang chủ | `front-page.php`, `template-parts/game-sidebar.php`, `card-provider.php` |
-| (không có ảnh, dùng chung bố cục trang chủ) | Thuê Partner / Coach / Highlight | `template-partners.php`, `template-coaches.php`, `template-editors.php` → `template-parts/list-page.php` |
+| (không có ảnh, dùng chung bố cục trang chủ) | Thuê Partner / Coach / Editor | `template-partners.php`, `template-coaches.php`, `template-editors.php` → `template-parts/list-page.php` |
 | trang-hồ-sơ-của-người-cung-cấp (+ boxchat) | Hồ sơ Provider + hộp chat trượt | `single-tmdt_provider.php`, `template-parts/chat.php` |
 | bản-xếp-hạng-dai-gia / thu-nhap | Bảng xếp hạng | `template-ranking.php` |
 | giao-dien-khi-ấn-vào-icon-người-dùng | Menu avatar trên header | `header-tmdt.php` |

@@ -20,7 +20,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 		$services = array(
 			'partner' => array( 'Partner', 'Chơi cùng bạn', 'Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Partner' ),
 			'coach'   => array( 'Coach', 'Dạy và chơi cùng bạn luyện', 'Rank được thẩm định. Coach xem lại trận chỉ lỗi, hoặc chơi cùng bạn kiểu tryhard để luyện, không chơi hộ.', 'Đặt lịch Coach' ),
-			'editor'  => array( 'Highlight', 'Dựng clip cho bạn', 'Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.', 'Xem Editor' ),
+			'editor'  => array( 'Editor', 'Dựng clip cho bạn', 'Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.', 'Xem Editor' ),
 		);
 		foreach ( $services as $key => $s ) {
 			$fields[ 'tmdt_svc_' . $key . '_title' ] = array( 'Ô dịch vụ ' . $s[0] . ': tên', 'text', $s[0] );
@@ -95,6 +95,15 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 				'tmdt_coach_step2_text'  => 'Coach vào trận chơi cùng bạn, nghiêm túc và vừa chơi vừa chỉ. Không chơi vui như Partner, không chơi hộ.',
 				'tmdt_coach_step3_title' => 'Bài tập và tư duy',
 				'tmdt_coach_step3_text'  => 'Giao bài luyện riêng và cách nghĩ để bạn tự áp dụng.',
+				'tmdt_editor_kicker'   => 'Montage · Cinematic · Meme',
+				'tmdt_editor_title'    => 'Chọn Editor theo portfolio',
+				'tmdt_editor_lead'     => 'Xem video mẫu và phong cách dựng của từng Editor rồi mới kết nối. Trả một khoản phí kết nối cố định để mở chat 1 giờ; giá dựng do hai bên tự thỏa thuận, web không xử lý video.',
+				'tmdt_editor_step1_title' => 'Chọn Editor theo portfolio',
+				'tmdt_editor_step1_text'  => 'Xem video mẫu, phong cách dựng và đánh giá, chọn người hợp với clip của bạn.',
+				'tmdt_editor_step2_title' => 'Trả phí kết nối',
+				'tmdt_editor_step2_text'  => 'Một khoản kim cương cố định, như nhau với mọi Editor, để mở phiên chat.',
+				'tmdt_editor_step3_title' => 'Chat 1 giờ bàn yêu cầu',
+				'tmdt_editor_step3_text'  => 'Gửi footage, chốt ý tưởng và giá dựng với Editor. Hai bên tự thỏa thuận, ngoài nền tảng.',
 				'tmdt_connect_fee' => 15,
 			// Bảng mệnh giá nạp (spec mục 4.5): mỗi dòng "số tiền VNĐ | số kim cương | bonus (có/để trống)".
 			'tmdt_packages'    => "20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
@@ -167,6 +176,15 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_coach_step2_text'  => array( __( 'Thuê Coach: bước 2, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_coach_step3_title' => array( __( 'Thuê Coach: bước 3, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_coach_step3_text'  => array( __( 'Thuê Coach: bước 3, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_editor_kicker'   => array( __( 'Dịch vụ Editor: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_editor_title'    => array( __( 'Dịch vụ Editor: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_editor_lead'     => array( __( 'Dịch vụ Editor: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_editor_step1_title' => array( __( 'Dịch vụ Editor: bước 1, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_editor_step1_text'  => array( __( 'Dịch vụ Editor: bước 1, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_editor_step2_title' => array( __( 'Dịch vụ Editor: bước 2, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_editor_step2_text'  => array( __( 'Dịch vụ Editor: bước 2, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
+			'tmdt_editor_step3_title' => array( __( 'Dịch vụ Editor: bước 3, tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
+			'tmdt_editor_step3_text'  => array( __( 'Dịch vụ Editor: bước 3, mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_title' => array( __( 'Hộp khuyến mãi (cột game): tiêu đề, để trống thì ẩn hộp', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_promo_text'  => array( __( 'Hộp khuyến mãi: nội dung', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),

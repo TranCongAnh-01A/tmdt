@@ -221,7 +221,7 @@ if ( ! function_exists( 'tmdt_get_provider' ) ) {
 
 if ( ! function_exists( 'tmdt_editor_styles' ) ) {
 	/**
-	 * Tất cả phong cách dựng đang có ở các Editor (dùng làm bộ lọc trang Highlight).
+	 * Tất cả phong cách dựng đang có ở các Editor (dùng làm bộ lọc trang Dịch vụ Editor).
 	 *
 	 * @return array
 	 */

@@ -7,7 +7,7 @@
 ---
 
 ## 1. Tổng quan Dự án
-- **Tên dự án:** `tmdt`, thương hiệu tạm thời **GGStudio**: nền tảng thuê Game Partner, Coach và dịch vụ Highlight.
+- **Tên dự án:** `tmdt`, thương hiệu tạm thời **GGStudio**: nền tảng thuê Game Partner, Coach và dịch vụ Editor.
 - **Mục tiêu chính:** đồ án môn học. Triển khai ý tưởng trong [spec](./spec/nen_tang_thue_game_spec_20261111.md) thành website **WordPress** để **giảng viên xem xét**.
 - **Đối tượng người dùng:** game thủ Việt Nam từ 18 tuổi (người thuê); Partner, Coach, Editor (người cung cấp dịch vụ); đội vận hành (admin).
 - **Trạng thái hiện tại:** giao diện v2 (bố cục PlayDuo) đã đủ các trang; bộ màu "Đêm sao" + font Be Vietnam Pro áp ngày 15/11/2026. Ngày 16/11/2026 header, footer, cột game, thẻ Provider và trang chủ làm lại theo mẫu người dùng tự dựng (logo GGStudio, banner tối). Đang **tinh chỉnh từng trang (mỗi trang một phiên)** trong [lộ trình](./plan/tinh_chinh_giao_dien_plan_20261116.md). Admin: Provider, Game (nhóm Game PC / Game Mobile), Dịch vụ, 20 trang, 4 menu, mục GGStudio trong Tùy biến.
@@ -61,7 +61,7 @@ tmdt/                              # Gốc site WordPress
 |---|---|---|
 | Hệ thống thiết kế | Màu (biến trong `:root`), font Be Vietnam Pro, nút, thẻ, header icon + menu avatar, footer tối | Xong (v2) |
 | Trang chủ | Cột game trái, banner, dòng "vừa thuê", hàng Đang online, khối Nổi bật / Mới tham gia / Được thuê nhiều | Xong (v2) |
-| Danh sách Partner / Coach / Editor | Partner lưới rộng, không lọc game; Coach và Highlight có cột game trái; Highlight lọc phong cách | Xong (v2) |
+| Danh sách Partner / Coach / Editor | Partner lưới rộng, không lọc game; Coach và Editor có cột game trái; Editor lọc phong cách (ô phong cách, thẻ portfolio) | Xong (v2) |
 | Hồ sơ Provider | Dải thông tin + số liệu, ảnh + ảnh nhỏ, chọn game + Đặt đơn, ảnh kỹ năng, điểm đánh giá, hộp chat trượt | Xong (v2) |
 | Trang nội dung | Điều khoản, chính sách, hỗ trợ, quy tắc cộng đồng | Xong (v2) |
 | Nội dung trong admin | Provider, Game, Dịch vụ, Menu, Tùy biến | Xong |
