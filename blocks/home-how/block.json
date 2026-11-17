@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-how",
+	"title": "Trang chủ: Cách hoạt động",
+	"category": "tmdt",
+	"icon": "editor-ol",
+	"description": "Các bước sử dụng nền tảng, đánh số tự động; thêm/bớt/đổi thứ tự bước ở cột phải.",
+	"keywords": [
+		"cách hoạt động",
+		"bước",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Cách hoạt động"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Ba bước, nhắn tin trước rồi mới trả tiền"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"icon": "gem",
+					"title": "Nạp kim cương",
+					"text": "Nạp vào ví bằng chuyển khoản hoặc ví điện tử. Mọi giao dịch trên nền tảng đều dùng kim cương."
+				},
+				{
+					"icon": "message",
+					"title": "Nhắn tin trước",
+					"text": "Chọn người phù hợp, nhắn tin để hẹn giờ và nói rõ yêu cầu. Chưa mất kim cương nào."
+				},
+				{
+					"icon": "check",
+					"title": "Trả khi đồng ý",
+					"text": "Chốt xong, bạn bấm Thuê / Đặt lịch trên trang của Provider để thanh toán bằng kim cương. Có vấn đề thì mở khiếu nại trong 48 giờ."
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

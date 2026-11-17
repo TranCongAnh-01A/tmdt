@@ -125,8 +125,8 @@ Plugin thanh toán vẫn làm **sau cùng**, sau phase 5. Khối `topup` giữ n
 ## 10. Tiến độ thực hiện
 | Phase | Trạng thái | Ghi chú |
 |---|---|---|
-| 0. Nền tảng + Bảng xếp hạng | Xong 17/11 (chờ commit) | `inc/blocks.php`, `blocks/ranking/`, `assets/js/editor-blocks.js`, `assets/css/editor.css`, `tools/seed-page-blocks.php`. Trang Bảng xếp hạng = khối `tmdt/ranking` |
-| 1. Trang chủ | Chưa | |
+| 0. Nền tảng + Bảng xếp hạng | Xong 17/11 (commit `cf762ef`) | `inc/blocks.php`, `blocks/ranking/`, `assets/js/editor-blocks.js`, `assets/css/editor.css`, `tools/seed-page-blocks.php`. Trang Bảng xếp hạng = khối `tmdt/ranking` |
+| 1. Trang chủ | Xong 17/11 (chờ commit) | 9 khối `blocks/home-*` (banner, 3 ô dịch vụ, Đang online, Nổi bật, Dịch vụ Editor, Cách hoạt động, Bảng xếp hạng tháng, Vì sao an toàn, Kêu gọi Provider). Cột game trái giữ trong `front-page.php`. Danh sách Provider tính chung ở `tmdt_home_lists()` để không lặp người dù đổi thứ tự khối. Mục "GGStudio: nội dung trang chủ" và 4 ô banner đã gỡ khỏi Tùy biến |
 | 2. 3 trang thuê | Chưa | |
 | 3. Tin nhắn, Đăng nhập/Đăng ký, khu tài khoản | Chưa | |
 | 4. Dọn + tài liệu cho giảng viên | Chưa | |

@@ -216,7 +216,9 @@ Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Template 
 | Partner / Coach / Editor | Provider (thanh bên). Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
 | Game | Provider → Game. Ô "Mô tả" của game là tên viết tắt (LMHT, VAL…) | `tmdt_get_games()` |
 | Loại dịch vụ | Provider → Dịch vụ (đường dẫn tĩnh phải là `partner`, `coach`, `editor`) | `tmdt_get_providers( $type )` |
-| Tên thương hiệu, tiêu đề và mô tả ở hero, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → GGStudio | `tmdt_option()` trong `inc/customizer.php` |
+| Tên thương hiệu, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider theo dịch vụ, tỷ giá rút | Giao diện → Tùy biến → GGStudio | `tmdt_option()` trong `inc/customizer.php` |
+| Bố cục và chữ trang chủ (banner, 3 ô dịch vụ, Đang online, Nổi bật, Dịch vụ Editor, Cách hoạt động, Bảng xếp hạng tháng, Vì sao an toàn, dải kêu gọi) — từ 17/11/2026 | Trang → Trang chủ → Sửa: các khối GGStudio "Trang chủ: ..." (bấm vào chữ để gõ, hoặc cột phải) | `blocks/home-*/` |
+| Bố cục và chữ trang Bảng xếp hạng — từ 17/11/2026 | Trang → Bảng xếp hạng → Sửa: khối "Bảng xếp hạng" | `blocks/ranking/` |
 | Trang chủ | Cài đặt → Đọc: trang chủ tĩnh = "Trang chủ" | `front-page.php` |
 
 Template trang hiện có:

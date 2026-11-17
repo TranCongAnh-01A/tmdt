@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-cta",
+	"title": "Trang chủ: Kêu gọi làm Provider",
+	"category": "tmdt",
+	"icon": "megaphone",
+	"description": "Dải màu cuối trang: tiêu đề, mô tả, nút Trở thành Provider và các cách kiếm kim cương.",
+	"keywords": [
+		"provider",
+		"kêu gọi",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Kiếm kim cương từ điều bạn giỏi"
+		},
+		"text": {
+			"type": "string",
+			"default": "Đăng ký làm Provider, được duyệt rồi mở hồ sơ cho thuê ngay trên nền tảng."
+		},
+		"btn": {
+			"type": "string",
+			"default": "Trở thành Provider"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"icon": "users",
+					"title": "Partner",
+					"text": "Chơi cùng, giao lưu và kiếm kim cương theo giờ."
+				},
+				{
+					"icon": "cap",
+					"title": "Coach",
+					"text": "Dạy game: xem lại trận hoặc chơi cùng luyện tryhard, thu nhập theo từng buổi."
+				},
+				{
+					"icon": "film",
+					"title": "Editor",
+					"text": "Dựng highlight, nhận khách và tự thỏa thuận giá dựng."
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

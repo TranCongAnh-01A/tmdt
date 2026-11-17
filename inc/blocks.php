@@ -170,6 +170,21 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 	 */
 	function tmdt_block_layouts() {
 		return array(
+			'home'    => array(
+				'title'  => __( 'Trang chủ', 'woodmart-child' ),
+				'page'   => 'trang-chu',
+				'blocks' => array(
+					array( 'tmdt/home-hero', array() ),
+					array( 'tmdt/home-services', array() ),
+					array( 'tmdt/home-online', array() ),
+					array( 'tmdt/home-featured', array() ),
+					array( 'tmdt/home-editors', array() ),
+					array( 'tmdt/home-how', array() ),
+					array( 'tmdt/home-ranking', array() ),
+					array( 'tmdt/home-trust', array() ),
+					array( 'tmdt/home-cta', array() ),
+				),
+			),
 			'ranking' => array(
 				'title'  => __( 'Bảng xếp hạng', 'woodmart-child' ),
 				'page'   => 'bang-xep-hang',
@@ -269,6 +284,89 @@ if ( ! function_exists( 'tmdt_block_text' ) ) {
 	function tmdt_block_text( $attributes, $key, $fallback = '' ) {
 		$value = isset( $attributes[ $key ] ) ? trim( (string) $attributes[ $key ] ) : '';
 		return '' !== $value ? $value : (string) $fallback;
+	}
+}
+
+if ( ! function_exists( 'tmdt_block_icon_options' ) ) {
+	/**
+	 * Các icon chọn được cho mục trong khối (ô "Icon" ở cột phải).
+	 *
+	 * @return array [ [ 'value' => tên icon, 'label' => tên hiển thị ] ]
+	 */
+	function tmdt_block_icon_options() {
+		$icons = array(
+			'gem'      => __( 'Kim cương', 'woodmart-child' ),
+			'message'  => __( 'Tin nhắn', 'woodmart-child' ),
+			'check'    => __( 'Dấu tích', 'woodmart-child' ),
+			'shield'   => __( 'Khiên', 'woodmart-child' ),
+			'trophy'   => __( 'Cúp', 'woodmart-child' ),
+			'star'     => __( 'Ngôi sao', 'woodmart-child' ),
+			'crown'    => __( 'Vương miện', 'woodmart-child' ),
+			'users'    => __( 'Nhóm người (Partner)', 'woodmart-child' ),
+			'cap'      => __( 'Mũ học (Coach)', 'woodmart-child' ),
+			'film'     => __( 'Cuộn phim (Editor)', 'woodmart-child' ),
+			'clapper'  => __( 'Bảng clapper', 'woodmart-child' ),
+			'user'     => __( 'Người', 'woodmart-child' ),
+			'game'     => __( 'Tay cầm game', 'woodmart-child' ),
+			'bolt'     => __( 'Tia sét', 'woodmart-child' ),
+			'heart'    => __( 'Trái tim', 'woodmart-child' ),
+			'gift'     => __( 'Quà', 'woodmart-child' ),
+			'clock'    => __( 'Đồng hồ', 'woodmart-child' ),
+			'calendar' => __( 'Lịch', 'woodmart-child' ),
+			'wallet'   => __( 'Ví', 'woodmart-child' ),
+			'coin'     => __( 'Đồng xu', 'woodmart-child' ),
+			'target'   => __( 'Mục tiêu', 'woodmart-child' ),
+			'chart'    => __( 'Biểu đồ', 'woodmart-child' ),
+			'bell'     => __( 'Chuông', 'woodmart-child' ),
+			'list'     => __( 'Danh sách', 'woodmart-child' ),
+		);
+		$out = array();
+		foreach ( $icons as $value => $label ) {
+			$out[] = array(
+				'value' => $value,
+				'label' => $label,
+			);
+		}
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_block_head' ) ) {
+	/**
+	 * Đầu khối trang chủ: icon tròn, tiêu đề + dòng phụ, link "Xem thêm" (giống front-page.php cũ).
+	 * Tiêu đề, dòng phụ, chữ link sửa trực tiếp được (thuộc tính title, sub, more).
+	 *
+	 * @param array $args icon, tone (green|amber|purple|''), id (id của h2), title, sub, more_url, more, extra (HTML chèn trước link).
+	 * @return string
+	 */
+	function tmdt_block_head( $args ) {
+		$a = wp_parse_args(
+			$args,
+			array(
+				'icon'     => '',
+				'tone'     => '',
+				'id'       => '',
+				'title'    => '',
+				'sub'      => '',
+				'more_url' => '',
+				'more'     => '',
+				'extra'    => '',
+			)
+		);
+
+		$html  = '<header class="tmdt-block__head">';
+		$html .= '<span class="tmdt-block__icon' . ( $a['tone'] ? ' tmdt-block__icon--' . esc_attr( $a['tone'] ) : '' ) . '">' . tmdt_icon( $a['icon'], 18 ) . '</span>';
+		$html .= '<div class="tmdt-block__title">';
+		$html .= '<h2 id="' . esc_attr( $a['id'] ) . '"' . tmdt_block_edit( 'title' ) . '>' . esc_html( $a['title'] ) . '</h2>';
+		if ( '' !== $a['sub'] ) {
+			$html .= '<p' . tmdt_block_edit( 'sub' ) . '>' . esc_html( $a['sub'] ) . '</p>';
+		}
+		$html .= '</div>';
+		$html .= $a['extra'];
+		if ( $a['more_url'] && '' !== $a['more'] ) {
+			$html .= '<a class="tmdt-block__more" href="' . esc_url( $a['more_url'] ) . '"' . tmdt_block_edit( 'more' ) . '>' . esc_html( $a['more'] ) . tmdt_icon( 'chevron', 14 ) . '</a>';
+		}
+		return $html . '</header>';
 	}
 }
 

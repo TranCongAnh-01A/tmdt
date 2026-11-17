@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-editors",
+	"title": "Trang chủ: Dịch vụ Editor",
+	"category": "tmdt",
+	"icon": "video-alt3",
+	"description": "Thẻ 5 Editor được thuê nhiều (không lặp người ở khối \"Nổi bật\").",
+	"keywords": [
+		"editor",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Dịch vụ Editor"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Dựng montage, clip ngắn TikTok/Reels, video phân tích trận đấu"
+		},
+		"more": {
+			"type": "string",
+			"default": "Xem thêm"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

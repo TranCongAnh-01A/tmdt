@@ -756,6 +756,99 @@ if ( ! function_exists( 'tmdt_home_ranking' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_home_lists' ) ) {
+	/**
+	 * Danh sách Provider cho các khối trang chủ, tính một lần cho cả trang để mỗi người chỉ xuất hiện
+	 * một lần (trừ bảng xếp hạng), dù các khối được sắp xếp thế nào:
+	 * - featured: 4 người điểm cao nhất của mỗi bộ lọc (Tất cả / Partner / Coach / Editor), mỗi thẻ ghi thuộc bộ lọc nào;
+	 * - editors: 5 Editor được thuê nhiều chưa có ở "Nổi bật";
+	 * - online: người đang online chưa có ở hai khối trên;
+	 * - spots: thẻ xoay vòng ở banner (một Partner, một Coach, một Editor đang online, có ảnh, điểm cao nhất);
+	 * - filters: danh sách theo bộ lọc (ảnh nhỏ ở 3 ô dịch vụ).
+	 *
+	 * @return array
+	 */
+	function tmdt_home_lists() {
+		static $out = null;
+		if ( null !== $out ) {
+			return $out;
+		}
+
+		$filters  = array(
+			'all'     => tmdt_all_providers( 'rating' ),
+			'partner' => tmdt_get_providers( 'partner', array( 'sort' => 'rating' ) ),
+			'coach'   => tmdt_get_providers( 'coach', array( 'sort' => 'rating' ) ),
+			'editor'  => tmdt_get_providers( 'editor', array( 'sort' => 'rating' ) ),
+		);
+		$featured = array();
+		foreach ( $filters as $key => $list ) {
+			foreach ( array_slice( $list, 0, 4 ) as $p ) {
+				if ( ! isset( $featured[ $p['id'] ] ) ) {
+					$featured[ $p['id'] ] = array(
+						'provider' => $p,
+						'groups'   => array(),
+					);
+				}
+				$featured[ $p['id'] ]['groups'][] = $key;
+			}
+		}
+		$shown = array_keys( $featured );
+
+		$editors = array_slice(
+			array_values(
+				array_filter(
+					tmdt_get_providers( 'editor', array( 'sort' => 'reviews' ) ),
+					function ( $p ) use ( $shown ) {
+						return ! in_array( $p['id'], $shown, true );
+					}
+				)
+			),
+			0,
+			5
+		);
+		$shown = array_merge( $shown, wp_list_pluck( $editors, 'id' ) );
+
+		$online = array_values(
+			array_filter(
+				tmdt_all_providers( 'reviews' ),
+				function ( $p ) use ( $shown ) {
+					return $p['online'] && ! in_array( $p['id'], $shown, true );
+				}
+			)
+		);
+
+		$spots = array();
+		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
+			foreach ( $filters[ $type ] as $p ) {
+				if ( $p['online'] && $p['thumb_id'] ) {
+					$spots[] = $p;
+					break;
+				}
+			}
+		}
+
+		$out = compact( 'filters', 'featured', 'editors', 'online', 'spots' );
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_service_icon' ) ) {
+	/**
+	 * Icon của một dịch vụ.
+	 *
+	 * @param string $type partner | coach | editor.
+	 * @return string Tên icon cho tmdt_icon().
+	 */
+	function tmdt_service_icon( $type ) {
+		$icons = array(
+			'partner' => 'users',
+			'coach'   => 'cap',
+			'editor'  => 'film',
+		);
+		return isset( $icons[ $type ] ) ? $icons[ $type ] : 'users';
+	}
+}
+
 if ( ! function_exists( 'tmdt_checkout_data' ) ) {
 	/**
 	 * Dữ liệu cho popup thanh toán (template-parts/checkout.php + assets/js/pages/checkout.js):

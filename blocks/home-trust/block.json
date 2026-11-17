@@ -1,0 +1,52 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-trust",
+	"title": "Trang chủ: Vì sao an toàn",
+	"category": "tmdt",
+	"icon": "shield",
+	"description": "Các ý giải thích vì sao thuê trên nền tảng an toàn; thêm/bớt/đổi thứ tự ở cột phải.",
+	"keywords": [
+		"an toàn",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Vì sao an toàn"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Người thuê và Provider đều được bảo vệ"
+		},
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"icon": "shield",
+					"title": "Provider được duyệt",
+					"text": "Mỗi Provider qua bước xác minh danh tính, được quản trị viên duyệt và ký hợp đồng cộng tác trên nền tảng."
+				},
+				{
+					"icon": "trophy",
+					"title": "Coach được thẩm định rank",
+					"text": "Coach nộp minh chứng rank và được kiểm tra trước khi nhận khách, nên rank hiển thị là rank thật. Coach chơi cùng để bạn tự giỏi lên, không chơi hộ."
+				},
+				{
+					"icon": "star",
+					"title": "Đánh giá từ người đã thuê",
+					"text": "Chỉ người đã hoàn thành đơn mới được đánh giá, điểm số không thể mua hay tự chấm."
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

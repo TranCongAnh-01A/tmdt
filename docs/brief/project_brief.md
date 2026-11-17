@@ -89,7 +89,7 @@ Git cho thư mục `woodmart-child`, GitHub riêng tư. Quy chuẩn trong `CLAUD
 | Game | Taxonomy `tmdt_game`; ô Mô tả là tên viết tắt |
 | Màn hình | Trang (page) gán template `page-templates/template-*.php` |
 | Menu | 3 vị trí: `tmdt-primary`, `tmdt-footer-1`, `tmdt-footer-2` |
-| Tùy chọn | theme_mod: `tmdt_brand`, `tmdt_hero_line1`, `tmdt_hero_line2`, `tmdt_hero_lead`, `tmdt_connect_fee` |
+| Tùy chọn | theme_mod: `tmdt_brand`, `tmdt_connect_fee`, bảng gói nạp, phí đăng ký, tỷ giá rút, chân trang (chữ trang chủ đã chuyển vào khối của Trang "Trang chủ", 17/11/2026) |
 
 ### c. Trạng thái đơn
 Chat/thỏa thuận → Paid → InProgress → Completed; nhánh Cancelled, Expired, Disputed → Resolved. Highlight: Paid → ChatOpened (hết hạn sau 1 giờ). Xem spec mục 8.3.

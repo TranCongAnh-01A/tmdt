@@ -33,10 +33,86 @@ if ( $tmdt_admins ) {
 }
 
 /**
- * Thuộc tính lấy từ Tùy biến cho từng bố cục: [ tên bố cục => [ vị trí khối => [ thuộc tính => tên tùy chọn ] ] ].
- * Chỉ chép khi tùy chọn đã được lưu (khác mặc định).
+ * Thuộc tính lấy từ Tùy biến cho từng bố cục: [ tên bố cục => [ vị trí khối => [ thuộc tính => nguồn ] ] ].
+ * Nguồn là tên tùy chọn (chữ), hoặc danh sách mục [ [ ô => tên tùy chọn ] ] cho thuộc tính dạng danh sách
+ * (các ô khác của mục, như icon, lấy theo mặc định của khối). Chỉ chép khi tùy chọn đã được lưu (khác mặc định).
  */
-$tmdt_from_customizer = array();
+$tmdt_from_customizer = array(
+	'home' => array(
+		0 => array(
+			'kicker' => 'tmdt_hero_kicker',
+			'line1'  => 'tmdt_hero_line1',
+			'line2'  => 'tmdt_hero_line2',
+			'lead'   => 'tmdt_hero_lead',
+		),
+		1 => array(
+			'items' => array(
+				array( 'title' => 'tmdt_svc_partner_title', 'sub' => 'tmdt_svc_partner_sub', 'text' => 'tmdt_svc_partner_text', 'btn' => 'tmdt_svc_partner_btn' ),
+				array( 'title' => 'tmdt_svc_coach_title', 'sub' => 'tmdt_svc_coach_sub', 'text' => 'tmdt_svc_coach_text', 'btn' => 'tmdt_svc_coach_btn' ),
+				array( 'title' => 'tmdt_svc_editor_title', 'sub' => 'tmdt_svc_editor_sub', 'text' => 'tmdt_svc_editor_text', 'btn' => 'tmdt_svc_editor_btn' ),
+			),
+		),
+		5 => array(
+			'items' => array(
+				array( 'title' => 'tmdt_step1_title', 'text' => 'tmdt_step1_text' ),
+				array( 'title' => 'tmdt_step2_title', 'text' => 'tmdt_step2_text' ),
+				array( 'title' => 'tmdt_step3_title', 'text' => 'tmdt_step3_text' ),
+			),
+		),
+		7 => array(
+			'items' => array(
+				array( 'title' => 'tmdt_trust1_title', 'text' => 'tmdt_trust1_text' ),
+				array( 'title' => 'tmdt_trust2_title', 'text' => 'tmdt_trust2_text' ),
+				array( 'title' => 'tmdt_trust3_title', 'text' => 'tmdt_trust3_text' ),
+			),
+		),
+		8 => array(
+			'title' => 'tmdt_cta_title',
+			'text'  => 'tmdt_cta_text',
+			'items' => array(
+				array( 'text' => 'tmdt_earn1_text' ),
+				array( 'text' => 'tmdt_earn2_text' ),
+				array( 'text' => 'tmdt_earn3_text' ),
+			),
+		),
+	),
+);
+
+/**
+ * Giá trị một thuộc tính lấy từ Tùy biến, hoặc null nếu chưa lưu gì.
+ *
+ * @param string       $block  Tên khối.
+ * @param string       $attr   Tên thuộc tính.
+ * @param string|array $source Tên tùy chọn, hoặc danh sách mục.
+ * @return mixed|null
+ */
+function tmdt_seed_attr_from_mods( $block, $attr, $source ) {
+	if ( is_string( $source ) ) {
+		return get_theme_mod( $source, null );
+	}
+
+	$saved = false;
+	foreach ( $source as $row ) {
+		foreach ( $row as $mod ) {
+			$saved = $saved || null !== get_theme_mod( $mod, null );
+		}
+	}
+	if ( ! $saved ) {
+		return null;
+	}
+
+	$type    = WP_Block_Type_Registry::get_instance()->get_registered( $block );
+	$default = $type && isset( $type->attributes[ $attr ]['default'] ) ? (array) $type->attributes[ $attr ]['default'] : array();
+	$items   = array();
+	foreach ( $source as $i => $row ) {
+		$item = isset( $default[ $i ] ) ? (array) $default[ $i ] : array();
+		foreach ( $row as $key => $mod ) {
+			$item[ $key ] = (string) tmdt_option( $mod );
+		}
+		$items[] = $item;
+	}
+	return $items;
+}
 
 $tmdt_args   = array_slice( $argv, 1 );
 $tmdt_force  = in_array( '--force', $tmdt_args, true );
@@ -63,7 +139,7 @@ foreach ( $tmdt_layout as $tmdt_key => $tmdt_def ) {
 	if ( isset( $tmdt_from_customizer[ $tmdt_key ] ) ) {
 		foreach ( $tmdt_from_customizer[ $tmdt_key ] as $tmdt_pos => $tmdt_map ) {
 			foreach ( $tmdt_map as $tmdt_attr => $tmdt_mod ) {
-				$tmdt_value = get_theme_mod( $tmdt_mod, null );
+				$tmdt_value = tmdt_seed_attr_from_mods( $tmdt_def['blocks'][ $tmdt_pos ][0], $tmdt_attr, $tmdt_mod );
 				if ( null !== $tmdt_value ) {
 					$tmdt_attrs[ $tmdt_pos ][ $tmdt_attr ] = $tmdt_value;
 				}

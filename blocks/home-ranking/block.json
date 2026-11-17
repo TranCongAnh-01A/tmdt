@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-ranking",
+	"title": "Trang chủ: Bảng xếp hạng tháng",
+	"category": "tmdt",
+	"icon": "awards",
+	"description": "Top 3 tháng này của Partner, Coach (theo kim cương) và Editor (theo lượt kết nối), link tới Bảng xếp hạng đầy đủ.",
+	"keywords": [
+		"xếp hạng",
+		"top",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Bảng xếp hạng tháng"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Top 3 tháng này: Partner, Coach theo kim cương nhận được; Editor theo lượt kết nối"
+		},
+		"more": {
+			"type": "string",
+			"default": "Xem đầy đủ"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-featured",
+	"title": "Trang chủ: Nổi bật",
+	"category": "tmdt",
+	"icon": "star-filled",
+	"description": "Lưới Provider điểm cao nhất, có tab lọc Tất cả / Partner / Coach / Editor.",
+	"keywords": [
+		"nổi bật",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Nổi bật nhất hôm nay"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Điểm đánh giá cao nhất từ cộng đồng"
+		},
+		"showFilter": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

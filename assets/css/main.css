@@ -217,6 +217,11 @@ body.tmdt-app {
 	min-height: calc(100vh - var(--tmdt-header-h));
 }
 
+/* Khung bọc nội dung Trang (các khối GGStudio, tmdt_the_blocks()): không tạo hộp riêng, các khối nằm thẳng trong bố cục. */
+.tmdt-blocks {
+	display: contents;
+}
+
 .tmdt-wrap {
 	width: min(var(--tmdt-w-main), 100% - 2 * var(--tmdt-gutter));
 	margin: 0 auto;

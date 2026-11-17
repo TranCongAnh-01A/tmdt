@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'tmdt_home_fields' ) ) {
 	/**
-	 * Chữ của các khối trang chủ sửa được ở Tùy biến → "GGStudio: nội dung trang chủ".
+	 * Chữ mặc định cũ của các khối trang chủ (trước khi chuyển vào khối "Trang chủ: ..."); không còn ô trong Tùy biến.
 	 * Mỗi mục: tên tùy chọn => [ nhãn, kiểu ô nhập, giá trị mặc định ].
 	 *
 	 * @return array
@@ -159,10 +159,6 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 
 		$controls = array(
 			'tmdt_brand'       => array( __( 'Tên thương hiệu', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_hero_line1'  => array( __( 'Trang chủ: tiêu đề dòng 1', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_hero_line2'  => array( __( 'Trang chủ: tiêu đề dòng 2', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
-			'tmdt_hero_lead'   => array( __( 'Trang chủ: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_hero_kicker' => array( __( 'Trang chủ: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_partner_kicker' => array( __( 'Thuê Partner: dòng chữ nhỏ trên tiêu đề', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_partner_title'  => array( __( 'Thuê Partner: tiêu đề dải đầu trang', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_partner_lead'   => array( __( 'Thuê Partner: đoạn mô tả', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
@@ -202,33 +198,9 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_social_youtube'  => array( __( 'Chân trang: link YouTube', 'woodmart-child' ), 'url', 'esc_url_raw' ),
 		);
 
-		$wp_customize->add_section(
-			'tmdt_home',
-			array(
-				'title'       => __( 'GGStudio: nội dung trang chủ', 'woodmart-child' ),
-				'description' => __( 'Chữ của 3 ô dịch vụ, Cách hoạt động, Vì sao an toàn và dải kêu gọi Provider.', 'woodmart-child' ),
-				'priority'    => 21,
-			)
-		);
-
-		foreach ( tmdt_home_fields() as $key => $field ) {
-			$wp_customize->add_setting(
-				$key,
-				array(
-					'default'           => $field[2],
-					'sanitize_callback' => 'textarea' === $field[1] ? 'sanitize_textarea_field' : 'sanitize_text_field',
-				)
-			);
-
-			$wp_customize->add_control(
-				$key,
-				array(
-					'label'   => $field[0],
-					'section' => 'tmdt_home',
-					'type'    => $field[1],
-				)
-			);
-		}
+		// Chữ trang chủ (banner, 3 ô dịch vụ, Cách hoạt động, Vì sao an toàn, dải kêu gọi) đã chuyển vào các khối
+		// "Trang chủ: ..." của Trang "Trang chủ" (17/11/2026), không còn ô trong Tùy biến. tmdt_home_fields() chỉ giữ
+		// giá trị mặc định cho tools/seed-page-blocks.php và template-parts/auth.php.
 
 		foreach ( $controls as $key => $control ) {
 			$wp_customize->add_setting(

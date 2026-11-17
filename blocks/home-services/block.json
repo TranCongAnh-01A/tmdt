@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-services",
+	"title": "Trang chủ: 3 ô dịch vụ",
+	"category": "tmdt",
+	"icon": "grid-view",
+	"description": "Ba ô Partner / Coach / Editor: tên, dòng phụ, mô tả, ảnh nhỏ Provider, nút mở trang thuê.",
+	"keywords": [
+		"dịch vụ",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"items": {
+			"type": "array",
+			"default": [
+				{
+					"type": "partner",
+					"title": "Partner",
+					"sub": "Chơi cùng bạn",
+					"text": "Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.",
+					"btn": "Thuê Partner"
+				},
+				{
+					"type": "coach",
+					"title": "Coach",
+					"sub": "Dạy và chơi cùng bạn luyện",
+					"text": "Rank được thẩm định. Coach xem lại trận chỉ lỗi, hoặc chơi cùng bạn kiểu tryhard để luyện, không chơi hộ.",
+					"btn": "Đặt lịch Coach"
+				},
+				{
+					"type": "editor",
+					"title": "Editor",
+					"sub": "Dựng clip cho bạn",
+					"text": "Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.",
+					"btn": "Xem Editor"
+				}
+			]
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

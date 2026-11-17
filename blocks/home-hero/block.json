@@ -1,0 +1,81 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-hero",
+	"title": "Trang chủ: Banner",
+	"category": "tmdt",
+	"icon": "cover-image",
+	"description": "Dòng chữ nhỏ, tiêu đề 2 dòng, đoạn mô tả, 2 nút, 3 số liệu, thẻ Provider xoay vòng và dòng \"đơn thuê vừa đặt\".",
+	"keywords": [
+		"banner",
+		"hero",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"kicker": {
+			"type": "string",
+			"default": "Partner · Coach · Editor trong một nền tảng"
+		},
+		"line1": {
+			"type": "string",
+			"default": "Chơi cùng, học hỏi, dựng clip."
+		},
+		"line2": {
+			"type": "string",
+			"default": "Nhắn tin trước, trả tiền sau."
+		},
+		"lead": {
+			"type": "string",
+			"default": "Thuê Partner chơi cùng cho vui, Coach xem lại trận hoặc chơi cùng để luyện tryhard, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ."
+		},
+		"btnPrimary": {
+			"type": "string",
+			"default": "Thuê ngay hôm nay"
+		},
+		"btnSecondary": {
+			"type": "string",
+			"default": "Trở thành Provider"
+		},
+		"showStats": {
+			"type": "boolean",
+			"default": true
+		},
+		"stat1": {
+			"type": "string",
+			"default": "Provider đang hoạt động"
+		},
+		"stat2": {
+			"type": "string",
+			"default": "Điểm đánh giá trung bình"
+		},
+		"stat3": {
+			"type": "string",
+			"default": "Game đang hỗ trợ"
+		},
+		"showSpots": {
+			"type": "boolean",
+			"default": true
+		},
+		"showTicker": {
+			"type": "boolean",
+			"default": true
+		},
+		"tickerLabel": {
+			"type": "string",
+			"default": "Đơn thuê vừa đặt:"
+		},
+		"tickerMore": {
+			"type": "string",
+			"default": "Xem tất cả"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/home-online",
+	"title": "Trang chủ: Đang online",
+	"category": "tmdt",
+	"icon": "groups",
+	"description": "Hàng ảnh Provider đang online (cuộn ngang), không lặp người đã có ở \"Nổi bật\" và \"Dịch vụ Editor\".",
+	"keywords": [
+		"online",
+		"GGStudio",
+		"trang chủ"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Đang online"
+		},
+		"sub": {
+			"type": "string",
+			"default": "Nhắn tin ngay, thường trả lời trong vài phút"
+		},
+		"more": {
+			"type": "string",
+			"default": "Xem thêm"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}
