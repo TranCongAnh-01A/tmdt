@@ -51,8 +51,9 @@ if ( ! function_exists( 'tmdt_enqueue_assets' ) ) {
 		wp_enqueue_script( 'tmdt-main', $uri . '/assets/js/main.js', array(), tmdt_asset_version( 'assets/js/main.js' ), true );
 
 		// CSS/JS riêng theo nhóm trang (nạp sau main.css / main.js). Mỗi nhóm một file để chỉnh song song không đụng nhau:
-		// messages (Tin nhắn + Bảng xếp hạng), auth (Đăng nhập / Đăng ký), account (khu tài khoản), content (trang chữ).
-		foreach ( array( 'messages', 'auth', 'account', 'content' ) as $tmdt_group ) {
+		// messages (Tin nhắn + Bảng xếp hạng), auth (Đăng nhập / Đăng ký), account (khu tài khoản), content (trang chữ),
+		// checkout (popup thanh toán Thuê / Đặt lịch / Kết nối, dùng trên mọi trang).
+		foreach ( array( 'messages', 'auth', 'account', 'content', 'checkout' ) as $tmdt_group ) {
 			$tmdt_css = 'assets/css/pages/' . $tmdt_group . '.css';
 			$tmdt_js  = 'assets/js/pages/' . $tmdt_group . '.js';
 			if ( tmdt_asset_version( $tmdt_css ) ) {
@@ -61,6 +62,11 @@ if ( ! function_exists( 'tmdt_enqueue_assets' ) ) {
 			if ( tmdt_asset_version( $tmdt_js ) ) {
 				wp_enqueue_script( 'tmdt-page-' . $tmdt_group, $uri . '/' . $tmdt_js, array( 'tmdt-main' ), tmdt_asset_version( $tmdt_js ), true );
 			}
+		}
+
+		// Dữ liệu cho popup thanh toán (Thuê / Đặt lịch / Kết nối).
+		if ( wp_script_is( 'tmdt-page-checkout', 'enqueued' ) ) {
+			wp_add_inline_script( 'tmdt-page-checkout', 'window.tmdtCheckout = ' . wp_json_encode( tmdt_checkout_data() ) . ';', 'before' );
 		}
 	}
 }

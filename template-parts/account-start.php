@@ -75,6 +75,8 @@ $tmdt_modes         = array(
 
 	<div class="tmdt-account__main">
 		<?php if ( ! empty( $args['tabs'] ) ) : ?>
+			<?php // Trang có tab vẫn có tiêu đề trang như mọi trang tài khoản khác. ?>
+			<h1 class="tmdt-account__title"><?php echo esc_html( isset( $args['title'] ) ? $args['title'] : get_the_title() ); ?></h1>
 			<div class="tmdt-account__tabs" role="tablist">
 				<?php $tmdt_first = true; ?>
 				<?php foreach ( $args['tabs'] as $tmdt_key => $tmdt_label ) : ?>

@@ -67,7 +67,8 @@ $tmdt_social = array_filter(
 </footer>
 
 <?php
-if ( ! is_page_template( 'page-templates/template-chat.php' ) ) {
+// Không có hộp chat ở trang Tin nhắn (đã có chat đầy đủ) và trang Đăng nhập / Đăng ký (khách chưa đăng nhập).
+if ( ! is_page_template( array( 'page-templates/template-chat.php', 'page-templates/template-login.php', 'page-templates/template-register.php' ) ) ) {
 	get_template_part( 'template-parts/chat', null, array( 'mode' => 'drawer' ) );
 	?>
 	<button class="tmdt-chatfab" type="button" data-chat-open>
@@ -75,6 +76,11 @@ if ( ! is_page_template( 'page-templates/template-chat.php' ) ) {
 		<span class="screen-reader-text"><?php esc_html_e( 'Mở hộp trò chuyện', 'woodmart-child' ); ?></span>
 	</button>
 	<?php
+}
+
+// Popup thanh toán Thuê / Đặt lịch / Kết nối (cần cho mọi trang có nút thuê, kể cả trang Tin nhắn).
+if ( ! is_page_template( array( 'page-templates/template-login.php', 'page-templates/template-register.php' ) ) ) {
+	get_template_part( 'template-parts/checkout' );
 }
 
 wp_footer();

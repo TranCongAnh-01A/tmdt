@@ -72,7 +72,7 @@ $pages['dieu-khoan'] =
 	. tmdt_seed_ul(
 		array(
 			'Bạn nạp tiền để đổi lấy kim cương. Mọi giao dịch thuê đều trả bằng kim cương ngay trên web.',
-			'Partner và Coach: sau khi chốt giờ qua chat, bạn bấm Thanh toán. Số kim cương bằng đơn giá mỗi giờ nhân số giờ.',
+			'Partner và Coach: sau khi chốt giờ qua chat, bạn bấm Thuê / Đặt lịch trên trang của Provider để thanh toán. Số kim cương bằng đơn giá mỗi giờ nhân số giờ.',
 			'Editor: mức kim cương kết nối do nền tảng quy định, Editor không tự đặt giá.',
 			'Kim cương đã nạp không đổi lại thành tiền, trừ các trường hợp hoàn tiền ở mục dưới.',
 		)
@@ -126,7 +126,7 @@ $pages['ho-tro'] =
 	tmdt_seed_p( 'Bấm vào từng câu hỏi để xem câu trả lời. Không tìm thấy điều bạn cần? Nhắn cho đội hỗ trợ qua nút chat ở góc màn hình.' )
 	. tmdt_seed_h2( 'Thuê dịch vụ' )
 	. tmdt_seed_faq( 'Thuê Partner, Coach và Editor khác nhau thế nào?', 'Partner chơi game cùng bạn cho vui, tính theo giờ. Coach giúp bạn luyện kỹ năng: xem lại trận và chỉ lỗi, hoặc chơi cùng kiểu tryhard rồi nhận xét sau trận. Editor dựng video highlight: bạn trả kim cương kết nối để chat 1 giờ với Editor và tự thỏa thuận công việc.' )
-	. tmdt_seed_faq( 'Thuê Partner hoặc Coach diễn ra thế nào?', 'Bạn nhắn tin cho Provider để hẹn giờ và nói rõ yêu cầu. Chốt xong, bạn bấm Thanh toán trong khung chat; số kim cương bằng đơn giá mỗi giờ nhân số giờ. Thanh toán xong là bắt đầu chơi.' )
+	. tmdt_seed_faq( 'Thuê Partner hoặc Coach diễn ra thế nào?', 'Bạn nhắn tin cho Provider để hẹn giờ và nói rõ yêu cầu. Chốt xong, bạn bấm Thuê (Partner) hoặc Đặt lịch (Coach) trên trang của Provider, chọn số giờ rồi thanh toán; số kim cương bằng đơn giá mỗi giờ nhân số giờ. Thanh toán xong là bắt đầu chơi.' )
 	. tmdt_seed_faq( 'Coach có chơi hộ, cày rank hộ không?', 'Không. Coach chỉ hướng dẫn và chơi cùng bạn. Cày thuê và mua bán tài khoản bị cấm theo ' . tmdt_seed_link( 'quy-tac-cong-dong', 'Quy tắc cộng đồng' ) . '.' )
 	. tmdt_seed_faq( 'Kết nối với Editor dùng được bao lâu?', 'Phiên kết nối có hiệu lực 1 giờ kể từ lúc thanh toán. Nếu bị ngắt giữa chừng, bạn vào lại chat bình thường, không phải trả thêm. Hết 1 giờ, muốn kết nối lại thì thanh toán lần mới.' )
 	. tmdt_seed_faq( 'Gửi video cho Editor bằng cách nào?', 'Web không hỗ trợ gửi video. Sau khi kết nối, bạn và Editor tự trao đổi cách gửi footage, sản phẩm và phí dựng bên ngoài nền tảng.' )

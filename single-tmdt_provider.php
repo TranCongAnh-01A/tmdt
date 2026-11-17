@@ -2,7 +2,8 @@
 /**
  * Hồ sơ một Provider (dùng chung Partner, Coach, Editor): dải đầu theo màu dịch vụ,
  * cột trái (ảnh + khung đặt đơn, dính khi cuộn), cột phải (giới thiệu, minh chứng, đánh giá).
- * Mỗi hành động chỉ có một chỗ chính: Trò chuyện ở dải đầu, Đặt đơn / Kết nối ở khung đặt đơn.
+ * Mỗi hành động chỉ có một chỗ chính: Trò chuyện ở dải đầu (không có với Editor), Đặt đơn / Đặt lịch / Kết nối
+ * mở popup thanh toán (template-parts/checkout.php).
  *
  * @package woodmart-child
  */
@@ -69,11 +70,14 @@ while ( have_posts() ) :
 						<?php echo tmdt_icon( 'heart', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<span data-follow-label data-on="<?php esc_attr_e( 'Đang theo dõi', 'woodmart-child' ); ?>"><?php esc_html_e( 'Theo dõi', 'woodmart-child' ); ?></span>
 					</button>
-					<button class="tmdt-btn tmdt-btn--primary" type="button" data-chat-open>
-						<?php echo tmdt_icon( 'message', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php esc_html_e( 'Trò chuyện', 'woodmart-child' ); ?>
-					</button>
-					<a class="tmdt-btn tmdt-btn--white tmdt-profile__cta" href="#dat-don"><?php echo esc_html( $tmdt_cta ); ?></a>
+					<?php // Editor: phải Kết nối (trả phí) mới chat được, nên không có nút Trò chuyện riêng. ?>
+					<?php if ( ! $tmdt_editor ) : ?>
+						<button class="tmdt-btn tmdt-btn--primary" type="button" data-chat-open>
+							<?php echo tmdt_icon( 'message', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php esc_html_e( 'Trò chuyện', 'woodmart-child' ); ?>
+						</button>
+					<?php endif; ?>
+					<a class="tmdt-btn tmdt-btn--white tmdt-profile__cta" href="#dat-don" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></a>
 				</div>
 			</div>
 		</header>
@@ -112,7 +116,7 @@ while ( have_posts() ) :
 								<li><?php echo esc_html( tmdt_option( 'tmdt_editor_step' . $tmdt_i . '_title' ) ); ?></li>
 							<?php endfor; ?>
 						</ol>
-						<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-chat-open><?php echo esc_html( $tmdt_cta ); ?></button>
+						<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></button>
 						<p class="tmdt-hint"><?php esc_html_e( 'Kết nối mở phiên chat 1 giờ để trao đổi yêu cầu dựng clip.', 'woodmart-child' ); ?></p>
 					<?php else : ?>
 						<?php if ( $tmdt_coach ) : ?>
@@ -148,13 +152,13 @@ while ( have_posts() ) :
 								<h2 data-gamepick-name><?php echo esc_html( $tmdt_p['game_name'] ); ?></h2>
 								<p class="tmdt-orderline__price"><?php echo tmdt_price_html( $tmdt_p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							</div>
-							<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-chat-open><?php echo esc_html( $tmdt_cta ); ?></button>
+							<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></button>
 						</div>
 						<p class="tmdt-hint">
 							<?php
 							echo $tmdt_coach
-								? esc_html__( 'Nhắn tin trước để chốt giờ, thanh toán bằng kim cương ngay trong khung chat. Coach không chơi hộ.', 'woodmart-child' )
-								: esc_html__( 'Nhắn tin trước để chốt giờ chơi, thanh toán bằng kim cương ngay trong khung chat.', 'woodmart-child' );
+								? esc_html__( 'Nhắn tin với Coach để chốt giờ trước, rồi bấm Đặt lịch để thanh toán bằng kim cương. Coach không chơi hộ.', 'woodmart-child' )
+								: esc_html__( 'Nhắn tin để chốt giờ chơi trước, rồi bấm Đặt đơn để thanh toán bằng kim cương.', 'woodmart-child' );
 							?>
 						</p>
 					<?php endif; ?>
@@ -279,8 +283,10 @@ while ( have_posts() ) :
 		<?php // Thanh nút dính dưới màn hình nhỏ: giá + nút chính + nhắn tin. Ẩn trên máy tính vì khung đặt đơn đã dính. ?>
 		<div class="tmdt-profile__bar">
 			<p class="tmdt-profile__bar-price"><?php echo tmdt_price_html( $tmdt_p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-			<button class="tmdt-btn tmdt-btn--soft" type="button" data-chat-open aria-label="<?php esc_attr_e( 'Nhắn tin', 'woodmart-child' ); ?>"><?php echo tmdt_icon( 'message', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-			<a class="tmdt-btn tmdt-btn--primary" href="#dat-don"><?php echo esc_html( $tmdt_cta ); ?></a>
+			<?php if ( ! $tmdt_editor ) : ?>
+				<button class="tmdt-btn tmdt-btn--soft" type="button" data-chat-open aria-label="<?php esc_attr_e( 'Nhắn tin', 'woodmart-child' ); ?>"><?php echo tmdt_icon( 'message', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
+			<?php endif; ?>
+			<a class="tmdt-btn tmdt-btn--primary" href="#dat-don" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></a>
 		</div>
 	</div>
 	<?php

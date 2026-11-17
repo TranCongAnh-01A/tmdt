@@ -15,6 +15,27 @@ $tmdt_nav     = tmdt_menu( 'tmdt-primary' );
 $tmdt_items   = $tmdt_nav ? $tmdt_nav['items'] : array();
 $tmdt_account = tmdt_menu_tree( 'tmdt-account' );
 $tmdt_user    = tmdt_demo_user();
+
+// Trang Đăng nhập / Đăng ký: hiện header của khách (chưa đăng nhập), không hiện số dư, avatar, chat.
+$tmdt_guest = is_page_template( array( 'page-templates/template-login.php', 'page-templates/template-register.php' ) );
+
+// Hồ sơ Provider: sáng mục menu của dịch vụ tương ứng (Thuê Partner / Thuê Coach / Dịch vụ Editor).
+if ( is_singular( 'tmdt_provider' ) ) {
+	$tmdt_svc_terms = wp_get_object_terms( get_the_ID(), 'tmdt_service', array( 'fields' => 'slugs' ) );
+	$tmdt_svc_page  = array(
+		'partner' => 'partners',
+		'coach'   => 'coaches',
+		'editor'  => 'editors',
+	);
+	if ( ! is_wp_error( $tmdt_svc_terms ) && $tmdt_svc_terms && isset( $tmdt_svc_page[ $tmdt_svc_terms[0] ] ) ) {
+		$tmdt_svc_url = untrailingslashit( tmdt_url( $tmdt_svc_page[ $tmdt_svc_terms[0] ] ) );
+		foreach ( $tmdt_items as $tmdt_i => $tmdt_item ) {
+			if ( untrailingslashit( $tmdt_item['url'] ) === $tmdt_svc_url ) {
+				$tmdt_items[ $tmdt_i ]['current'] = true;
+			}
+		}
+	}
+}
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -52,6 +73,12 @@ $tmdt_user    = tmdt_demo_user();
 			<input id="tmdt-search-q" type="search" name="tim" placeholder="<?php esc_attr_e( 'Tìm Partner, Coach, Editor…', 'woodmart-child' ); ?>">
 		</form>
 
+		<?php if ( $tmdt_guest ) : ?>
+		<div class="tmdt-tools">
+			<a class="tmdt-btn tmdt-btn--outline tmdt-btn--sm<?php echo is_page_template( 'page-templates/template-login.php' ) ? ' is-current' : ''; ?>" href="<?php echo esc_url( tmdt_url( 'login' ) ); ?>"><?php esc_html_e( 'Đăng nhập', 'woodmart-child' ); ?></a>
+			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( tmdt_url( 'register' ) ); ?>"><?php esc_html_e( 'Đăng ký', 'woodmart-child' ); ?></a>
+		</div>
+		<?php else : ?>
 		<div class="tmdt-tools">
 			<a class="tmdt-balance" href="<?php echo esc_url( tmdt_url( 'topup' ) ); ?>" title="<?php esc_attr_e( 'Nạp kim cương', 'woodmart-child' ); ?>">
 				<?php echo tmdt_diamonds( $tmdt_user['balance'], 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -112,6 +139,7 @@ $tmdt_user    = tmdt_demo_user();
 				</div>
 			</div>
 		</div>
+		<?php endif; ?>
 	</div>
 </header>
 

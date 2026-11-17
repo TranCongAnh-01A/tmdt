@@ -105,7 +105,7 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 					<strong><?php echo esc_html( $tmdt_c['game_name'] ); ?></strong>
 					<span><?php echo tmdt_price_html( $tmdt_c ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 				</span>
-				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_c['url'] ); ?>#dat-don"><?php echo 'editor' === $tmdt_c['type'] ? esc_html__( 'Kết nối', 'woodmart-child' ) : esc_html__( 'Đặt đơn', 'woodmart-child' ); ?></a>
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_c['url'] ); ?>#dat-don" data-checkout="<?php echo (int) $tmdt_c['id']; ?>"><?php echo 'editor' === $tmdt_c['type'] ? esc_html__( 'Kết nối', 'woodmart-child' ) : esc_html__( 'Đặt đơn', 'woodmart-child' ); ?></a>
 			</div>
 
 			<ol class="tmdt-thread__msgs" data-msgs>
@@ -117,7 +117,24 @@ $tmdt_ago = array( '2 phút', '19 phút', '1 giờ', '15 giờ', '1 ngày', '2 n
 				<?php endforeach; ?>
 			</ol>
 
-			<form class="tmdt-thread__form" data-chat-form>
+			<?php if ( 'editor' === $tmdt_c['type'] ) : ?>
+				<?php // Editor: chỉ chat được trong phiên kết nối 1 giờ đã trả phí (spec 4.4). Trả xong, checkout.js mở khóa khung này. ?>
+				<div class="tmdt-thread__lock" data-chat-lock="<?php echo (int) $tmdt_c['id']; ?>">
+					<?php echo tmdt_icon( 'film', 22 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<p>
+						<?php
+						echo in_array( (int) $tmdt_c['id'], array_map( 'intval', wp_list_pluck( $tmdt_convs, 'id' ) ), true )
+							? esc_html__( 'Phiên kết nối 1 giờ đã hết. Kết nối lại để chat tiếp với Editor.', 'woodmart-child' )
+							/* translators: %s: tên Editor */
+							: esc_html( sprintf( __( 'Trả phí kết nối để mở chat 1 giờ với %s.', 'woodmart-child' ), $tmdt_c['name'] ) );
+						?>
+					</p>
+					<button class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" type="button" data-checkout="<?php echo (int) $tmdt_c['id']; ?>">
+						<?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?> · <?php echo tmdt_diamonds( tmdt_editor_connect_fee(), 13 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</button>
+				</div>
+			<?php endif; ?>
+			<form class="tmdt-thread__form" data-chat-form<?php echo 'editor' === $tmdt_c['type'] ? ' hidden' : ''; ?>>
 				<label class="screen-reader-text" for="tmdt-msg-<?php echo esc_attr( $tmdt_mode . '-' . $tmdt_c['id'] ); ?>"><?php esc_html_e( 'Tin nhắn', 'woodmart-child' ); ?></label>
 				<input id="tmdt-msg-<?php echo esc_attr( $tmdt_mode . '-' . $tmdt_c['id'] ); ?>" type="text" autocomplete="off" placeholder="<?php esc_attr_e( 'Vui lòng nhập tin nhắn', 'woodmart-child' ); ?>">
 				<button class="tmdt-iconbtn" type="button" title="<?php esc_attr_e( 'Gửi ảnh', 'woodmart-child' ); ?>"><?php echo tmdt_icon( 'image', 20 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php esc_html_e( 'Gửi ảnh', 'woodmart-child' ); ?></span></button>

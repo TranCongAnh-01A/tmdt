@@ -121,6 +121,14 @@
 	--tmdt-font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--tmdt-header-h: 72px;
 	--tmdt-side-w: 284px;
+	/* Lưới trang: mọi khung dùng cùng lề với header và 1 trong 3 độ rộng. */
+	--tmdt-gutter: clamp(16px, 2vw, 32px);
+	--tmdt-w-wide: 1720px;   /* trang chủ, trang thuê, khu tài khoản (có cột bên trái) */
+	--tmdt-w-main: 1400px;   /* hồ sơ Provider, tin nhắn, bảng xếp hạng */
+	--tmdt-w-narrow: 1120px; /* đăng nhập / đăng ký, trang chữ */
+	/* Cỡ chữ tiêu đề dùng chung (trang có dải banner lớn như trang chủ, trang thuê, xếp hạng giữ cỡ riêng). */
+	--tmdt-fs-page: 28px;    /* tiêu đề trang: tài khoản, tin nhắn, đăng nhập, trang chữ */
+	--tmdt-fs-section: 20px; /* tiêu đề khối / panel */
 }
 
 /* ===== 2. Nền, chữ, tiện ích ===== */
@@ -210,13 +218,13 @@ body.tmdt-app {
 }
 
 .tmdt-wrap {
-	width: min(1400px, 100% - 32px);
+	width: min(var(--tmdt-w-main), 100% - 2 * var(--tmdt-gutter));
 	margin: 0 auto;
 	padding: 16px 0 48px;
 }
 
 .tmdt-wrap--narrow {
-	width: min(860px, 100% - 32px);
+	width: min(860px, 100% - 2 * var(--tmdt-gutter));
 }
 
 .tmdt-center {
@@ -269,7 +277,7 @@ body.tmdt-app {
 
 .tmdt-panel__title {
 	margin-bottom: 16px !important;
-	font-size: 20px;
+	font-size: var(--tmdt-fs-section);
 	font-weight: 700;
 }
 
@@ -287,7 +295,7 @@ body.tmdt-app {
 .tmdt-panel__title--bar {
 	position: relative;
 	padding-left: 16px;
-	font-size: 18px;
+	font-size: var(--tmdt-fs-section);
 }
 
 .tmdt-panel__title--bar::before {
@@ -1432,11 +1440,18 @@ a.tmdt-chip:hover,
 	top: 8px;
 	padding: 1px 6px;
 	border-radius: 5px;
-	background: rgb(0 0 0 / 0.6);
-	color: #fff;
+	background: var(--tmdt-primary); /* Partner; Coach và Editor đổi màu bên dưới, khớp màu dịch vụ ở mọi trang */
+	color: var(--tmdt-surface);
 	font-size: 10px;
 	font-weight: 700;
-	backdrop-filter: blur(4px);
+}
+
+.tmdt-card--coach .tmdt-card__type {
+	background: var(--tmdt-coach);
+}
+
+.tmdt-card--editor .tmdt-card__type {
+	background: var(--tmdt-editor);
 }
 
 .tmdt-card__game {
@@ -1638,9 +1653,9 @@ a.tmdt-chip:hover,
 
 .tmdt-fcard__actions .tmdt-btn {
 	flex: 1;
-	min-height: 36px;
+	min-height: 34px; /* cùng cỡ nút nhỏ (.tmdt-btn--sm) ở mọi thẻ */
 	padding: 0 10px;
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 700;
 	box-shadow: var(--tmdt-glow);
 }
@@ -1740,9 +1755,9 @@ a.tmdt-chip:hover,
 	display: grid;
 	grid-template-columns: var(--tmdt-side-w) minmax(0, 1fr);
 	gap: 24px;
-	max-width: 1720px;
+	max-width: calc(var(--tmdt-w-wide) + 2 * var(--tmdt-gutter));
 	margin: 0 auto;
-	padding: 24px clamp(16px, 2vw, 32px) 0;
+	padding: 24px var(--tmdt-gutter) 0;
 }
 
 .tmdt-home__main,
@@ -2100,11 +2115,12 @@ a.tmdt-chip:hover,
 	padding-top: 8px;
 }
 
+/* Nút trên banner cao hơn một chút (nút lớn), còn bo góc và cỡ chữ giống nút chuẩn ở mọi trang. */
 .tmdt-hero__actions .tmdt-btn {
 	min-height: 46px;
 	padding: 0 24px;
-	border-radius: 12px;
-	font-size: 14px;
+	border-radius: var(--tmdt-radius-sm);
+	font-size: 15px;
 	font-weight: 700;
 }
 
@@ -2557,9 +2573,18 @@ a.tmdt-chip:hover,
 	z-index: 1;
 	padding: 1px 10px;
 	border-radius: 999px;
-	background: rgb(22 24 45 / 0.55);
-	color: #fff;
+	background: var(--tmdt-primary);
+	color: var(--tmdt-surface);
 	font-size: 12px;
+}
+
+/* Nhãn dịch vụ trên ảnh: cùng màu dịch vụ như nhãn trên thẻ Provider. */
+.tmdt-story__tag--coach {
+	background: var(--tmdt-coach);
+}
+
+.tmdt-story__tag--editor {
+	background: var(--tmdt-editor);
 }
 
 .tmdt-story__name {
@@ -3899,9 +3924,7 @@ a.tmdt-chip:hover,
 }
 
 /* ===== 10. Hồ sơ Provider ===== */
-.tmdt-profile {
-	width: min(1400px, 100% - 32px);
-}
+/* Hồ sơ Provider dùng độ rộng chung của .tmdt-wrap (--tmdt-w-main). */
 
 .tmdt-profile__band {
 	display: flex;
@@ -3929,8 +3952,17 @@ a.tmdt-chip:hover,
 }
 
 .tmdt-profile__who h1 {
-	font-size: 26px;
-	font-weight: 700;
+	font-size: var(--tmdt-fs-page);
+	font-weight: 800;
+}
+
+@media (max-width: 600px) {
+	/* Điện thoại: tiêu đề trang 24px như các trang khác. */
+	.tmdt-main .tmdt-profile__who h1,
+	.tmdt-main .tmdt-account__title,
+	.tmdt-main .tmdt-chat__listhead h1 {
+		font-size: 24px;
+	}
 }
 
 .tmdt-profile__tags {
@@ -4673,8 +4705,8 @@ a.tmdt-chip:hover,
 }
 
 .tmdt-chat__listhead h1 {
-	font-size: 22px;
-	font-weight: 700;
+	font-size: var(--tmdt-fs-page);
+	font-weight: 800;
 }
 
 .tmdt-chat__close {
@@ -4878,9 +4910,7 @@ a.tmdt-chip:hover,
 }
 
 /* ===== 12. Bảng xếp hạng ===== */
-.tmdt-rank {
-	width: min(1560px, 100% - 32px);
-}
+/* Bảng xếp hạng dùng độ rộng chung của .tmdt-wrap (--tmdt-w-main). */
 
 .tmdt-rank__banner {
 	position: relative;
@@ -5086,8 +5116,10 @@ a.tmdt-ranklist__name:hover {
 .tmdt-account {
 	display: grid;
 	grid-template-columns: 304px minmax(0, 1fr);
-	gap: clamp(20px, 5vw, 96px);
-	padding: 8px clamp(16px, 9vw, 180px) 48px 16px;
+	gap: clamp(20px, 3vw, 48px);
+	max-width: calc(var(--tmdt-w-wide) + 2 * var(--tmdt-gutter));
+	margin: 0 auto;
+	padding: 16px var(--tmdt-gutter) 48px;
 }
 
 .tmdt-accnav {
@@ -5174,9 +5206,9 @@ a.tmdt-ranklist__name:hover {
 }
 
 .tmdt-account__title {
-	margin-bottom: 26px !important;
-	font-size: 24px;
-	font-weight: 500;
+	margin-bottom: 20px !important;
+	font-size: var(--tmdt-fs-page);
+	font-weight: 800;
 }
 
 .tmdt-account__tabs {
@@ -5834,7 +5866,7 @@ a.tmdt-ranklist__name:hover {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 460px;
 	gap: 24px;
-	width: min(1100px, 100% - 32px);
+	width: min(var(--tmdt-w-narrow), 100% - 2 * var(--tmdt-gutter));
 	padding-top: 40px;
 }
 
@@ -5873,8 +5905,8 @@ a.tmdt-ranklist__name:hover {
 }
 
 .tmdt-auth__form h1 {
-	font-size: 26px;
-	font-weight: 700;
+	font-size: var(--tmdt-fs-page);
+	font-weight: 800;
 }
 
 .tmdt-auth__social {
@@ -5911,7 +5943,7 @@ a.tmdt-ranklist__name:hover {
 
 .tmdt-prose h1 {
 	margin-bottom: 20px;
-	font-size: 30px;
+	font-size: var(--tmdt-fs-page);
 	font-weight: 800;
 }
 
@@ -6017,7 +6049,6 @@ a.tmdt-ranklist__name:hover {
 
 	.tmdt-account {
 		grid-template-columns: 240px minmax(0, 1fr);
-		padding-right: 16px;
 	}
 }
 

@@ -59,8 +59,10 @@ if ( 'feature' === $tmdt_variant ) :
 			<?php endif; ?>
 		</div>
 		<div class="tmdt-fcard__actions">
-			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+			<?php if ( ! $tmdt_editor ) : // Editor: chỉ chat được sau khi Kết nối. ?>
 			<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+			<?php endif; ?>
 		</div>
 	</article>
 	<?php
@@ -98,8 +100,10 @@ elseif ( 'coach' === $tmdt_variant ) :
 			<?php endif; ?>
 			<div class="tmdt-ccard__foot">
 				<?php echo $tmdt_star; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_order ); ?>" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo tmdt_icon( $tmdt_cta[1], 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $tmdt_cta[2] ); ?></a>
+				<?php if ( ! $tmdt_editor ) : // Editor: chỉ chat được sau khi Kết nối. ?>
 				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+				<?php endif; ?>
 			</div>
 		</div>
 	</article>
@@ -128,8 +132,10 @@ elseif ( 'portfolio' === $tmdt_variant ) :
 			<?php endif; ?>
 			<p class="tmdt-pcard__bio"><?php echo esc_html( $tmdt_p['bio'] ); ?></p>
 			<div class="tmdt-pcard__foot">
-				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-pcard__btn" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo tmdt_icon( 'film', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?> · <?php echo tmdt_diamonds( $tmdt_amount, 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-pcard__btn" href="<?php echo esc_url( $tmdt_order ); ?>" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo tmdt_icon( 'film', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?> · <?php echo tmdt_diamonds( $tmdt_amount, 14 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<?php if ( ! $tmdt_editor ) : // Editor: chỉ chat được sau khi Kết nối. ?>
 				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+				<?php endif; ?>
 			</div>
 		</div>
 	</article>
@@ -153,7 +159,7 @@ elseif ( 'editor' === $tmdt_variant ) :
 		</div>
 		<div class="tmdt-ecard__foot">
 			<?php echo $tmdt_price; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<a class="tmdt-ecard__btn" href="<?php echo esc_url( $tmdt_order ); ?>"><?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?></a>
+			<a class="tmdt-ecard__btn" href="<?php echo esc_url( $tmdt_order ); ?>" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php esc_html_e( 'Kết nối', 'woodmart-child' ); ?></a>
 		</div>
 	</article>
 	<?php
@@ -189,8 +195,10 @@ else :
 				</ul>
 			<?php endif; ?>
 			<div class="tmdt-card__actions">
-				<a class="tmdt-card__cta" href="<?php echo esc_url( $tmdt_order ); ?>"><?php echo esc_html( $tmdt_cta[0] ); ?></a>
+				<a class="tmdt-card__cta" href="<?php echo esc_url( $tmdt_order ); ?>" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta[0] ); ?></a>
+				<?php if ( ! $tmdt_editor ) : // Editor: chỉ chat được sau khi Kết nối. ?>
 				<a class="tmdt-card__chat" href="#tmdt-chat" data-chat-open data-chat-with="<?php echo (int) $tmdt_p['id']; ?>" title="<?php echo esc_attr( $tmdt_chat_label ); ?>"><?php echo tmdt_icon( 'message', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="screen-reader-text"><?php echo esc_html( $tmdt_chat_label ); ?></span></a>
+				<?php endif; ?>
 			</div>
 		</div>
 	</article>

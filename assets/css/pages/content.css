@@ -2,7 +2,7 @@
 
 /* ===== Trang chữ: khung + mục lục ===== */
 .tmdt-doc {
-	width: min(1120px, 100% - 32px);
+	width: min(var(--tmdt-w-narrow), 100% - 2 * var(--tmdt-gutter));
 }
 
 .tmdt-doc__grid {
@@ -32,6 +32,7 @@
 
 .tmdt-doc .tmdt-prose h2 {
 	scroll-margin-top: calc(var(--tmdt-header-h) + 16px);
+	font-size: var(--tmdt-fs-section);
 }
 
 .tmdt-toc {
@@ -202,6 +203,6 @@
 	}
 
 	.tmdt-doc .tmdt-prose h2 {
-		font-size: 19px;
+		font-size: 18px;
 	}
 }

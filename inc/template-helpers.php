@@ -683,3 +683,61 @@ if ( ! function_exists( 'tmdt_home_ranking' ) ) {
 		return $out;
 	}
 }
+
+if ( ! function_exists( 'tmdt_checkout_data' ) ) {
+	/**
+	 * Dữ liệu cho popup thanh toán (template-parts/checkout.php + assets/js/pages/checkout.js):
+	 * Provider (tên, dịch vụ, giá, game, ảnh nhỏ), số dư người dùng minh họa, phí kết nối Editor, chữ hiển thị.
+	 *
+	 * @return array
+	 */
+	function tmdt_checkout_data() {
+		$people = array();
+		foreach ( array( 'partner', 'coach', 'editor' ) as $type ) {
+			foreach ( tmdt_get_providers( $type ) as $p ) {
+				$people[ $p['id'] ] = array(
+					'name'  => $p['name'],
+					'type'  => $type,
+					'price' => (int) $p['price'],
+					'rank'  => $p['rank'],
+					'photo' => $p['thumb_id'] ? (string) wp_get_attachment_image_url( $p['thumb_id'], 'thumbnail' ) : '',
+					'games' => array_values( $p['game_names'] ),
+				);
+			}
+		}
+
+		return array(
+			'people'  => $people,
+			'balance' => (int) tmdt_demo_user()['balance'],
+			'fee'     => (int) tmdt_editor_connect_fee(),
+			'gem'     => tmdt_icon( 'gem', 14 ),
+			'urls'    => array(
+				'topup'  => tmdt_url( 'topup' ),
+				'orders' => tmdt_url( 'orders' ),
+			),
+			'modes'   => array( tmdt_option( 'tmdt_coach_step1_title' ), tmdt_option( 'tmdt_coach_step2_title' ) ),
+			'steps'   => array( tmdt_option( 'tmdt_editor_step1_title' ), tmdt_option( 'tmdt_editor_step2_title' ), tmdt_option( 'tmdt_editor_step3_title' ) ),
+			'i18n'    => array(
+				'partner'    => tmdt_service_label( 'partner' ),
+				'coach'      => tmdt_service_label( 'coach' ),
+				'editor'     => tmdt_service_label( 'editor' ),
+				/* translators: %s: tên Provider */
+				'titleHire'  => __( 'Thuê %s', 'woodmart-child' ),
+				/* translators: %s: tên Coach */
+				'titleCoach' => __( 'Đặt lịch với %s', 'woodmart-child' ),
+				/* translators: %s: tên Editor */
+				'titleEdit'  => __( 'Kết nối với %s', 'woodmart-child' ),
+				'perHour'    => __( '/giờ', 'woodmart-child' ),
+				'anyGame'    => __( 'Theo thỏa thuận', 'woodmart-child' ),
+				'pay'        => __( 'Thanh toán', 'woodmart-child' ),
+				'payEdit'    => __( 'Thanh toán và mở chat', 'woodmart-child' ),
+				/* translators: 1: tên, 2: số giờ */
+				'doneHire'   => __( 'Đã thuê %1$s trong %2$s giờ. Đơn đã nằm trong Đơn của tôi.', 'woodmart-child' ),
+				/* translators: %s: tên Editor */
+				'doneEdit'   => __( 'Đã mở phiên chat 1 giờ với %s. Bàn yêu cầu, gửi footage và chốt giá dựng trong khung chat.', 'woodmart-child' ),
+				/* translators: %s: số phút */
+				'left'       => __( 'Phiên kết nối còn %s phút', 'woodmart-child' ),
+			),
+		);
+	}
+}

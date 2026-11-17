@@ -32,7 +32,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 		$steps = array(
 			array( 'Nạp kim cương', 'Nạp vào ví bằng chuyển khoản hoặc ví điện tử. Mọi giao dịch trên nền tảng đều dùng kim cương.' ),
 			array( 'Nhắn tin trước', 'Chọn người phù hợp, nhắn tin để hẹn giờ và nói rõ yêu cầu. Chưa mất kim cương nào.' ),
-			array( 'Trả khi đồng ý', 'Chốt xong, bạn bấm thanh toán ngay trong khung chat. Có vấn đề thì mở khiếu nại trong 48 giờ.' ),
+			array( 'Trả khi đồng ý', 'Chốt xong, bạn bấm Thuê / Đặt lịch trên trang của Provider để thanh toán bằng kim cương. Có vấn đề thì mở khiếu nại trong 48 giờ.' ),
 		);
 		foreach ( $steps as $i => $s ) {
 			$n = $i + 1;

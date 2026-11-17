@@ -152,7 +152,7 @@ $tmdt_score = function ( $row, $board ) use ( $tmdt_boards ) {
 							</span>
 							<span class="tmdt-ranklist__amount"><?php echo $tmdt_score( $tmdt_row, $tmdt_board ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 							<?php if ( $tmdt_cta && $tmdt_row['provider'] ) : ?>
-								<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-ranklist__cta" href="<?php echo esc_url( $tmdt_row['provider']['url'] . '#dat-don' ); ?>">
+								<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-ranklist__cta" href="<?php echo esc_url( $tmdt_row['provider']['url'] . '#dat-don' ); ?>" data-checkout="<?php echo (int) $tmdt_row['provider']['id']; ?>">
 									<?php echo esc_html( $tmdt_cta ); ?><span class="screen-reader-text"> <?php echo esc_html( $tmdt_row['name'] ); ?></span>
 								</a>
 							<?php endif; ?>

@@ -243,7 +243,7 @@ $tmdt_earn = array(
 					<?php foreach ( $tmdt_online as $tmdt_p ) : ?>
 						<a class="tmdt-story" href="<?php echo esc_url( $tmdt_p['url'] ); ?>">
 							<?php echo tmdt_photo( $tmdt_p, 'tmdt-photo--card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span class="tmdt-story__tag"><?php echo esc_html( tmdt_service_label( $tmdt_p['type'] ) ); ?></span>
+							<span class="tmdt-story__tag tmdt-story__tag--<?php echo esc_attr( $tmdt_p['type'] ); ?>"><?php echo esc_html( tmdt_service_label( $tmdt_p['type'] ) ); ?></span>
 							<span class="tmdt-story__name"><i class="tmdt-dot"></i><?php echo esc_html( $tmdt_p['name'] ); ?></span>
 						</a>
 					<?php endforeach; ?>

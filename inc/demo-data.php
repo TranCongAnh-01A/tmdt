@@ -145,7 +145,7 @@ if ( ! function_exists( 'tmdt_demo_messages' ) ) {
 			array( 'from' => 'me', 'text' => 'Chào bạn, tối nay khoảng 21h bạn rảnh không?', 'time' => '20:52' ),
 			array( 'from' => 'them', 'text' => 'Có nè. Bạn muốn chơi mấy giờ, chơi vui hay leo rank?', 'time' => '20:54' ),
 			array( 'from' => 'me', 'text' => 'Leo rank khoảng 2 tiếng nha.', 'time' => '20:55' ),
-			array( 'from' => 'them', 'text' => sprintf( 'Ok, %d kim cương/giờ, 2 tiếng là %d. Bạn bấm Thanh toán là mình vào trận luôn.', $provider['price'], $provider['price'] * 2 ), 'time' => '20:56' ),
+			array( 'from' => 'them', 'text' => sprintf( 'Ok, %d kim cương/giờ, 2 tiếng là %d. Bạn bấm Thuê trên trang của mình, chọn 2 giờ là mình vào trận luôn.', $provider['price'], $provider['price'] * 2 ), 'time' => '20:56' ),
 		);
 	}
 }
