@@ -132,6 +132,8 @@ while ( have_posts() ) :
 								<?php endfor; ?>
 							</div>
 						<?php endif; ?>
+						<?php // Chỉ Coach chọn game (thuê theo game). Partner thuê tự do, game hai bên tự thỏa thuận qua chat. ?>
+						<?php if ( $tmdt_coach ) : ?>
 						<h2 class="tmdt-panel__title"><?php esc_html_e( 'Chọn game', 'woodmart-child' ); ?></h2>
 						<div class="tmdt-gamepick" role="radiogroup" aria-label="<?php esc_attr_e( 'Chọn game', 'woodmart-child' ); ?>">
 							<?php foreach ( $tmdt_games as $tmdt_i => $tmdt_g ) : ?>
@@ -147,9 +149,14 @@ while ( have_posts() ) :
 								</button>
 							<?php endforeach; ?>
 						</div>
+						<?php endif; ?>
 						<div class="tmdt-orderline">
 							<div>
-								<h2 data-gamepick-name><?php echo esc_html( $tmdt_p['game_name'] ); ?></h2>
+								<?php if ( $tmdt_coach ) : ?>
+									<h2 data-gamepick-name><?php echo esc_html( $tmdt_p['game_name'] ); ?></h2>
+								<?php else : ?>
+									<h2><?php esc_html_e( 'Thuê theo giờ', 'woodmart-child' ); ?></h2>
+								<?php endif; ?>
 								<p class="tmdt-orderline__price"><?php echo tmdt_price_html( $tmdt_p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 							</div>
 							<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="button" data-checkout="<?php echo (int) $tmdt_p['id']; ?>"><?php echo esc_html( $tmdt_cta ); ?></button>
