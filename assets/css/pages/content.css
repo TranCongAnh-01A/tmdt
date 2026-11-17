@@ -1,0 +1,207 @@
+/* CSS riêng nhóm trang "content". Dùng biến --tmdt-* trong :root của main.css, không ghi thẳng mã màu. */
+
+/* ===== Trang chữ: khung + mục lục ===== */
+.tmdt-doc {
+	width: min(1120px, 100% - 32px);
+}
+
+.tmdt-doc__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 260px;
+	grid-template-areas: "body aside";
+	gap: 24px;
+	align-items: start;
+}
+
+.tmdt-doc__grid--single {
+	grid-template-columns: minmax(0, 860px);
+	grid-template-areas: "body";
+	justify-content: center;
+}
+
+.tmdt-doc__body {
+	grid-area: body;
+	min-width: 0;
+}
+
+.tmdt-doc__aside {
+	grid-area: aside;
+	position: sticky;
+	top: calc(var(--tmdt-header-h) + 16px);
+}
+
+.tmdt-doc .tmdt-prose h2 {
+	scroll-margin-top: calc(var(--tmdt-header-h) + 16px);
+}
+
+.tmdt-toc {
+	padding: 16px;
+	border-radius: var(--tmdt-radius);
+	background: var(--tmdt-surface);
+	box-shadow: var(--tmdt-shadow);
+}
+
+.tmdt-toc__title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--tmdt-heading);
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.tmdt-toc__title::-webkit-details-marker {
+	display: none;
+}
+
+.tmdt-toc__title::after {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid var(--tmdt-muted);
+	border-bottom: 2px solid var(--tmdt-muted);
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform 0.2s;
+}
+
+.tmdt-toc[open] .tmdt-toc__title::after {
+	transform: translateY(2px) rotate(-135deg);
+}
+
+.tmdt-toc__title:focus-visible,
+.tmdt-toc__link:focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.tmdt-toc__list {
+	margin: 10px 0 0;
+	padding: 0;
+	list-style: none;
+	border-left: 2px solid var(--tmdt-line);
+}
+
+.tmdt-toc__link {
+	display: block;
+	margin-left: -2px;
+	padding: 6px 12px;
+	border-left: 2px solid transparent;
+	color: var(--tmdt-text-2);
+	font-size: 14px;
+	line-height: 1.45;
+	cursor: pointer;
+	transition: color 0.15s, border-color 0.15s;
+}
+
+.tmdt-toc__link:hover {
+	color: var(--tmdt-primary);
+}
+
+.tmdt-toc__link.is-active {
+	border-left-color: var(--tmdt-primary);
+	color: var(--tmdt-primary);
+	font-weight: 600;
+}
+
+/* ===== Hỏi đáp mở/đóng (block "Chi tiết" trong trình soạn thảo) ===== */
+.tmdt-prose .wp-block-details {
+	margin: 10px 0 0;
+	border: 1px solid var(--tmdt-line);
+	border-radius: var(--tmdt-radius-sm);
+	background: var(--tmdt-surface);
+	transition: border-color 0.15s;
+}
+
+.tmdt-prose .wp-block-details[open] {
+	border-color: var(--tmdt-p-200);
+	background: var(--tmdt-surface-2);
+}
+
+.tmdt-prose .wp-block-details > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	color: var(--tmdt-heading);
+	font-weight: 600;
+	line-height: 1.45;
+	cursor: pointer;
+	list-style: none;
+}
+
+.tmdt-prose .wp-block-details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.tmdt-prose .wp-block-details > summary::after {
+	content: "+";
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--tmdt-primary-soft);
+	color: var(--tmdt-primary);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+.tmdt-prose .wp-block-details[open] > summary::after {
+	content: "\2212";
+}
+
+.tmdt-prose .wp-block-details > summary:hover {
+	color: var(--tmdt-primary);
+}
+
+.tmdt-prose .wp-block-details > summary:focus-visible {
+	outline: 2px solid var(--tmdt-primary);
+	outline-offset: 2px;
+	border-radius: var(--tmdt-radius-sm);
+}
+
+.tmdt-prose .wp-block-details > :not(summary) {
+	margin: 0;
+	padding: 0 16px 14px;
+}
+
+.tmdt-prose h2 + .wp-block-details {
+	margin-top: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.tmdt-doc) {
+		scroll-behavior: smooth;
+	}
+}
+
+/* ===== Mobile: mục lục lên đầu, gập lại ===== */
+@media (max-width: 900px) {
+	.tmdt-doc__grid {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"aside"
+			"body";
+		gap: 12px;
+	}
+
+	.tmdt-doc__aside {
+		position: static;
+	}
+}
+
+@media (max-width: 640px) {
+	.tmdt-doc .tmdt-prose h1 {
+		font-size: 24px;
+	}
+
+	.tmdt-doc .tmdt-prose h2 {
+		font-size: 19px;
+	}
+}
