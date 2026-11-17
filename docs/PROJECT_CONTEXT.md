@@ -65,7 +65,7 @@ tmdt/                              # Gốc site WordPress
 | Hồ sơ Provider | Dải thông tin + số liệu, ảnh + ảnh nhỏ, chọn game + Đặt đơn, ảnh kỹ năng, điểm đánh giá, hộp chat trượt | Xong (v2) |
 | Trang nội dung | Điều khoản, chính sách, hỗ trợ, quy tắc cộng đồng | Xong (v2) |
 | Nội dung trong admin | Provider, Game, Dịch vụ, Menu, Tùy biến | Xong |
-| Bảng xếp hạng, Nạp kim cương, Ví, Lịch sử ví, Tin nhắn, Lịch sử đặt đơn, Theo dõi, Thông tin cá nhân, Đăng nhập/Đăng ký, Trở thành Provider, Tổng quan (Kênh Provider) | Giao diện với dữ liệu minh họa | Xong (v2) |
+| Bảng xếp hạng, Nạp kim cương, Ví, Lịch sử ví, Tin nhắn, Lịch sử đặt đơn, Theo dõi, Thông tin cá nhân, Đăng nhập/Đăng ký, Trở thành Provider, Tổng quan (Kênh Provider) | Giao diện với dữ liệu minh họa | Xong (v2); khu tài khoản (trang 10–17) tinh chỉnh 17/11 |
 | Plugin thanh toán | VNPay/PayOS cho nạp kim cương | Chưa làm (làm sau cùng) |
 
 ## 7. Liên kết Liên quan

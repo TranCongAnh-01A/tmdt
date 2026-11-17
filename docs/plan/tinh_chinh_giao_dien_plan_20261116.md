@@ -87,19 +87,19 @@ Gợi ý: chỉnh trang 0 trước (nền tảng), rồi trang đầu tiên củ
 | 3 | Thuê Coach | Xong | 17/11 | Dải đầu trang màu Coach + 3 bước; thẻ ngang có rank, vị trí, dấu thẩm định; bỏ nhóm HOT; tab sắp xếp 2x2 trên mobile. Chưa làm: lọc vị trí/rank, Coach nổi bật theo game |
 | 4 | Dịch vụ Editor | Xong | 17/11 | Đổi tên Highlight → Dịch vụ Editor (slug `/dich-vu-editor/`); dải đầu trang màu Editor + 3 bước + phí kết nối; ô phong cách to có số Editor; thẻ portfolio 16:9; bỏ nhóm HOT. Chưa làm: lọc theo giá trị khác, video mẫu thật |
 | 5 | Hồ sơ Provider | Xong | 17/11 | Dải đầu theo màu dịch vụ; khung đặt đơn dính cột trái; Coach: rank + hình thức + minh chứng rank; Editor: khung kết nối + portfolio; thanh nút dính mobile. Chưa làm: ô link video Editor |
-| 6 | Tin nhắn | Chưa làm | | |
-| 7 | Bảng xếp hạng | Chưa làm | | |
-| 8 | Đăng nhập | Chưa làm | | |
-| 9 | Đăng ký | Chưa làm | | |
-| 10 | Tổng quan | Chưa làm | | |
-| 11 | Thông tin cá nhân | Chưa làm | | |
-| 12 | Danh sách theo dõi | Chưa làm | | |
-| 13 | Lịch sử đặt đơn | Chưa làm | | |
-| 14 | Ví | Chưa làm | | |
-| 15 | Lịch sử ví | Chưa làm | | |
-| 16 | Nạp kim cương | Chưa làm | | Để cuối, trước plugin |
-| 17 | Trở thành Provider | Chưa làm | | |
-| 18 | Trang chữ | Chưa làm | | |
+| 6 | Tin nhắn | Xong | 17/11 | Mobile: danh sách và khung chat thành 2 màn, có nút quay lại; mở thẳng khung chat khi đã biết người. Chưa làm: thẻ đầu khung theo dịch vụ, lọc dịch vụ, báo giá + cảnh báo trong chat |
+| 7 | Bảng xếp hạng | Xong | 17/11 | 4 tab Đại gia/Partner/Coach/Editor theo màu dịch vụ; kỳ Tuần này/Tháng này/Tháng trước; sao + chỉ số riêng dịch vụ + nút Thuê/Kết nối; gọn mobile |
+| 8 | Đăng nhập | Xong | 17/11 | Khối giới thiệu 3 dịch vụ + một ví; nút hiện/ẩn mật khẩu; báo lỗi dưới ô, focus rõ; Quên mật khẩu, nhắc an toàn; mobile form lên trước. Form vẫn minh họa |
+| 9 | Đăng ký | Xong | 17/11 | Như trang 8 + kiểm tra đủ 18 tuổi, ô xác nhận 18+, đồng ý Điều khoản + Chính sách; mật khẩu ≥ 8 ký tự có chữ và số |
+| 10 | Tổng quan | Xong | 17/11 | Khung chung: thẻ người dùng + chuyển Người thuê/Provider, mô tả trang, menu thành hàng cuộn trên mobile. Trang: Nhận khách + trạng thái 3 dịch vụ, 5 chỉ số, thu nhập theo dịch vụ, tin nhắn khách |
+| 11 | Thông tin cá nhân | Xong | 17/11 | Đổi ảnh bìa/đại diện, ngôn ngữ, múi giờ, SĐT + xác minh OTP (minh họa), cài đặt thông báo |
+| 12 | Danh sách theo dõi | Xong | 17/11 | Thẻ Provider có sẵn, lọc theo dịch vụ, Hủy/Theo dõi lại |
+| 13 | Lịch sử đặt đơn | Xong | 17/11 | Thẻ đơn theo màu dịch vụ; giờ × giá vs phí kết nối Editor (phiên 1 giờ); lọc dịch vụ; Xem chat, Khiếu nại, Thuê lại |
+| 14 | Ví | Xong | 17/11 | Tách kim cương để thuê / để rút, tỷ giá nạp-rút, chi tiêu theo dịch vụ, giao dịch gần đây |
+| 15 | Lịch sử ví | Xong | 17/11 | Thêm loại Nhận, cột Dịch vụ; bảng thành thẻ trên mobile |
+| 16 | Nạp kim cương | Xong (giao diện) | 17/11 | Xác nhận ID, chi tiết đơn hàng, đơn giá mỗi gói, Thỏa thuận nạp, lưu ý an toàn. Giữ form `data-topup`, `goi`, `phuong-thuc`; plugin làm ở trang 19 |
+| 17 | Trở thành Provider | Xong | 17/11 | 5 bước, chọn nhiều dịch vụ (phí cộng dồn), Coach: minh chứng rank, Editor: portfolio + phong cách, KYC |
+| 18 | Trang chữ | Xong | 17/11 | Mục lục cột phải dính (mobile gập ở đầu trang), tô mục đang đọc; Hỗ trợ dạng hỏi đáp mở/đóng (block Chi tiết); viết lại nội dung 4 trang theo spec (`tools/seed-content-pages.php`), Chính sách bảo mật thay văn bản mẫu WordPress. Chưa làm: thanh chuyển 4 trang |
 | 19 | Plugin thanh toán | Chưa làm | | Opus review |
 
 ## 7. Câu mở đầu cho mỗi lần chỉnh
