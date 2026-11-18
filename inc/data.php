@@ -257,6 +257,6 @@ if ( ! function_exists( 'tmdt_editor_connect_fee' ) ) {
 	 * @return int
 	 */
 	function tmdt_editor_connect_fee() {
-		return max( 0, (int) get_theme_mod( 'tmdt_connect_fee', 15 ) );
+		return max( 0, (int) get_theme_mod( 'tmdt_connect_fee', 300 ) );
 	}
 }

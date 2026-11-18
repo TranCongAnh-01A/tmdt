@@ -102,7 +102,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 				'tmdt_editor_step2_text'  => 'Một khoản kim cương cố định, như nhau với mọi Editor, để mở phiên chat.',
 				'tmdt_editor_step3_title' => 'Chat 1 giờ bàn yêu cầu',
 				'tmdt_editor_step3_text'  => 'Gửi footage, chốt ý tưởng và giá dựng với Editor. Hai bên tự thỏa thuận, ngoài nền tảng.',
-				'tmdt_connect_fee' => 15,
+				'tmdt_connect_fee' => 300,
 			// Bảng mệnh giá nạp (spec mục 4.5): mỗi dòng "số tiền VNĐ | số kim cương | bonus (có/để trống)".
 			'tmdt_packages'    => "2000|7|\n20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
 			// Phí đăng ký Provider theo dịch vụ (spec mục 13: chưa chốt số tiền, đây là số minh họa).

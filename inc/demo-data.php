@@ -76,7 +76,7 @@ if ( ! function_exists( 'tmdt_demo_transactions' ) ) {
 		return array(
 			array( 'date' => '12/11/2026 21:40', 'type' => 'spend', 'title' => 'Thuê Mây Lười · 2 giờ', 'amount' => -240, 'note' => 'Đơn #DH10482' ),
 			array( 'date' => '12/11/2026 20:05', 'type' => 'topup', 'title' => 'Nạp qua QR (VietQR)', 'amount' => 1910, 'note' => '500.000đ · gói Bonus' ),
-			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -15, 'note' => 'Phiên chat 1 giờ' ),
+			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -300, 'note' => 'Phiên chat 1 giờ' ),
 			array( 'date' => '10/11/2026 19:30', 'type' => 'spend', 'title' => 'Thuê Coach Thảo Vy · 1 giờ', 'amount' => -300, 'note' => 'Đơn #DH10377' ),
 			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Player hủy đơn' ),
 			array( 'date' => '09/11/2026 21:10', 'type' => 'spend', 'title' => 'Thuê Vy Jett · 1 giờ', 'amount' => -180, 'note' => 'Đơn #DH10301' ),
@@ -95,7 +95,7 @@ if ( ! function_exists( 'tmdt_demo_orders' ) ) {
 		return array(
 			array( 'code' => 'DH10482', 'provider' => 'may-luoi', 'service' => 'partner', 'hours' => 2, 'total' => 240, 'date' => '12/11/2026 21:40', 'status' => 'in_progress', 'reviewed' => false ),
 			array( 'code' => 'DH10377', 'provider' => 'coach-thao-vy', 'service' => 'coach', 'hours' => 1, 'total' => 300, 'date' => '10/11/2026 19:30', 'status' => 'completed', 'reviewed' => false ),
-			array( 'code' => 'KN20155', 'provider' => 'kai-montage', 'service' => 'editor', 'hours' => 0, 'total' => 15, 'date' => '11/11/2026 22:15', 'status' => 'completed', 'reviewed' => true ),
+			array( 'code' => 'KN20155', 'provider' => 'kai-montage', 'service' => 'editor', 'hours' => 0, 'total' => 300, 'date' => '11/11/2026 22:15', 'status' => 'completed', 'reviewed' => true ),
 			array( 'code' => 'DH10301', 'provider' => 'vy-jett', 'service' => 'partner', 'hours' => 1, 'total' => 180, 'date' => '09/11/2026 21:10', 'status' => 'cancelled', 'reviewed' => false ),
 			array( 'code' => 'DH10210', 'provider' => 'bong-bong', 'service' => 'partner', 'hours' => 3, 'total' => 270, 'date' => '05/11/2026 20:00', 'status' => 'disputed', 'reviewed' => false ),
 		);
@@ -414,7 +414,7 @@ if ( ! function_exists( 'tmdt_demo_ledger' ) ) {
 			array( 'date' => '12/11/2026 23:10', 'type' => 'receive', 'service' => 'partner', 'title' => 'Nhận từ Rừng Xanh 2k3 · 3 giờ', 'amount' => 360, 'note' => 'Đơn #DH10490' ),
 			array( 'date' => '12/11/2026 21:40', 'type' => 'spend', 'service' => 'partner', 'title' => 'Thuê Mây Lười · 2 giờ', 'amount' => -240, 'note' => 'Đơn #DH10482' ),
 			array( 'date' => '12/11/2026 20:05', 'type' => 'topup', 'service' => '', 'title' => 'Nạp qua QR (VietQR)', 'amount' => 1910, 'note' => '500.000đ · gói Bonus' ),
-			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'service' => 'editor', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -15, 'note' => 'Phiên chat 1 giờ' ),
+			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'service' => 'editor', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -300, 'note' => 'Phiên chat 1 giờ' ),
 			array( 'date' => '11/11/2026 19:00', 'type' => 'receive', 'service' => 'partner', 'title' => 'Nhận từ Bé Mèo Ú · 1 giờ', 'amount' => 120, 'note' => 'Đơn #DH10455' ),
 			array( 'date' => '10/11/2026 19:30', 'type' => 'spend', 'service' => 'coach', 'title' => 'Thuê Coach Thảo Vy · 1 giờ', 'amount' => -300, 'note' => 'Đơn #DH10377' ),
 			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'service' => 'partner', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Player hủy đơn' ),

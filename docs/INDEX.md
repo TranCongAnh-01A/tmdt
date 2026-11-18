@@ -3,7 +3,7 @@
 > File này là **mục lục trung tâm**, giúp AI (và người mới) nắm nhanh toàn bộ cấu trúc tài liệu của dự án.
 > ⚠️ File nằm trong danh sách ngoại lệ (G.2) — **luôn ghi đè/cập nhật trực tiếp**, không đính kèm ngày tháng.
 
-**Cập nhật lần cuối:** 2026-11-17
+**Cập nhật lần cuối:** 2026-11-19
 
 ---
 
@@ -35,6 +35,10 @@
 | `plan/plugin_thanh_toan_ban_giao_20261117.md` | 2026-11-17 | Bàn giao cho phiên plugin thanh toán nạp kim cương: form đã giữ sẵn, luồng cần làm, ngoài phạm vi, dọn dẹp | [./plan/plugin_thanh_toan_ban_giao_20261117.md](./plan/plugin_thanh_toan_ban_giao_20261117.md) |
 | `audit/giao_dien_audit_20261117.md` | 2026-11-17 | Kiểm tra toàn bộ giao diện trước khi đưa nội dung vào admin: kết quả, đã sửa (tìm kiếm, 404), việc cần quyết, nội dung còn trong code | [./audit/giao_dien_audit_20261117.md](./audit/giao_dien_audit_20261117.md) |
 | `plan/dua_giao_dien_vao_admin_analysis_20261117.md` | 2026-11-17 | Phân tích vì sao Trang trong admin trống, hiện trạng quản lý, so sánh 5 hướng, đề xuất khối Gutenberg GGStudio, lộ trình, câu trả lời của người dùng, **tiến độ từng phase (mục 10)** và cách thêm một khối, đoạn báo cáo giảng viên | [./plan/dua_giao_dien_vao_admin_analysis_20261117.md](./plan/dua_giao_dien_vao_admin_analysis_20261117.md) |
+| `plan/doi_ten_player_impl_20261119.md` | 2026-11-19 | Kế hoạch đổi tên hiển thị dịch vụ Partner thành Player, chuyển hướng 301 `/thue-partner/` | [./plan/doi_ten_player_impl_20261119.md](./plan/doi_ten_player_impl_20261119.md) |
+| `plan/bao_cao_ppt_ban_giao_20261119.md` | 2026-11-19 | Bàn giao làm báo cáo PPT: đầu vào, câu trả lời của người dùng, mô hình doanh thu đã chốt | [./plan/bao_cao_ppt_ban_giao_20261119.md](./plan/bao_cao_ppt_ban_giao_20261119.md) |
+| `misc/bao_cao_tmdt_20261119.md` | 2026-11-19 | **Nội dung báo cáo** 5 chương (8 thành phần mô hình kinh doanh, 5 mô hình doanh thu, dòng tiền, đối thủ có nguồn), đáp án ngắn **27 câu vấn đáp**, dàn ý 29 slide (Phụ lục C) | [./misc/bao_cao_tmdt_20261119.md](./misc/bao_cao_tmdt_20261119.md) |
+| `plan/bao_cao_ppt_impl_20261119.md` | 2026-11-19 | Kế hoạch dựng PPT bằng skill ppt-master: chụp 7 ảnh website, 2 bước duyệt, kiểm tra; file PPT ra ở `C:\laragon\www\tmdt\_bao_cao\` | [./plan/bao_cao_ppt_impl_20261119.md](./plan/bao_cao_ppt_impl_20261119.md) |
 | `log/log_20261111.md` | 2026-11-11 | Khảo sát, CLAUDE.md, khung theme, spec 0.4, giao diện bản tối rồi bản sáng, gắn ảnh | [./log/log_20261111.md](./log/log_20261111.md) |
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |

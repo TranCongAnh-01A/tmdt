@@ -21,7 +21,7 @@
 ## 3. Mô hình doanh thu đã chốt
 - **Chính: phí giao dịch.**
   - Chênh lệch tỷ giá kim cương: nạp khoảng 260–286đ/kim cương theo gói (Tùy biến → bảng gói nạp); rút 230đ/kim cương (`tmdt_payout_rate`).
-  - Phí kết nối Editor: 15 kim cương mỗi lần (mở chat 1 giờ), thuộc về nền tảng.
+  - Phí kết nối Editor: **300 kim cương** mỗi lần (đổi từ 15 ngày 19/11) (mở chat 1 giờ), thuộc về nền tảng.
 - **Phụ:** phí đăng ký Provider (Tùy biến: `tmdt_fee_partner`, `tmdt_fee_coach`, `tmdt_fee_editor`).
 - Player và Coach nhận đủ kim cương, nền tảng không lấy hoa hồng trên giờ thuê.
 - **Hướng mở rộng (chưa làm, ghi là dự kiến):** quảng cáo (vị trí nổi bật cho Provider), gói VIP định kỳ.
