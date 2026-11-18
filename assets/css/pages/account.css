@@ -1,6 +1,6 @@
 /* CSS riêng nhóm trang "account" (trang 10–17). Dùng biến --tmdt-* trong :root của main.css, không ghi thẳng mã màu. */
 
-/* ===== Màu theo dịch vụ: Partner (màu chính), Coach, Editor ===== */
+/* ===== Màu theo dịch vụ: Player (màu chính), Coach, Editor ===== */
 .tmdt-svc--partner {
 	--svc: var(--tmdt-primary);
 	--svc-dark: var(--tmdt-primary-dark);
@@ -810,12 +810,13 @@
 }
 
 /* ===== 17. Trở thành Provider ===== */
+/* Thanh 5 bước: chỉ trong .tmdt-apply, để không đè khối "Cách hoạt động" ở trang chủ (cùng class .tmdt-steps). */
 .tmdt-apply .tmdt-panel + .tmdt-panel,
 .tmdt-topup .tmdt-panel + .tmdt-panel {
 	margin-top: 16px;
 }
 
-.tmdt-steps {
+.tmdt-apply .tmdt-steps {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 8px;
@@ -825,7 +826,7 @@
 	counter-reset: none;
 }
 
-.tmdt-steps li {
+.tmdt-apply .tmdt-steps li {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -837,7 +838,7 @@
 	text-align: center;
 }
 
-.tmdt-steps li:not(:last-child)::after {
+.tmdt-apply .tmdt-steps li:not(:last-child)::after {
 	content: "";
 	position: absolute;
 	top: 15px;
@@ -847,7 +848,7 @@
 	background: var(--tmdt-line);
 }
 
-.tmdt-steps b {
+.tmdt-apply .tmdt-steps b {
 	display: grid;
 	place-items: center;
 	width: 32px;
@@ -858,11 +859,11 @@
 	color: var(--tmdt-text-2);
 }
 
-.tmdt-steps .is-current {
+.tmdt-apply .tmdt-steps .is-current {
 	color: var(--tmdt-primary-dark);
 }
 
-.tmdt-steps .is-current b {
+.tmdt-apply .tmdt-steps .is-current b {
 	border-color: var(--tmdt-primary);
 	background: var(--tmdt-primary);
 	color: var(--tmdt-on-dark);
@@ -1426,15 +1427,15 @@
 		flex: 1 1 auto;
 	}
 
-	.tmdt-steps {
+	.tmdt-apply .tmdt-steps {
 		gap: 2px;
 	}
 
-	.tmdt-steps li {
+	.tmdt-apply .tmdt-steps li {
 		font-size: 11px;
 	}
 
-	.tmdt-steps li:not(:last-child)::after {
+	.tmdt-apply .tmdt-steps li:not(:last-child)::after {
 		left: calc(50% + 17px);
 		right: calc(-50% + 17px);
 	}

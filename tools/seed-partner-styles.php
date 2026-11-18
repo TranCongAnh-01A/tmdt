@@ -1,6 +1,6 @@
 <?php
 /**
- * Gán phong cách cho Partner mẫu (meta _tmdt_styles), theo thứ tự xoay vòng 8 tổ hợp. Partner đã có phong cách tự nhập (ngoài 8 tổ hợp này) được giữ nguyên.
+ * Gán phong cách cho Player mẫu (meta _tmdt_styles), theo thứ tự xoay vòng 8 tổ hợp. Player đã có phong cách tự nhập (ngoài 8 tổ hợp này) được giữ nguyên.
  * Chạy: C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe tools/seed-partner-styles.php
  */
 define( 'WP_USE_THEMES', false );
@@ -25,4 +25,4 @@ foreach ( tmdt_get_providers( 'partner' ) as $p ) {
 	update_post_meta( $p['id'], '_tmdt_styles', $sets[ $n % count( $sets ) ] );
 	++$n;
 }
-echo "Đã gán phong cách cho $n Partner.\n";
+echo "Đã gán phong cách cho $n Player.\n";

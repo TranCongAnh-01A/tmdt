@@ -1,6 +1,6 @@
 <?php
 /**
- * Khung trang danh sách Provider của một dịch vụ (Thuê Partner, Thuê Coach, Dịch vụ Editor):
+ * Khung trang danh sách Provider của một dịch vụ (Thuê Player, Thuê Coach, Dịch vụ Editor):
  * cột chọn game bên trái + cột chính. Cột chính là nội dung của Trang (Trang → Sửa): khối
  * "Trang thuê: Dải đầu trang" (blocks/rent-hero) và "Trang thuê: Danh sách Provider" (blocks/rent-list).
  * Trang chưa có khối thì vẽ bố cục mặc định (tmdt_block_layouts() trong inc/blocks.php).

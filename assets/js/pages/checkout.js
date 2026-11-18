@@ -1,6 +1,6 @@
 /**
  * Popup thanh toán (template-parts/checkout.php). Bấm phần tử có data-checkout="<id>" để mở.
- * Partner / Coach: chọn game, số giờ (Coach: hình thức) → thanh toán. Editor: trả phí kết nối → mở khóa chat 1 giờ.
+ * Player / Coach: chọn game, số giờ (Coach: hình thức) → thanh toán. Editor: trả phí kết nối → mở khóa chat 1 giờ.
  * Bản minh họa: chỉ chạy trên trình duyệt, không gửi dữ liệu, không trừ kim cương thật.
  */
 (function () {

@@ -31,7 +31,7 @@ return array(
 	),
 	array(
 		'key'   => 'btnPrimary',
-		'label' => __( 'Nút chính (mở trang Thuê Partner)', 'woodmart-child' ),
+		'label' => __( 'Nút chính (mở trang Thuê Player)', 'woodmart-child' ),
 		'help'  => __( 'Để trống thì ẩn nút.', 'woodmart-child' ),
 		'type'  => 'text',
 	),

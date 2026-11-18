@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $tmdt_stats  = tmdt_demo_provider_stats();
 $tmdt_income = tmdt_demo_income_by_service();
-$tmdt_max    = max( $tmdt_stats['week'] );
+$tmdt_max    = max( 1, max( $tmdt_stats['week'] ) );
 $tmdt_days   = array( 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN' );
 $tmdt_sub    = tmdt_block_text( $attributes, 'subtitle' );
 ?>

@@ -5,7 +5,7 @@
  *
  * Hai chế độ:
  * - Trang lọc (Thuê Coach, Dịch vụ Editor): nhóm "Hot" (kèm số Provider) + các nhóm game, link lọc theo game ở trang hiện tại.
- * - Trang chủ ('home' => true): bỏ nhóm "Hot" (trùng tên với nhóm bên dưới); bấm tên game mở Thuê Partner của game đó,
+ * - Trang chủ ('home' => true): bỏ nhóm "Hot" (trùng tên với nhóm bên dưới); bấm tên game mở Thuê Player của game đó,
  *   hai nút nhỏ bên phải mở Thuê Coach và Dịch vụ Editor của game đó.
  *
  * $args: base (đường dẫn trang lọc), current (slug game đang chọn), all_label (chữ của mục "Tất cả"), home (bool).
@@ -32,7 +32,7 @@ if ( ( $tmdt_home || ! empty( $args['no_hot'] ) ) && $tmdt_has_hot ) {
 	<div class="tmdt-gameside__scroll">
 		<div class="tmdt-gamebox">
 			<?php if ( $tmdt_home ) : ?>
-				<p class="tmdt-gamebox__hint"><?php esc_html_e( 'Bấm tên game để tìm Partner chơi game đó. Hai nút bên phải mở Coach và Editor của game đó.', 'woodmart-child' ); ?></p>
+				<p class="tmdt-gamebox__hint"><?php esc_html_e( 'Bấm tên game để tìm Player chơi game đó. Hai nút bên phải mở Coach và Editor của game đó.', 'woodmart-child' ); ?></p>
 			<?php endif; ?>
 
 			<?php foreach ( $tmdt_groups as $tmdt_i => $tmdt_group ) : ?>
@@ -80,7 +80,7 @@ if ( ( $tmdt_home || ! empty( $args['no_hot'] ) ) && $tmdt_has_hot ) {
 				<div class="tmdt-gameside__pair">
 					<?php
 					foreach ( array(
-						'partners' => array( 'users', __( 'Partner', 'woodmart-child' ) ),
+						'partners' => array( 'users', __( 'Player', 'woodmart-child' ) ),
 						'coaches'  => array( 'cap', __( 'Coach', 'woodmart-child' ) ),
 						'editors'  => array( 'film', __( 'Editor', 'woodmart-child' ) ),
 					) as $tmdt_page => $tmdt_go ) :

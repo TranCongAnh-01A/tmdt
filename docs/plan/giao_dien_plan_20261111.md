@@ -218,7 +218,7 @@ Giao diện code trong theme, nhưng **nội dung nằm trong admin**. Hướng 
 | Menu header, 2 cột menu ở footer, menu Tài khoản | Giao diện → Menu (4 vị trí "GGStudio: …") | `tmdt_menu()`, `tmdt_menu_tree()` |
 | Logo | Giao diện → Tùy biến → Nhận diện site → Logo | `tmdt_logo()` |
 | Tên thương hiệu, phí kết nối Editor, bảng mệnh giá nạp, phí đăng ký Provider, tỷ giá rút, hộp khuyến mãi (cột game), chân trang, mạng xã hội | Giao diện → Tùy biến → GGStudio (16 ô) | `tmdt_option()` trong `inc/customizer.php` |
-| Partner / Coach / Editor | Provider. Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
+| Player / Coach / Editor | Provider. Tên = tiêu đề, mô tả = Tóm tắt, ảnh = Ảnh của Provider (Thư viện), số liệu = khung "Thông tin Provider" | `tmdt_get_providers()` trong `inc/data.php`; đăng ký ở `inc/post-types.php` |
 | Game (nhóm Game PC / Game Mobile) | Provider → Game. Ô "Mô tả" là tên viết tắt (LMHT, VAL…) | `tmdt_get_games()`, `tmdt_game_groups()` |
 | Loại dịch vụ | Provider → Dịch vụ (đường dẫn tĩnh phải là `partner`, `coach`, `editor`) | `tmdt_get_providers( $type )` |
 | Ảnh, video | Thư viện | `tmdt_photo()`, `tmdt_provider_gallery()` |

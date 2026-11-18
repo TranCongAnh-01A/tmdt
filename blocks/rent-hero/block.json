@@ -5,7 +5,7 @@
 	"title": "Trang thuê: Dải đầu trang",
 	"category": "tmdt",
 	"icon": "cover-image",
-	"description": "Dải màu đầu trang Thuê Partner / Thuê Coach / Dịch vụ Editor: dòng chữ nhỏ, tiêu đề, mô tả, các bước (Coach, Editor) và phí kết nối (Editor). Các bước Coach/Editor dùng chung với hồ sơ Provider và popup thanh toán.",
+	"description": "Dải màu đầu trang Thuê Player / Thuê Coach / Dịch vụ Editor: dòng chữ nhỏ, tiêu đề, mô tả, các bước (Coach, Editor) và phí kết nối (Editor). Các bước Coach/Editor dùng chung với hồ sơ Provider và popup thanh toán.",
 	"keywords": [ "dải đầu", "banner", "thuê", "GGStudio" ],
 	"textdomain": "woodmart-child",
 	"attributes": {

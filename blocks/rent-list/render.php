@@ -2,8 +2,8 @@
 /**
  * Khối "Trang thuê: Danh sách Provider" (tmdt/rent-list). HTML giữ như template-parts/list-page.php cũ.
  *
- * Bộ lọc đọc từ đường dẫn: ?game= (cột game bên trái), ?tim=, ?online=1, ?sap-xep=, ?phong-cach= (Partner, Editor),
- * ?hien= (Partner: số thẻ đang hiện). Khối không có thẻ bọc riêng: các phần nằm thẳng trong cột chính của trang.
+ * Bộ lọc đọc từ đường dẫn: ?game= (cột game bên trái), ?tim=, ?online=1, ?sap-xep=, ?phong-cach= (Player, Editor),
+ * ?hien= (Player: số thẻ đang hiện). Khối không có thẻ bọc riêng: các phần nằm thẳng trong cột chính của trang.
  *
  * @package woodmart-child
  *
@@ -21,7 +21,7 @@ $tmdt_search = isset( $_GET['tim'] ) ? sanitize_text_field( wp_unslash( $_GET['t
 $tmdt_online = ! empty( $_GET['online'] );
 $tmdt_sort   = isset( $_GET['sap-xep'] ) ? sanitize_key( wp_unslash( $_GET['sap-xep'] ) ) : '';
 $tmdt_style  = isset( $_GET['phong-cach'] ) && in_array( $tmdt_type, array( 'editor', 'partner' ), true ) ? sanitize_text_field( wp_unslash( $_GET['phong-cach'] ) ) : '';
-$tmdt_show   = isset( $_GET['hien'] ) ? absint( $_GET['hien'] ) : 0; // Partner: số thẻ đang hiện (nút Xem thêm).
+$tmdt_show   = isset( $_GET['hien'] ) ? absint( $_GET['hien'] ) : 0; // Player: số thẻ đang hiện (nút Xem thêm).
 // phpcs:enable
 
 $tmdt_list = tmdt_get_providers(
@@ -133,7 +133,7 @@ if ( $tmdt_game && isset( $tmdt_games[ $tmdt_game ] ) ) {
 
 <?php if ( $tmdt_list ) : ?>
 	<?php
-	// Partner: hiện từng đợt (mặc định 12 thẻ), nút "Xem thêm" mở thêm (đỡ dài trên điện thoại).
+	// Player: hiện từng đợt (mặc định 12 thẻ), nút "Xem thêm" mở thêm (đỡ dài trên điện thoại).
 	$tmdt_total = count( $tmdt_list );
 	$tmdt_step  = max( 1, (int) ( isset( $attributes['perPage'] ) ? $attributes['perPage'] : 12 ) );
 	if ( 'partner' === $tmdt_type ) {

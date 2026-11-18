@@ -78,7 +78,7 @@ if ( ! function_exists( 'tmdt_demo_transactions' ) ) {
 			array( 'date' => '12/11/2026 20:05', 'type' => 'topup', 'title' => 'Nạp qua QR (VietQR)', 'amount' => 1910, 'note' => '500.000đ · gói Bonus' ),
 			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -15, 'note' => 'Phiên chat 1 giờ' ),
 			array( 'date' => '10/11/2026 19:30', 'type' => 'spend', 'title' => 'Thuê Coach Thảo Vy · 1 giờ', 'amount' => -300, 'note' => 'Đơn #DH10377' ),
-			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Partner hủy đơn' ),
+			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Player hủy đơn' ),
 			array( 'date' => '09/11/2026 21:10', 'type' => 'spend', 'title' => 'Thuê Vy Jett · 1 giờ', 'amount' => -180, 'note' => 'Đơn #DH10301' ),
 			array( 'date' => '08/11/2026 18:45', 'type' => 'topup', 'title' => 'Nạp qua thẻ ATM', 'amount' => 755, 'note' => '200.000đ' ),
 		);
@@ -266,10 +266,10 @@ if ( ! function_exists( 'tmdt_demo_reviews' ) ) {
 
 if ( ! function_exists( 'tmdt_demo_rankings' ) ) {
 	/**
-	 * Bảng xếp hạng minh họa (spec 4.9: xếp hạng Partner / Coach / Editor theo tháng).
+	 * Bảng xếp hạng minh họa (spec 4.9: xếp hạng Player / Coach / Editor theo tháng).
 	 * - spend (đại gia): người thuê chi nhiều kim cương nhất; stat = số đơn.
 	 * - partner / coach: Provider thật của từng dịch vụ, nhận nhiều kim cương nhất.
-	 *   stat = số giờ chơi (Partner), số buổi (Coach); kim cương = stat × giá.
+	 *   stat = số giờ chơi (Player), số buổi (Coach); kim cương = stat × giá.
 	 * - editor: xếp theo số lượt kết nối (stat), amount = 0 vì phí kết nối thuộc về nền tảng,
 	 *   Editor không nhận kim cương trên web (spec 4.4, 5); phí dựng hai bên tự thỏa thuận ngoài web.
 	 * Kỳ: week (tuần này), month (tháng này), last (tháng trước).
@@ -417,7 +417,7 @@ if ( ! function_exists( 'tmdt_demo_ledger' ) ) {
 			array( 'date' => '11/11/2026 22:15', 'type' => 'spend', 'service' => 'editor', 'title' => 'Kết nối Editor Kai Montage', 'amount' => -15, 'note' => 'Phiên chat 1 giờ' ),
 			array( 'date' => '11/11/2026 19:00', 'type' => 'receive', 'service' => 'partner', 'title' => 'Nhận từ Bé Mèo Ú · 1 giờ', 'amount' => 120, 'note' => 'Đơn #DH10455' ),
 			array( 'date' => '10/11/2026 19:30', 'type' => 'spend', 'service' => 'coach', 'title' => 'Thuê Coach Thảo Vy · 1 giờ', 'amount' => -300, 'note' => 'Đơn #DH10377' ),
-			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'service' => 'partner', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Partner hủy đơn' ),
+			array( 'date' => '09/11/2026 23:00', 'type' => 'refund', 'service' => 'partner', 'title' => 'Hoàn 100% đơn #DH10301', 'amount' => 180, 'note' => 'Player hủy đơn' ),
 			array( 'date' => '09/11/2026 21:10', 'type' => 'spend', 'service' => 'partner', 'title' => 'Thuê Vy Jett · 1 giờ', 'amount' => -180, 'note' => 'Đơn #DH10301' ),
 			array( 'date' => '08/11/2026 18:45', 'type' => 'topup', 'service' => '', 'title' => 'Nạp qua thẻ ATM', 'amount' => 755, 'note' => '200.000đ' ),
 		);

@@ -34,7 +34,7 @@ $tmdt_text  = wp_parse_args(
 		'art_title'    => __( 'Một tài khoản cho cả 3 dịch vụ', 'woodmart-child' ),
 		'services'     => array(),
 		'wallet_title' => __( 'Một ví kim cương dùng chung', 'woodmart-child' ),
-		'wallet_text'  => __( 'Nạp một lần, thuê Partner, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý.', 'woodmart-child' ),
+		'wallet_text'  => __( 'Nạp một lần, thuê Player, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý.', 'woodmart-child' ),
 		'submit'       => '',
 		/* translators: {thuong_hieu}: tên thương hiệu */
 		'safe'         => __( '{thuong_hieu} không bao giờ hỏi mật khẩu hay mã xác minh qua tin nhắn, và không yêu cầu chuyển tiền cho cá nhân.', 'woodmart-child' ),
@@ -103,7 +103,7 @@ if ( $tmdt_register ) {
 		<ul class="tmdt-auth__svc">
 			<?php foreach ( (array) $tmdt_text['services'] as $tmdt_i => $tmdt_svc ) : ?>
 				<?php
-				$tmdt_svc  = wp_parse_args( (array) $tmdt_svc, array( 'type' => 'partner', 'title' => '', 'sub' => '' ) );
+				$tmdt_svc  = tmdt_block_item( $tmdt_svc, array( 'type' => 'partner', 'title' => '', 'sub' => '' ) );
 				$tmdt_type = isset( $tmdt_icons[ $tmdt_svc['type'] ] ) ? $tmdt_svc['type'] : 'partner';
 				?>
 				<li class="tmdt-auth__svc-item tmdt-auth__svc-item--<?php echo esc_attr( $tmdt_type ); ?>">

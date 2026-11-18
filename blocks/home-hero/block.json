@@ -16,7 +16,7 @@
 	"attributes": {
 		"kicker": {
 			"type": "string",
-			"default": "Partner · Coach · Editor trong một nền tảng"
+			"default": "Player · Coach · Editor trong một nền tảng"
 		},
 		"line1": {
 			"type": "string",
@@ -28,7 +28,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"default": "Thuê Partner chơi cùng cho vui, Coach xem lại trận hoặc chơi cùng để luyện tryhard, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ."
+			"default": "Thuê Player chơi cùng cho vui, Coach xem lại trận hoặc chơi cùng để luyện tryhard, Editor dựng highlight. Một tài khoản, một ví kim cương cho cả ba dịch vụ."
 		},
 		"btnPrimary": {
 			"type": "string",

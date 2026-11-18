@@ -7,9 +7,9 @@
 ---
 
 ## 1. Tổng quan Dự án
-- **Tên dự án:** `tmdt`, thương hiệu tạm thời **GGStudio**: nền tảng thuê Game Partner, Coach và dịch vụ Editor.
+- **Tên dự án:** `tmdt`, thương hiệu tạm thời **GGStudio**: nền tảng thuê Game Player, Coach và dịch vụ Editor.
 - **Mục tiêu chính:** đồ án môn học. Triển khai ý tưởng trong [spec](./spec/nen_tang_thue_game_spec_20261111.md) thành website **WordPress** để **giảng viên xem xét**.
-- **Đối tượng người dùng:** game thủ Việt Nam từ 18 tuổi (người thuê); Partner, Coach, Editor (người cung cấp dịch vụ); đội vận hành (admin).
+- **Đối tượng người dùng:** game thủ Việt Nam từ 18 tuổi (người thuê); Player, Coach, Editor (người cung cấp dịch vụ); đội vận hành (admin).
 - **Trạng thái hiện tại:** giao diện v2 (bố cục PlayDuo) đã đủ các trang; bộ màu "Đêm sao" + font Be Vietnam Pro áp ngày 15/11/2026. Ngày 16/11/2026 header, footer, cột game, thẻ Provider và trang chủ làm lại theo mẫu người dùng tự dựng (logo GGStudio, banner tối). Ngày 17/11/2026 **đã tinh chỉnh xong cả 18 trang** theo [lộ trình](./plan/tinh_chinh_giao_dien_plan_20261116.md), rà nhất quán toàn site và thêm popup thanh toán (Thuê / Đặt lịch / Kết nối). **Việc còn lại: plugin thanh toán nạp kim cương** (trang 19), xem [ghi chú bàn giao](./plan/plugin_thanh_toan_ban_giao_20261117.md). Admin: Provider, Game (nhóm Game PC / Game Mobile), Dịch vụ, 20 trang, 4 menu, mục GGStudio trong Tùy biến.
 
 ## 2. Tech Stack
@@ -38,7 +38,7 @@ flowchart LR
 ## 4. Ràng buộc Kỹ thuật & Nghiệp vụ
 - **Kỹ thuật:** chỉ code trong `wp-content/themes/woodmart-child/`. Không sửa lõi WordPress, theme cha, code plugin, `uploads/`. Không thêm nút hay trang cài đặt lạ vào admin. Chi tiết trong `CLAUDE.md` ở gốc site và [LOCAL_RULE.md](./LOCAL_RULE.md).
 - **Phạm vi đồ án:** trang công khai làm đủ giao diện; các màn nghiệp vụ (chat, ví, nạp kim cương, dashboard Provider) chỉ cần giao diện với dữ liệu mẫu. Ngoài plugin thanh toán, không cài plugin chức năng nào khác.
-- **Nghiệp vụ:** thanh toán bằng kim cương; Partner/Coach thuê theo giờ, nhắn tin chốt trước rồi bấm Thuê / Đặt lịch trên web để trả qua **popup** (không trả trong chat); Partner thuê tự do (không chọn game), Coach chọn game + hình thức (có chơi cùng kiểu tryhard); Editor không có nút chat ở ngoài, trả phí kết nối cố định thì mở chat 1 giờ; chỉ người từ 18 tuổi. Các quyết định lệch spec ghi ở [quyết định thiết kế](./misc/quyet_dinh_thiet_ke.md). Xem [spec](./spec/nen_tang_thue_game_spec_20261111.md).
+- **Nghiệp vụ:** thanh toán bằng kim cương; Player/Coach thuê theo giờ, nhắn tin chốt trước rồi bấm Thuê / Đặt lịch trên web để trả qua **popup** (không trả trong chat); Player thuê tự do (không chọn game), Coach chọn game + hình thức (có chơi cùng kiểu tryhard); Editor không có nút chat ở ngoài, trả phí kết nối cố định thì mở chat 1 giờ; chỉ người từ 18 tuổi. Các quyết định lệch spec ghi ở [quyết định thiết kế](./misc/quyet_dinh_thiet_ke.md). Xem [spec](./spec/nen_tang_thue_game_spec_20261111.md).
 - **Bản quyền:** 6 ảnh minh họa Provider là tranh nhân vật game thương mại, chỉ dùng cho đồ án chạy local.
 
 ## 5. Quy ước Đặt tên & Cấu trúc Thư mục
@@ -63,7 +63,7 @@ tmdt/                              # Gốc site WordPress
 |---|---|---|
 | Hệ thống thiết kế | Màu (biến trong `:root`), font Be Vietnam Pro, nút, thẻ, header icon + menu avatar, footer tối | Xong (v2) |
 | Trang chủ | Cột game trái, banner, dòng "vừa thuê", hàng Đang online, khối Nổi bật / Mới tham gia / Được thuê nhiều | Xong (v2) |
-| Danh sách Partner / Coach / Editor | Partner lưới rộng, không lọc game; Coach và Editor có cột game trái; Editor lọc phong cách (ô phong cách, thẻ portfolio) | Xong (v2) |
+| Danh sách Player / Coach / Editor | Player lưới rộng, không lọc game; Coach và Editor có cột game trái; Editor lọc phong cách (ô phong cách, thẻ portfolio) | Xong (v2) |
 | Hồ sơ Provider | Dải đầu theo màu dịch vụ, khung đặt đơn dính, Coach: rank + hình thức + minh chứng; Editor: portfolio 5 mục + Xem tất cả; đánh giá; hộp chat trượt | Xong (tinh chỉnh 17/11) |
 | Popup thanh toán | `<dialog>` dùng chung cho Thuê / Đặt lịch / Kết nối; Editor mở khóa chat sau khi trả phí | Xong (minh họa, không trừ kim cương thật) |
 | Trang nội dung | Điều khoản, chính sách, hỗ trợ, quy tắc cộng đồng | Xong (v2) |

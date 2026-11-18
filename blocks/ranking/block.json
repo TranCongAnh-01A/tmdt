@@ -5,7 +5,7 @@
 	"title": "Bảng xếp hạng",
 	"category": "tmdt",
 	"icon": "awards",
-	"description": "Bốn bảng: Đại gia, Partner, Coach, Editor; mỗi bảng theo Tuần này / Tháng này / Tháng trước. Số liệu minh họa.",
+	"description": "Bốn bảng: Đại gia, Player, Coach, Editor; mỗi bảng theo Tuần này / Tháng này / Tháng trước. Số liệu minh họa.",
 	"keywords": [ "xếp hạng", "top", "GGStudio" ],
 	"textdomain": "woodmart-child",
 	"attributes": {

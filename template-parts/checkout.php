@@ -1,11 +1,11 @@
 <?php
 /**
- * Popup thanh toán: mở khi bấm Thuê ngay / Thuê nhanh / Đặt đơn (Partner), Đặt lịch (Coach), Kết nối (Editor)
+ * Popup thanh toán: mở khi bấm Thuê ngay / Thuê nhanh / Đặt đơn (Player), Đặt lịch (Coach), Kết nối (Editor)
  * ở thẻ Provider, hồ sơ, bảng xếp hạng hay khung chat (thuộc tính data-checkout="<id Provider>").
  *
  * Luồng (theo người dùng, 17/11/2026):
- * - Partner: nhắn tin chốt giờ trước, rồi bấm Thuê → popup chọn số giờ → thanh toán (game hai bên tự thỏa thuận).
- * - Coach: như Partner, thêm chọn hình thức và game (Coach thuê theo game).
+ * - Player: nhắn tin chốt giờ trước, rồi bấm Thuê → popup chọn số giờ → thanh toán (game hai bên tự thỏa thuận).
+ * - Coach: như Player, thêm chọn hình thức và game (Coach thuê theo game).
  * - Editor: trả phí kết nối cố định → mở chat 1 giờ (trước đó không chat được).
  * Nội dung trong popup do assets/js/pages/checkout.js điền từ window.tmdtCheckout (tmdt_checkout_data()).
  * Bản minh họa: không trừ kim cương thật, không gửi dữ liệu lên máy chủ.
@@ -38,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
 				<div class="tmdt-checkout__options" data-co-modes></div>
 			</fieldset>
 
-			<?php // Chỉ Coach chọn game (thuê theo game). Partner thuê tự do: chơi game gì hai bên tự thỏa thuận qua chat. ?>
+			<?php // Chỉ Coach chọn game (thuê theo game). Player thuê tự do: chơi game gì hai bên tự thỏa thuận qua chat. ?>
 			<fieldset class="tmdt-checkout__group" data-co-only="coach">
 				<legend><?php esc_html_e( 'Game', 'woodmart-child' ); ?></legend>
 				<div class="tmdt-checkout__options tmdt-checkout__options--chips" data-co-games></div>

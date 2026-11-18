@@ -45,7 +45,7 @@ return array(
 	),
 	array(
 		'key'   => 'partnerText',
-		'label' => __( 'Mô tả ô Partner', 'woodmart-child' ),
+		'label' => __( 'Mô tả ô Player', 'woodmart-child' ),
 		'help'  => __( 'Phí đăng ký từng dịch vụ sửa ở Tùy biến → GGStudio.', 'woodmart-child' ),
 		'type'  => 'textarea',
 	),

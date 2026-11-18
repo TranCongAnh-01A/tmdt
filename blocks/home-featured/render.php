@@ -14,7 +14,7 @@ $tmdt_filter = '';
 if ( ! empty( $attributes['showFilter'] ) ) {
 	$tmdt_filter = '<div class="tmdt-segment" role="group" aria-label="' . esc_attr__( 'Lọc khối nổi bật', 'woodmart-child' ) . '">'
 		. '<button type="button" class="is-active" aria-pressed="true" data-feature-filter="all">' . esc_html__( 'Tất cả', 'woodmart-child' ) . '</button>'
-		. '<button type="button" aria-pressed="false" data-feature-filter="partner">' . esc_html__( 'Partner', 'woodmart-child' ) . '</button>'
+		. '<button type="button" aria-pressed="false" data-feature-filter="partner">' . esc_html__( 'Player', 'woodmart-child' ) . '</button>'
 		. '<button type="button" aria-pressed="false" data-feature-filter="coach">' . esc_html__( 'Coach', 'woodmart-child' ) . '</button>'
 		. '<button type="button" aria-pressed="false" data-feature-filter="editor">' . esc_html__( 'Editor', 'woodmart-child' ) . '</button>'
 		. '</div>';

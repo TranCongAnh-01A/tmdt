@@ -186,8 +186,8 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 				),
 			),
 			'partners' => array(
-				'title'  => __( 'Thuê Partner', 'woodmart-child' ),
-				'page'   => 'thue-partner',
+				'title'  => __( 'Thuê Player', 'woodmart-child' ),
+				'page'   => 'thue-player',
 				'blocks' => array(
 					array( 'tmdt/rent-hero', array( 'type' => 'partner' ) ),
 					array( 'tmdt/rent-list', array( 'type' => 'partner' ) ),
@@ -241,7 +241,7 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 				'title'  => __( 'Lịch sử đặt đơn', 'woodmart-child' ),
 				'page'   => 'don-cua-toi',
 				'blocks' => array(
-					array( 'tmdt/account-head', array( 'desc' => __( 'Partner và Coach tính theo giờ. Editor là phí kết nối để mở chat trong 1 giờ.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-head', array( 'desc' => __( 'Player và Coach tính theo giờ. Editor là phí kết nối để mở chat trong 1 giờ.', 'woodmart-child' ) ) ),
 					array( 'tmdt/account-orders', array() ),
 				),
 			),
@@ -278,7 +278,7 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 				'title'  => __( 'Nạp kim cương', 'woodmart-child' ),
 				'page'   => 'nap-kim-cuong',
 				'blocks' => array(
-					array( 'tmdt/account-head', array( 'desc' => __( 'Nạp tiền để nhận kim cương, dùng thuê Partner, Coach và kết nối Editor.', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-head', array( 'desc' => __( 'Nạp tiền để nhận kim cương, dùng thuê Player, Coach và kết nối Editor.', 'woodmart-child' ) ) ),
 					array( 'tmdt/account-topup', array() ),
 				),
 			),
@@ -395,7 +395,7 @@ if ( ! function_exists( 'tmdt_block_text' ) ) {
 	 * @return string
 	 */
 	function tmdt_block_text( $attributes, $key, $fallback = '' ) {
-		$value = isset( $attributes[ $key ] ) ? trim( (string) $attributes[ $key ] ) : '';
+		$value = isset( $attributes[ $key ] ) && is_scalar( $attributes[ $key ] ) ? trim( (string) $attributes[ $key ] ) : '';
 		return '' !== $value ? $value : (string) $fallback;
 	}
 }
@@ -415,7 +415,7 @@ if ( ! function_exists( 'tmdt_block_icon_options' ) ) {
 			'trophy'   => __( 'Cúp', 'woodmart-child' ),
 			'star'     => __( 'Ngôi sao', 'woodmart-child' ),
 			'crown'    => __( 'Vương miện', 'woodmart-child' ),
-			'users'    => __( 'Nhóm người (Partner)', 'woodmart-child' ),
+			'users'    => __( 'Nhóm người (Player)', 'woodmart-child' ),
 			'cap'      => __( 'Mũ học (Coach)', 'woodmart-child' ),
 			'film'     => __( 'Cuộn phim (Editor)', 'woodmart-child' ),
 			'clapper'  => __( 'Bảng clapper', 'woodmart-child' ),
@@ -496,10 +496,31 @@ if ( ! function_exists( 'tmdt_block_items' ) ) {
 		$out = array();
 		if ( isset( $attributes[ $key ] ) && is_array( $attributes[ $key ] ) ) {
 			foreach ( $attributes[ $key ] as $item ) {
-				$out[] = wp_parse_args( (array) $item, $fields );
+				$out[] = tmdt_block_item( $item, $fields );
 			}
 		}
 		return $out;
+	}
+}
+
+if ( ! function_exists( 'tmdt_block_item' ) ) {
+	/**
+	 * Một mục trong danh sách của khối: đủ các ô, mỗi ô là chữ/số/đúng-sai.
+	 * Thuộc tính dạng mảng không có lược đồ cho từng mục, nên ô bị sửa tay thành mảng/đối tượng
+	 * (trình soạn thảo mã) thì dùng giá trị mặc định thay vì in ra "Array".
+	 *
+	 * @param mixed $item   Mục (thường là mảng).
+	 * @param array $fields Ô mặc định: [ ô => giá trị ].
+	 * @return array
+	 */
+	function tmdt_block_item( $item, $fields ) {
+		$item = wp_parse_args( is_array( $item ) ? $item : array(), $fields );
+		foreach ( $fields as $field => $default ) {
+			if ( ! is_scalar( $item[ $field ] ) && null !== $item[ $field ] ) {
+				$item[ $field ] = $default;
+			}
+		}
+		return $item;
 	}
 }
 

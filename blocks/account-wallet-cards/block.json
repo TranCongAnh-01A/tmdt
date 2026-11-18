@@ -19,7 +19,7 @@
 		},
 		"gemText": {
 			"type": "string",
-			"default": "Dùng để thuê Partner, Coach và kết nối Editor."
+			"default": "Dùng để thuê Player, Coach và kết nối Editor."
 		},
 		"gemBtn": {
 			"type": "string",

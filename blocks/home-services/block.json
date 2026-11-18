@@ -5,7 +5,7 @@
 	"title": "Trang chủ: 3 ô dịch vụ",
 	"category": "tmdt",
 	"icon": "grid-view",
-	"description": "Ba ô Partner / Coach / Editor: tên, dòng phụ, mô tả, ảnh nhỏ Provider, nút mở trang thuê.",
+	"description": "Ba ô Player / Coach / Editor: tên, dòng phụ, mô tả, ảnh nhỏ Provider, nút mở trang thuê.",
 	"keywords": [
 		"dịch vụ",
 		"GGStudio",
@@ -18,10 +18,10 @@
 			"default": [
 				{
 					"type": "partner",
-					"title": "Partner",
+					"title": "Player",
 					"sub": "Chơi cùng bạn",
 					"text": "Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.",
-					"btn": "Thuê Partner"
+					"btn": "Thuê Player"
 				},
 				{
 					"type": "coach",

@@ -15,7 +15,7 @@ return array(
 	),
 	array(
 		'key'   => 'notePartner',
-		'label' => __( 'Chữ nhỏ cạnh Partner', 'woodmart-child' ),
+		'label' => __( 'Chữ nhỏ cạnh Player', 'woodmart-child' ),
 		'type'  => 'text',
 	),
 	array(

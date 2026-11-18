@@ -2,7 +2,7 @@
 /**
  * Khối "Bảng xếp hạng" (tmdt/ranking).
  *
- * Bốn bảng: Đại gia (người thuê chi nhiều nhất) và Partner / Coach / Editor (Provider nhận nhiều nhất
+ * Bốn bảng: Đại gia (người thuê chi nhiều nhất) và Player / Coach / Editor (Provider nhận nhiều nhất
  * của từng dịch vụ, spec 4.9), mỗi bảng theo Tuần này / Tháng này / Tháng trước.
  * Số liệu minh họa (tmdt_demo_rankings() trong inc/demo-data.php). Tab chạy bằng assets/js/pages/messages.js.
  * Thuộc tính (block.json): title (trống = tên Trang), note, board, period (tab mở sẵn).
@@ -25,7 +25,7 @@ $tmdt_boards = array(
 	),
 	'partner' => array(
 		'tab'  => tmdt_service_label( 'partner' ),
-		'name' => __( 'Bảng xếp hạng Partner', 'woodmart-child' ),
+		'name' => __( 'Bảng xếp hạng Player', 'woodmart-child' ),
 		/* translators: %s: số giờ chơi. */
 		'stat' => _n_noop( '%s giờ chơi', '%s giờ chơi', 'woodmart-child' ),
 		'cta'  => __( 'Thuê', 'woodmart-child' ),
@@ -80,7 +80,7 @@ $tmdt_meta = function ( $row, $board ) use ( $tmdt_boards ) {
 	return '<span class="tmdt-rankmeta">' . implode( '', $parts ) . '</span>';
 };
 
-// Con số chính bên phải: kim cương (Đại gia, Partner, Coach) hoặc số lượt kết nối (Editor không nhận kim cương:
+// Con số chính bên phải: kim cương (Đại gia, Player, Coach) hoặc số lượt kết nối (Editor không nhận kim cương:
 // phí kết nối thuộc về nền tảng, spec 4.4 và 5).
 $tmdt_score = function ( $row, $board ) use ( $tmdt_boards ) {
 	if ( 'editor' === $board ) {

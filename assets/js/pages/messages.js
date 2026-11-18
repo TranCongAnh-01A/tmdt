@@ -45,7 +45,7 @@
 		});
 	}
 
-	/* Bảng xếp hạng: bảng (Đại gia / Partner / Coach / Editor) × kỳ (tuần này / tháng này / tháng trước). */
+	/* Bảng xếp hạng: bảng (Đại gia / Player / Coach / Editor) × kỳ (tuần này / tháng này / tháng trước). */
 	var rank = $('[data-ranking]');
 	if (rank) {
 		var activeOf = function (kind, fallback) {

@@ -35,7 +35,7 @@
 			"default": [
 				{
 					"type": "partner",
-					"title": "Partner",
+					"title": "Player",
 					"sub": "Chơi cùng bạn"
 				},
 				{
@@ -56,7 +56,7 @@
 		},
 		"walletText": {
 			"type": "string",
-			"default": "Nạp một lần, thuê Partner, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý."
+			"default": "Nạp một lần, thuê Player, đặt Coach hay mở chat với Editor đều trả bằng kim cương. Nhắn tin trước, chỉ trả khi đã đồng ý."
 		},
 		"submit": {
 			"type": "string",

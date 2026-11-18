@@ -5,7 +5,7 @@
 	"title": "Trang thuê: Danh sách Provider",
 	"category": "tmdt",
 	"icon": "id-alt",
-	"description": "Danh sách Provider của một dịch vụ kèm số người, sắp xếp, ô phong cách dựng (Editor) và nút Xem thêm (Partner). Lọc theo game, tìm, đang online qua đường dẫn như trước.",
+	"description": "Danh sách Provider của một dịch vụ kèm số người, sắp xếp, ô phong cách dựng (Editor) và nút Xem thêm (Player). Lọc theo game, tìm, đang online qua đường dẫn như trước.",
 	"keywords": [ "danh sách", "provider", "thuê", "GGStudio" ],
 	"textdomain": "woodmart-child",
 	"attributes": {

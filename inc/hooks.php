@@ -39,3 +39,26 @@ if ( ! function_exists( 'tmdt_redirect_old_highlight' ) ) {
 	}
 }
 add_action( 'template_redirect', 'tmdt_redirect_old_highlight' );
+
+// Link cũ /thue-partner/ (dịch vụ Partner đổi tên thành Player, 19/11/2026) chuyển sang trang mới, giữ nguyên tham số.
+if ( ! function_exists( 'tmdt_redirect_old_partner_url' ) ) {
+	/**
+	 * Chuyển hướng 301 từ /thue-partner/ sang trang Thuê Player, giữ query string.
+	 *
+	 * @return void
+	 */
+	function tmdt_redirect_old_partner_url() {
+		if ( ! is_404() ) {
+			return;
+		}
+		$uri  = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$path = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+		if ( 'thue-partner' === basename( $path ) ) {
+			$query  = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+			$target = tmdt_url( 'partners' ) . ( '' !== $query ? '?' . $query : '' );
+			wp_safe_redirect( $target, 301 );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'tmdt_redirect_old_partner_url' );

@@ -27,8 +27,8 @@ $tmdt_items = isset( $attributes['items'] ) && is_array( $attributes['items'] ) 
 	<ul class="tmdt-trust">
 		<?php foreach ( $tmdt_items as $tmdt_i => $tmdt_t ) : ?>
 			<?php
-			$tmdt_t    = wp_parse_args(
-				(array) $tmdt_t,
+			$tmdt_t    = tmdt_block_item(
+				$tmdt_t,
 				array(
 					'icon'  => '',
 					'title' => '',

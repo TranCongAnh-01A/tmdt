@@ -21,7 +21,7 @@ return array(
 	),
 	array(
 		'key'   => 'more',
-		'label' => __( 'Chữ của link bên phải (mở Thuê Partner, lọc đang online)', 'woodmart-child' ),
+		'label' => __( 'Chữ của link bên phải (mở Thuê Player, lọc đang online)', 'woodmart-child' ),
 		'help'  => __( 'Để trống thì ẩn link.', 'woodmart-child' ),
 		'type'  => 'text',
 	),

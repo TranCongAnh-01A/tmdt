@@ -21,8 +21,8 @@ $tmdt_items = isset( $attributes['items'] ) && is_array( $attributes['items'] ) 
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'tmdt-services' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> aria-label="<?php esc_attr_e( 'Ba dịch vụ', 'woodmart-child' ); ?>">
 	<?php foreach ( $tmdt_items as $tmdt_i => $tmdt_c ) : ?>
 		<?php
-		$tmdt_c     = wp_parse_args(
-			(array) $tmdt_c,
+		$tmdt_c     = tmdt_block_item(
+			$tmdt_c,
 			array(
 				'type'  => 'partner',
 				'title' => '',

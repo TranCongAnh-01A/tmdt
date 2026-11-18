@@ -74,7 +74,7 @@ if ( ! function_exists( 'tmdt_url' ) ) {
 		static $cache = array();
 
 		$slugs = array(
-			'partners'       => 'thue-partner',
+			'partners'       => 'thue-player',
 			'coaches'        => 'thue-coach',
 			'editors'        => 'dich-vu-editor',
 			'ranking'        => 'bang-xep-hang',
@@ -264,7 +264,7 @@ if ( ! function_exists( 'tmdt_service_label' ) ) {
 	 */
 	function tmdt_service_label( $type ) {
 		$labels = array(
-			'partner' => __( 'Partner', 'woodmart-child' ),
+			'partner' => __( 'Player', 'woodmart-child' ),
 			'coach'   => __( 'Coach', 'woodmart-child' ),
 			'editor'  => __( 'Editor', 'woodmart-child' ),
 		);
@@ -275,7 +275,7 @@ if ( ! function_exists( 'tmdt_service_label' ) ) {
 
 if ( ! function_exists( 'tmdt_price_html' ) ) {
 	/**
-	 * Giá của Provider: Partner/Coach theo giờ, Editor theo phí kết nối.
+	 * Giá của Provider: Player/Coach theo giờ, Editor theo phí kết nối.
 	 *
 	 * @param array $p Provider.
 	 * @return string
@@ -490,7 +490,7 @@ if ( ! function_exists( 'tmdt_menu_icon' ) ) {
 		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
 		$map  = array(
 			''                  => 'home',
-			'thue-partner'      => 'users',
+			'thue-player'      => 'users',
 			'thue-coach'        => 'target',
 			'dich-vu-editor'    => 'film',
 			'bang-xep-hang'     => 'trophy',
@@ -684,7 +684,7 @@ if ( ! function_exists( 'tmdt_site_stats' ) ) {
 
 if ( ! function_exists( 'tmdt_service_stats' ) ) {
 	/**
-	 * Số liệu từng dịch vụ cho 3 ô "dịch vụ" ở trang chủ: số người, số người online, giá từ (Partner, Coach)
+	 * Số liệu từng dịch vụ cho 3 ô "dịch vụ" ở trang chủ: số người, số người online, giá từ (Player, Coach)
 	 * hoặc phí kết nối (Editor). Tính từ dữ liệu trong admin và Tùy biến.
 	 *
 	 * @return array partner|coach|editor => [ count, online, from, verified ]
@@ -726,7 +726,7 @@ if ( ! function_exists( 'tmdt_home_ranking' ) ) {
 	/**
 	 * Top 3 mỗi dịch vụ cho khối "Bảng xếp hạng tháng" ở trang chủ. Lấy đúng số liệu "Tháng này" của trang
 	 * Bảng xếp hạng (tmdt_demo_rankings()) để hai nơi luôn khớp nhau và cùng con số chính:
-	 * Partner, Coach theo kim cương nhận được; Editor theo lượt kết nối (Editor không nhận kim cương trên web).
+	 * Player, Coach theo kim cương nhận được; Editor theo lượt kết nối (Editor không nhận kim cương trên web).
 	 *
 	 * @return array partner|coach|editor => [ [ provider, metric ] ]
 	 */
@@ -760,10 +760,10 @@ if ( ! function_exists( 'tmdt_home_lists' ) ) {
 	/**
 	 * Danh sách Provider cho các khối trang chủ, tính một lần cho cả trang để mỗi người chỉ xuất hiện
 	 * một lần (trừ bảng xếp hạng), dù các khối được sắp xếp thế nào:
-	 * - featured: 4 người điểm cao nhất của mỗi bộ lọc (Tất cả / Partner / Coach / Editor), mỗi thẻ ghi thuộc bộ lọc nào;
+	 * - featured: 4 người điểm cao nhất của mỗi bộ lọc (Tất cả / Player / Coach / Editor), mỗi thẻ ghi thuộc bộ lọc nào;
 	 * - editors: 5 Editor được thuê nhiều chưa có ở "Nổi bật";
 	 * - online: người đang online chưa có ở hai khối trên;
-	 * - spots: thẻ xoay vòng ở banner (một Partner, một Coach, một Editor đang online, có ảnh, điểm cao nhất);
+	 * - spots: thẻ xoay vòng ở banner (một Player, một Coach, một Editor đang online, có ảnh, điểm cao nhất);
 	 * - filters: danh sách theo bộ lọc (ảnh nhỏ ở 3 ô dịch vụ).
 	 *
 	 * @return array
@@ -838,7 +838,7 @@ if ( ! function_exists( 'tmdt_rent_hero_defaults' ) ) {
 	 * Lấy từ giá trị cũ của Tùy biến (tmdt_option), dùng khi khối chưa đặt chữ riêng.
 	 *
 	 * @param string $type partner | coach | editor.
-	 * @return array kicker, title, lead, steps ([ [ 'title', 'text' ] ]; Partner không có bước).
+	 * @return array kicker, title, lead, steps ([ [ 'title', 'text' ] ]; Player không có bước).
 	 */
 	function tmdt_rent_hero_defaults( $type ) {
 		$type  = in_array( $type, array( 'partner', 'coach', 'editor' ), true ) ? $type : 'partner';
@@ -898,10 +898,10 @@ if ( ! function_exists( 'tmdt_rent_steps' ) ) {
 
 		$cache[ $type ] = array();
 		foreach ( $steps as $step ) {
-			$step             = (array) $step;
+			$step             = tmdt_block_item( $step, array( 'title' => '', 'text' => '' ) );
 			$cache[ $type ][] = array(
-				'title' => isset( $step['title'] ) ? (string) $step['title'] : '',
-				'text'  => isset( $step['text'] ) ? (string) $step['text'] : '',
+				'title' => (string) $step['title'],
+				'text'  => (string) $step['text'],
 			);
 		}
 		return $cache[ $type ];

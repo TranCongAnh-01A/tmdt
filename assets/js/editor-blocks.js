@@ -213,16 +213,17 @@
 			if (!t.isContentEditable) { return; }
 			var before = t.getAttribute('data-tmdt-before') || '';
 			var text = t.textContent.replace(/\s+/g, ' ').trim();
+			var html = t.tmdtBeforeHtml;
 			t.removeAttribute('contenteditable');
 			t.removeAttribute('data-tmdt-before');
-			if (!save) {
-				t.textContent = before;
+			delete t.tmdtBeforeHtml;
+			// Esc hoặc chữ không đổi: trả lại HTML cũ do máy chủ vẽ (giữ icon nằm trong chữ, vd nút có mũi tên).
+			if (!save || text === before) {
+				if ('string' === typeof html) { t.innerHTML = html; }
 				return;
 			}
-			if (text !== before) {
-				var patch = patchFor(props.attributes, t.getAttribute('data-tmdt-edit'), text);
-				if (patch) { props.setAttributes(patch); }
-			}
+			var patch = patchFor(props.attributes, t.getAttribute('data-tmdt-edit'), text);
+			if (patch) { props.setAttributes(patch); }
 		};
 
 		return {
@@ -232,6 +233,7 @@
 				var t = target(e);
 				if (!t || t.isContentEditable) { return; }
 				t.setAttribute('data-tmdt-before', t.textContent.replace(/\s+/g, ' ').trim());
+				t.tmdtBeforeHtml = t.innerHTML;
 				t.contentEditable = 'plaintext-only';
 				if ('plaintext-only' !== t.contentEditable) { t.contentEditable = 'true'; }
 				t.focus();

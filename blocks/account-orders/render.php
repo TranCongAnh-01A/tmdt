@@ -2,7 +2,7 @@
 /**
  * Khối "Tài khoản: Lịch sử đặt đơn" (tmdt/account-orders). HTML giữ như template-orders.php cũ.
  * Đơn của người thuê theo trạng thái, lọc theo dịch vụ (minh họa, tmdt_demo_account_orders()).
- * Partner/Coach: thuê theo giờ (số giờ × giá/giờ). Editor: phí kết nối, phiên chat 1 giờ (spec mục 4.4, 8.3).
+ * Player/Coach: thuê theo giờ (số giờ × giá/giờ). Editor: phí kết nối, phiên chat 1 giờ (spec mục 4.4, 8.3).
  *
  * @package woodmart-child
  *

@@ -18,7 +18,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 		$fields = array();
 
 		$services = array(
-			'partner' => array( 'Partner', 'Chơi cùng bạn', 'Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Partner' ),
+			'partner' => array( 'Player', 'Chơi cùng bạn', 'Chơi vui, giải trí hoặc trò chuyện khi chơi. Hẹn giờ qua chat rồi mới thanh toán.', 'Thuê Player' ),
 			'coach'   => array( 'Coach', 'Dạy và chơi cùng bạn luyện', 'Rank được thẩm định. Coach xem lại trận chỉ lỗi, hoặc chơi cùng bạn kiểu tryhard để luyện, không chơi hộ.', 'Đặt lịch Coach' ),
 			'editor'  => array( 'Editor', 'Dựng clip cho bạn', 'Trả phí kết nối cố định để mở chat 1 giờ với Editor, phí dựng hai bên tự thỏa thuận.', 'Xem Editor' ),
 		);
@@ -53,7 +53,7 @@ if ( ! function_exists( 'tmdt_home_fields' ) ) {
 
 		$fields['tmdt_cta_title']  = array( 'Dải kêu gọi Provider: tiêu đề', 'text', 'Kiếm kim cương từ điều bạn giỏi' );
 		$fields['tmdt_cta_text']   = array( 'Dải kêu gọi Provider: mô tả', 'textarea', 'Đăng ký làm Provider, được duyệt rồi mở hồ sơ cho thuê ngay trên nền tảng.' );
-		$fields['tmdt_earn1_text'] = array( 'Dải kêu gọi: dòng về Partner', 'text', 'Chơi cùng, giao lưu và kiếm kim cương theo giờ.' );
+		$fields['tmdt_earn1_text'] = array( 'Dải kêu gọi: dòng về Player', 'text', 'Chơi cùng, giao lưu và kiếm kim cương theo giờ.' );
 		$fields['tmdt_earn2_text'] = array( 'Dải kêu gọi: dòng về Coach', 'text', 'Dạy game: xem lại trận hoặc chơi cùng luyện tryhard, thu nhập theo từng buổi.' );
 		$fields['tmdt_earn3_text'] = array( 'Dải kêu gọi: dòng về Editor', 'text', 'Dựng highlight, nhận khách và tự thỏa thuận giá dựng.' );
 
@@ -90,7 +90,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 				'tmdt_coach_step1_title' => 'Xem lại trận, chỉ lỗi',
 				'tmdt_coach_step1_text'  => 'Coach xem lại hoặc theo dõi trận của bạn, chỉ rõ chỗ sai về vị trí, nhịp độ và cách ra quyết định.',
 				'tmdt_coach_step2_title' => 'Chơi cùng, luyện tryhard',
-				'tmdt_coach_step2_text'  => 'Coach vào trận chơi cùng bạn, nghiêm túc và vừa chơi vừa chỉ. Không chơi vui như Partner, không chơi hộ.',
+				'tmdt_coach_step2_text'  => 'Coach vào trận chơi cùng bạn, nghiêm túc và vừa chơi vừa chỉ. Không chơi vui như Player, không chơi hộ.',
 				'tmdt_coach_step3_title' => 'Bài tập và tư duy',
 				'tmdt_coach_step3_text'  => 'Giao bài luyện riêng và cách nghĩ để bạn tự áp dụng.',
 				'tmdt_editor_kicker'   => 'Montage · Cinematic · Meme',
@@ -112,7 +112,7 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 			// Tỷ giá quy đổi kim cương → VNĐ khi Provider rút (thấp hơn tỷ giá nạp; spec mục 13: chưa chốt).
 			'tmdt_payout_rate' => 230,
 			// Chân trang: đoạn giới thiệu ngắn dưới logo.
-			'tmdt_footer_text' => 'Nền tảng thuê Partner chơi cùng, Coach dạy và chơi cùng để luyện, Editor dựng highlight. Thanh toán bằng kim cương, nhắn tin trước khi thuê.',
+			'tmdt_footer_text' => 'Nền tảng thuê Player chơi cùng, Coach dạy và chơi cùng để luyện, Editor dựng highlight. Thanh toán bằng kim cương, nhắn tin trước khi thuê.',
 			// Chân trang: dòng bản quyền (sau "© năm Tên thương hiệu.").
 			'tmdt_footer_note' => 'Mọi quyền được bảo lưu. Nhãn hiệu và hình ảnh game thuộc quyền sở hữu của các nhà phát hành tương ứng.',
 			// Mạng xã hội ở chân trang: để trống thì không hiện.
@@ -163,7 +163,7 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_connect_fee' => array( __( 'Phí kết nối Editor (kim cương/lần)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_packages'    => array( __( 'Bảng mệnh giá nạp (mỗi dòng: VNĐ | kim cương | bonus)', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_fee_partner' => array( __( 'Phí đăng ký Partner (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
+			'tmdt_fee_partner' => array( __( 'Phí đăng ký Player (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_fee_coach'   => array( __( 'Phí đăng ký Coach (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_fee_editor'  => array( __( 'Phí đăng ký Editor (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_payout_rate' => array( __( 'Tỷ giá rút: 1 kim cương = ? VNĐ', 'woodmart-child' ), 'number', 'absint' ),

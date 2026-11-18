@@ -42,8 +42,8 @@ $tmdt_class  = 'tmdt-phero' . ( 'partner' === $tmdt_type ? '' : ' tmdt-phero--' 
 		<ol class="tmdt-phero__steps">
 			<?php foreach ( $tmdt_steps as $tmdt_i => $tmdt_step ) : ?>
 				<?php
-				$tmdt_step = wp_parse_args(
-					(array) $tmdt_step,
+				$tmdt_step = tmdt_block_item(
+					$tmdt_step,
 					array(
 						'title' => '',
 						'text'  => '',

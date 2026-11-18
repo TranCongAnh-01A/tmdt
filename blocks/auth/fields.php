@@ -43,7 +43,7 @@ return array(
 				'key'   => 'type',
 				'label' => __( 'Dịch vụ', 'woodmart-child' ),
 				'type'  => 'select',
-				'options' => array( array( 'value' => 'partner', 'label' => __( 'Partner', 'woodmart-child' ) ), array( 'value' => 'coach', 'label' => __( 'Coach', 'woodmart-child' ) ), array( 'value' => 'editor', 'label' => __( 'Editor', 'woodmart-child' ) ) ),
+				'options' => array( array( 'value' => 'partner', 'label' => __( 'Player', 'woodmart-child' ) ), array( 'value' => 'coach', 'label' => __( 'Coach', 'woodmart-child' ) ), array( 'value' => 'editor', 'label' => __( 'Editor', 'woodmart-child' ) ) ),
 				'default' => 'partner',
 			),
 			array(

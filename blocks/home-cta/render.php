@@ -25,8 +25,8 @@ $tmdt_btn = tmdt_block_text( $attributes, 'btn' );
 		<ul class="tmdt-cta__ways">
 			<?php foreach ( $tmdt_items as $tmdt_i => $tmdt_w ) : ?>
 				<?php
-				$tmdt_w    = wp_parse_args(
-					(array) $tmdt_w,
+				$tmdt_w    = tmdt_block_item(
+					$tmdt_w,
 					array(
 						'icon'  => '',
 						'title' => '',

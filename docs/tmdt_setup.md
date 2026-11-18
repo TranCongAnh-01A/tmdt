@@ -29,11 +29,12 @@ C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-
 |---|---|---|
 | 1 | `seed-demo.php` | Dịch vụ, game, trang, menu, trang chủ tĩnh |
 | 2 | `seed-zzz.php` | Ảnh nhân vật làm Provider mẫu + icon game (cần thư mục ảnh gốc ghi trong đầu file) |
-| 3 | `seed-partner-styles.php` | Gán phong cách cho Partner mẫu |
+| 3 | `seed-partner-styles.php` | Gán phong cách cho Player mẫu |
 | 4 | `rename-editor-service.php` | Đổi tên "Highlight" → "Dịch vụ Editor", slug `/dich-vu-editor/` |
 | 5 | `seed-content-pages.php` | Viết lại nội dung 4 trang chữ (Điều khoản, Chính sách, Hỗ trợ, Quy tắc) |
 | 6 | `seed-proof-works.php "<thư mục>"` | Ảnh minh chứng rank (hồ sơ Coach) + 2 video, 3 ảnh sản phẩm (hồ sơ Editor). Cần thư mục có `hinh1..3.png`, `video1..2.mp4` (mặc định ghi trong đầu file) |
 | 7 | `seed-page-blocks.php` | Ghi khối GGStudio vào nội dung các Trang (bố cục ở `tmdt_block_layouts()` trong `inc/blocks.php`). Chỉ ghi Trang chưa có khối GGStudio; thêm `--force` để dựng lại bố cục mặc định, thêm tên bố cục (vd `ranking`) để chỉ ghi một Trang. Bản cũ nằm trong Bản sửa đổi của Trang |
+| 8 | `rename-partner-player.php` | Đổi chữ "Partner" → "Player" trong database (Dịch vụ, Trang, nội dung khối), slug `/thue-player/`; chạy lại không đổi gì thêm |
 
 ## 4. Lấy code và lưu thay đổi
 Code nằm trong repo GitHub https://github.com/TranCongAnh-01A/tmdt (chỉ thư mục `woodmart-child`, gồm cả `docs/`).

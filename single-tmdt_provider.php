@@ -1,6 +1,6 @@
 <?php
 /**
- * Hồ sơ một Provider (dùng chung Partner, Coach, Editor): dải đầu theo màu dịch vụ,
+ * Hồ sơ một Provider (dùng chung Player, Coach, Editor): dải đầu theo màu dịch vụ,
  * cột trái (ảnh + khung đặt đơn, dính khi cuộn), cột phải (giới thiệu, minh chứng, đánh giá).
  * Mỗi hành động chỉ có một chỗ chính: Trò chuyện ở dải đầu (không có với Editor), Đặt đơn / Đặt lịch / Kết nối
  * mở popup thanh toán (template-parts/checkout.php).
@@ -147,7 +147,7 @@ while ( have_posts() ) :
 								<?php endforeach; ?>
 							</div>
 						<?php endif; ?>
-						<?php // Chỉ Coach chọn game (thuê theo game). Partner thuê tự do, game hai bên tự thỏa thuận qua chat. ?>
+						<?php // Chỉ Coach chọn game (thuê theo game). Player thuê tự do, game hai bên tự thỏa thuận qua chat. ?>
 						<?php if ( $tmdt_coach ) : ?>
 						<h2 class="tmdt-panel__title"><?php esc_html_e( 'Chọn game', 'woodmart-child' ); ?></h2>
 						<div class="tmdt-gamepick" role="radiogroup" aria-label="<?php esc_attr_e( 'Chọn game', 'woodmart-child' ); ?>">
@@ -213,7 +213,7 @@ while ( have_posts() ) :
 					</dl>
 				</section>
 
-				<?php // Partner không có mục ảnh: chỉ Editor (sản phẩm đã làm) và Coach (minh chứng rank). ?>
+				<?php // Player không có mục ảnh: chỉ Editor (sản phẩm đã làm) và Coach (minh chứng rank). ?>
 				<?php if ( $tmdt_editor || $tmdt_coach ) : ?>
 				<section class="tmdt-panel">
 					<?php if ( $tmdt_editor ) : ?>

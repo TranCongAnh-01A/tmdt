@@ -1226,7 +1226,7 @@ a.tmdt-chip:hover,
 	background: var(--tmdt-heading);
 }
 
-/* Nhãn trên ảnh thẻ: Partner VIP (cam), Coach (xanh), Editor (tím), nhãn tối (rank). */
+/* Nhãn trên ảnh thẻ: Player VIP (cam), Coach (xanh), Editor (tím), nhãn tối (rank). */
 .tmdt-badge {
 	display: inline-flex;
 	align-items: center;
@@ -1445,7 +1445,7 @@ a.tmdt-chip:hover,
 	top: 8px;
 	padding: 1px 6px;
 	border-radius: 5px;
-	background: var(--tmdt-primary); /* Partner; Coach và Editor đổi màu bên dưới, khớp màu dịch vụ ở mọi trang */
+	background: var(--tmdt-primary); /* Player; Coach và Editor đổi màu bên dưới, khớp màu dịch vụ ở mọi trang */
 	color: var(--tmdt-surface);
 	font-size: 10px;
 	font-weight: 700;
@@ -2694,7 +2694,7 @@ a.tmdt-chip:hover,
 	filter: brightness(1.1);
 }
 
-/* Trang chủ tổng hợp 3 dịch vụ: mỗi dịch vụ một màu nhấn (Partner = màu chính, Coach = xanh lơ, Editor = tím). */
+/* Trang chủ tổng hợp 3 dịch vụ: mỗi dịch vụ một màu nhấn (Player = màu chính, Coach = xanh lơ, Editor = tím). */
 .tmdt-services {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2702,7 +2702,7 @@ a.tmdt-chip:hover,
 	margin-top: 24px;
 }
 
-/* Mỗi dịch vụ một dải màu: Partner = màu chính, Coach = xanh lơ, Editor = tím. */
+/* Mỗi dịch vụ một dải màu: Player = màu chính, Coach = xanh lơ, Editor = tím. */
 .tmdt-service {
 	--svc: var(--tmdt-primary);
 	--svc-dark: var(--tmdt-p-700);
@@ -3306,7 +3306,7 @@ a.tmdt-chip:hover,
 	margin-bottom: 14px;
 }
 
-/* Trang Thuê Partner: dải đầu trang + ô phong cách, thẻ hiện phong cách, nút Xem thêm */
+/* Trang Thuê Player: dải đầu trang + ô phong cách, thẻ hiện phong cách, nút Xem thêm */
 .tmdt-phero {
 	margin-bottom: 20px;
 	padding: 28px 32px;
@@ -4066,7 +4066,7 @@ a.tmdt-chip:hover,
 	white-space: pre-line;
 }
 
-/* Dải đầu và nút chính theo màu dịch vụ: Partner = màu chính, Coach = xanh lơ, Editor = tím. */
+/* Dải đầu và nút chính theo màu dịch vụ: Player = màu chính, Coach = xanh lơ, Editor = tím. */
 .tmdt-profile--coach {
 	--tmdt-primary: var(--tmdt-coach);
 	--tmdt-primary-dark: var(--tmdt-coach-dark);

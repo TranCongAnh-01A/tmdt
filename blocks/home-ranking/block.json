@@ -5,7 +5,7 @@
 	"title": "Trang chủ: Bảng xếp hạng tháng",
 	"category": "tmdt",
 	"icon": "awards",
-	"description": "Top 3 tháng này của Partner, Coach (theo kim cương) và Editor (theo lượt kết nối), link tới Bảng xếp hạng đầy đủ.",
+	"description": "Top 3 tháng này của Player, Coach (theo kim cương) và Editor (theo lượt kết nối), link tới Bảng xếp hạng đầy đủ.",
 	"keywords": [
 		"xếp hạng",
 		"top",
@@ -20,7 +20,7 @@
 		},
 		"sub": {
 			"type": "string",
-			"default": "Top 3 tháng này: Partner, Coach theo kim cương nhận được; Editor theo lượt kết nối"
+			"default": "Top 3 tháng này: Player, Coach theo kim cương nhận được; Editor theo lượt kết nối"
 		},
 		"more": {
 			"type": "string",

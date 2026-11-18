@@ -49,7 +49,7 @@
 		});
 	});
 
-	/* Khối "Nổi bật" trang chủ: lọc Tất cả / Coach / Partner, hiện tối đa 4 thẻ. */
+	/* Khối "Nổi bật" trang chủ: lọc Tất cả / Coach / Player, hiện tối đa 4 thẻ. */
 	$$('[data-feature]').forEach(function (box) {
 		var buttons = $$('[data-feature-filter]', box);
 		var cards = $$('[data-groups]', box);
@@ -73,7 +73,7 @@
 		box.classList.add('is-ready');
 	});
 
-	/* Thẻ bên phải banner: xoay vòng Partner / Coach / Editor, dừng khi rê chuột hoặc khi người dùng chọn giảm chuyển động. */
+	/* Thẻ bên phải banner: xoay vòng Player / Coach / Editor, dừng khi rê chuột hoặc khi người dùng chọn giảm chuyển động. */
 	$$('[data-rotator]').forEach(function (box) {
 		var items = $$('[data-rotator-item]', box);
 		if (items.length < 2) { return; }

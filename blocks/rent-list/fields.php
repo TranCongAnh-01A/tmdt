@@ -11,7 +11,7 @@ return array(
 	array(
 		'key'     => 'type',
 		'label'   => __( 'Dịch vụ', 'woodmart-child' ),
-		'help'    => __( 'Partner: lưới thẻ dọc; Coach: thẻ ngang; Editor: thẻ portfolio kèm ô phong cách.', 'woodmart-child' ),
+		'help'    => __( 'Player: lưới thẻ dọc; Coach: thẻ ngang; Editor: thẻ portfolio kèm ô phong cách.', 'woodmart-child' ),
 		'type'    => 'select',
 		'options' => array(
 			array( 'value' => 'partner', 'label' => tmdt_service_label( 'partner' ) ),
@@ -26,7 +26,7 @@ return array(
 	),
 	array(
 		'key'   => 'showSort',
-		'label' => __( 'Hiện thanh sắp xếp (Partner, Coach)', 'woodmart-child' ),
+		'label' => __( 'Hiện thanh sắp xếp (Player, Coach)', 'woodmart-child' ),
 		'type'  => 'toggle',
 	),
 	array(
@@ -36,7 +36,7 @@ return array(
 	),
 	array(
 		'key'   => 'perPage',
-		'label' => __( 'Partner: số thẻ mỗi lần bấm "Xem thêm"', 'woodmart-child' ),
+		'label' => __( 'Player: số thẻ mỗi lần bấm "Xem thêm"', 'woodmart-child' ),
 		'type'  => 'number',
 		'min'   => 4,
 		'max'   => 48,

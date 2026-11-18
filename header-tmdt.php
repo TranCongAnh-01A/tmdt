@@ -19,7 +19,7 @@ $tmdt_user    = tmdt_demo_user();
 // Trang Đăng nhập / Đăng ký: hiện header của khách (chưa đăng nhập), không hiện số dư, avatar, chat.
 $tmdt_guest = is_page_template( array( 'page-templates/template-login.php', 'page-templates/template-register.php' ) );
 
-// Hồ sơ Provider: sáng mục menu của dịch vụ tương ứng (Thuê Partner / Thuê Coach / Dịch vụ Editor).
+// Hồ sơ Provider: sáng mục menu của dịch vụ tương ứng (Thuê Player / Thuê Coach / Dịch vụ Editor).
 if ( is_singular( 'tmdt_provider' ) ) {
 	$tmdt_svc_terms = wp_get_object_terms( get_the_ID(), 'tmdt_service', array( 'fields' => 'slugs' ) );
 	$tmdt_svc_page  = array(
@@ -70,7 +70,7 @@ if ( is_singular( 'tmdt_provider' ) ) {
 		<form class="tmdt-search" role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
 			<label class="screen-reader-text" for="tmdt-search-q"><?php esc_html_e( 'Tìm Provider', 'woodmart-child' ); ?></label>
 			<?php echo tmdt_icon( 'search', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<input id="tmdt-search-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm Partner, Coach, Editor…', 'woodmart-child' ); ?>">
+			<input id="tmdt-search-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Tìm Player, Coach, Editor…', 'woodmart-child' ); ?>">
 		</form>
 
 		<?php if ( $tmdt_guest ) : ?>

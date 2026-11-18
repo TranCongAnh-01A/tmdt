@@ -1,8 +1,8 @@
 <?php
 /**
- * Template Name: GGStudio: Thuê Partner
+ * Template Name: GGStudio: Thuê Player
  *
- * Danh sách Provider dịch vụ partner. Bố cục chung ở template-parts/list-page.php.
+ * Danh sách Provider dịch vụ Player. Bố cục chung ở template-parts/list-page.php.
  *
  * @package woodmart-child
  */

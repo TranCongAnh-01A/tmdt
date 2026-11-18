@@ -1,6 +1,6 @@
 <?php
 /**
- * Trang chủ: nơi tổng hợp 3 dịch vụ (Partner, Coach, Editor).
+ * Trang chủ: nơi tổng hợp 3 dịch vụ (Player, Coach, Editor).
  *
  * Khung: cột game bên trái (template-parts/game-sidebar.php) + cột chính. Cột chính là nội dung của Trang "Trang chủ"
  * (Trang → Trang chủ → Sửa): các khối GGStudio "Trang chủ: ..." trong blocks/home-*, sắp xếp, thêm/bớt, sửa chữ được.

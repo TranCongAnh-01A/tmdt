@@ -40,6 +40,8 @@
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
 | `log/log_20261116.md` | 2026-11-16 | Lập lộ trình theo trang; nạp ảnh nhân vật, icon game; đổi tên GGStudio; làm lại header, footer, thẻ, trang chủ theo mẫu người dùng | [./log/log_20261116.md](./log/log_20261116.md) |
 | `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17); rà nhất quán toàn site, popup thanh toán, Partner thuê tự do, chỉnh xếp hạng/chat/hồ sơ Editor; kiểm tra toàn bộ giao diện; khối Gutenberg phase 0–4 | [./log/log_20261117.md](./log/log_20261117.md) |
+| `log/log_20261118.md` | 2026-11-18 | Khối Gutenberg phase 5: review bảo mật 28 khối, helper, template-part, sửa tại chỗ; sửa 3 lỗi nhỏ, HTML ngoài web không đổi | [./log/log_20261118.md](./log/log_20261118.md) |
+| `log/log_20261119.md` | 2026-11-19 | Đổi tên dịch vụ Partner thành Player trên code và database, chuyển hướng 301 `/thue-partner/` | [./log/log_20261119.md](./log/log_20261119.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan
 `docs/` nằm trong repo git, tại `wp-content/themes/woodmart-child/docs/`. Các file `TEMPLATE_*` là mẫu trống để tạo tài liệu mới, giữ nguyên, không điền.
