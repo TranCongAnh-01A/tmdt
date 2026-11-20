@@ -17,7 +17,7 @@ const TMDT_AUTH_MAX_FAILS = 5;
 const TMDT_AUTH_WINDOW    = 15 * MINUTE_IN_SECONDS;
 
 if ( ! defined( 'TMDT_REGISTER_LIMIT' ) ) {
-	define( 'TMDT_REGISTER_LIMIT', 5 ); // Số tài khoản tối đa mỗi IP trong 1 giờ.
+	define( 'TMDT_REGISTER_LIMIT', 0 ); // Số tài khoản tối đa mỗi IP trong 1 giờ; 0 = không giới hạn (đồ án demo, người dùng chọn 20/11/2026).
 }
 
 if ( ! function_exists( 'tmdt_current_url' ) ) {
@@ -418,7 +418,7 @@ if ( ! function_exists( 'tmdt_handle_register' ) ) {
 		$ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		$reg_key  = 'tmdt_reg_' . md5( $ip );
 		$reg_seen = (int) get_transient( $reg_key );
-		if ( $reg_seen >= TMDT_REGISTER_LIMIT ) {
+		if ( TMDT_REGISTER_LIMIT > 0 && $reg_seen >= TMDT_REGISTER_LIMIT ) {
 			tmdt_auth_back( 'register', array( 'form' => __( 'Bạn đã tạo quá nhiều tài khoản. Hãy thử lại sau 1 giờ.', 'woodmart-child' ) ), array(), $redirect );
 		}
 		$nick     = isset( $_POST['nick'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['nick'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
