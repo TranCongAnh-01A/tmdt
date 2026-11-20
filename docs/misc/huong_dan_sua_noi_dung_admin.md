@@ -18,9 +18,9 @@
 | Menu trên header, 2 cột menu chân trang, menu Tài khoản (cột trái khu tài khoản + menu avatar) | **Giao diện → Menu** | 4 vị trí "GGStudio: …" |
 | Logo | **Giao diện → Tùy biến → Nhận diện site → Logo** | Chưa chọn logo thì header hiện chữ cái đầu của tên |
 | Tên thương hiệu, phí kết nối Editor, bảng gói nạp, phí đăng ký Provider, tỷ giá rút, hộp khuyến mãi ở cột game, chân trang, link mạng xã hội | **Giao diện → Tùy biến → GGStudio** | Thiết lập dùng chung toàn site (16 ô). Tên thương hiệu đổi ở đây thì mọi chỗ ghi `{thuong_hieu}` trong khối đổi theo |
-| Partner, Coach, Editor (tên, ảnh, mô tả, giá, rank, vị trí, phong cách, online, thẩm định…) | **Provider** (menu bên trái) → từng người | Khung "Thông tin Provider" dưới trình soạn thảo. Hồ sơ Provider ngoài web vẽ từ dữ liệu này |
+| Player, Coach, Editor (tên, ảnh, mô tả, giá, rank, vị trí, phong cách, online, thẩm định…) | **Provider** (menu bên trái) → từng người | Khung "Thông tin Provider" dưới trình soạn thảo. Hồ sơ Provider ngoài web vẽ từ dữ liệu này |
 | Danh sách game, nhóm Game PC / Game Mobile, icon game | **Provider → Game** | Ô "Mô tả" của game là tên viết tắt |
-| 3 dịch vụ (Partner, Coach, Editor) | **Provider → Dịch vụ** | Đường dẫn tĩnh phải giữ `partner`, `coach`, `editor` |
+| 3 dịch vụ (Player, Coach, Editor) | **Provider → Dịch vụ** | Đường dẫn tĩnh phải giữ `partner`, `coach`, `editor` |
 | Ảnh, video (ảnh Provider, minh chứng rank, sản phẩm Editor) | **Thư viện** | |
 | Trang nào là trang chủ | **Cài đặt → Đọc** | Trang chủ tĩnh = "Trang chủ" |
 
@@ -48,7 +48,7 @@ Lưu ý:
 | Trang (admin) | Đường dẫn | Các khối (theo thứ tự) | Sửa được gì nổi bật |
 |---|---|---|---|
 | Trang chủ | `/` | Banner · 3 ô dịch vụ · Đang online · Nổi bật · Dịch vụ Editor · Cách hoạt động · Bảng xếp hạng tháng · Vì sao an toàn · Kêu gọi làm Provider | Chữ banner, 2 nút, nhãn số liệu; tên/mô tả/nút 3 ô dịch vụ; các bước; các ý an toàn; các cách kiếm kim cương. Mỗi Provider chỉ hiện một lần dù đổi thứ tự khối |
-| Thuê Partner, Thuê Coach, Dịch vụ Editor | `/thue-partner/`, `/thue-coach/`, `/dich-vu-editor/` | Trang thuê: Dải đầu trang · Trang thuê: Danh sách Provider | Dòng nhỏ, tiêu đề, mô tả, **các bước** (Coach, Editor), dòng phí kết nối; thanh sắp xếp, ô phong cách, số thẻ mỗi lần "Xem thêm". **Các bước Coach/Editor dùng chung với hồ sơ Provider và popup thanh toán**: 2 bước đầu của Coach là 2 hình thức khi Đặt lịch |
+| Thuê Player, Thuê Coach, Dịch vụ Editor | `/thue-player/`, `/thue-coach/`, `/dich-vu-editor/` | Trang thuê: Dải đầu trang · Trang thuê: Danh sách Provider | Dòng nhỏ, tiêu đề, mô tả, **các bước** (Coach, Editor), dòng phí kết nối; thanh sắp xếp, ô phong cách, số thẻ mỗi lần "Xem thêm". **Các bước Coach/Editor dùng chung với hồ sơ Provider và popup thanh toán**: 2 bước đầu của Coach là 2 hình thức khi Đặt lịch |
 | Bảng xếp hạng | `/bang-xep-hang/` | Bảng xếp hạng | Tiêu đề, dòng ghi chú, bảng và khoảng thời gian mở sẵn |
 | Tin nhắn | `/tin-nhan/` | Tin nhắn: Hộp trò chuyện | Tiêu đề |
 | Đăng nhập, Đăng ký | `/dang-nhap/`, `/dang-ky/` | Đăng nhập / Đăng ký | Chế độ, tiêu đề, cột giới thiệu (3 dịch vụ, ví), chữ nút, dòng an toàn |
@@ -73,6 +73,9 @@ Lưu ý:
 
 Dòng "This theme requires the following plugin: Elementor" ở đầu admin là thông báo của theme cha Woodmart (các trang demo của Woodmart dùng Elementor). GGStudio không dùng Elementor; có thể bấm "Dismiss this notice". Các mục Layouts, HTML Blocks, Slides, Sidebars, Projects trong menu admin cũng là của Woodmart, GGStudio không dùng.
 
+### Người dùng
+Người đăng ký trên web nằm trong **wp-admin → Người dùng** (vai trò Subscriber, không vào được wp-admin). Sửa tên, email, đổi mật khẩu ở đó. Số dư, ID, ngày sinh là trường tùy chỉnh `tmdt_balance`, `tmdt_member_id`, `tmdt_birthday` (chưa có ô sửa trong admin). Tài khoản demo tạo bằng `tools/seed-demo-user.php "<mật khẩu>"`.
+
 ## 7. Cho người đọc code
 - Mỗi khối một thư mục `blocks/<tên>/`: `block.json` (tên, nhóm, thuộc tính và chữ mặc định, theo chuẩn WordPress), `render.php` (HTML, dùng chung cho ngoài web và bản xem trước), `fields.php` (các ô ở cột phải).
 - Mọi khối là **khối động** (dynamic block): nội dung Trang chỉ lưu thuộc tính, ví dụ `<!-- wp:tmdt/ranking {"board":"coach"} /-->`; HTML do PHP vẽ, nên trình soạn thảo và ngoài web giống hệt nhau.
@@ -82,4 +85,4 @@ Dòng "This theme requires the following plugin: Elementor" ở đầu admin là
 - Chi tiết thiết kế: [phân tích và tiến độ](../plan/dua_giao_dien_vao_admin_analysis_20261117.md), [quyết định thiết kế](./quyet_dinh_thiet_ke.md).
 
 ## 8. Đoạn tóm tắt để báo cáo
-> Website GGStudio dùng WordPress với theme Woodmart và child theme tự viết. Toàn bộ nội dung quản lý trong trang quản trị: loại nội dung **Provider** (Partner/Coach/Editor) kèm phân loại Dịch vụ và Game, 4 menu, Thư viện ảnh/video, 16 thiết lập chung trong Tùy biến, và **20 Trang**. Mỗi Trang được dựng bằng **khối Gutenberg**: child theme đăng ký 28 khối GGStudio (khối động, HTML vẽ bằng PHP, dùng lại code giao diện), nên mở Trang trong admin là thấy bản xem trước giống ngoài web, sửa chữ ngay trên bản xem trước hoặc ở cột phải, sắp xếp, thêm, bớt khối, chèn lại bố cục mặc định bằng mẫu khối. Không cài page builder hay plugin nào thêm; plugin duy nhất sẽ gắn là cổng thanh toán cho trang Nạp kim cương.
+> Website GGStudio dùng WordPress với theme Woodmart và child theme tự viết. Toàn bộ nội dung quản lý trong trang quản trị: loại nội dung **Provider** (Player/Coach/Editor) kèm phân loại Dịch vụ và Game, 4 menu, Thư viện ảnh/video, 16 thiết lập chung trong Tùy biến, và **20 Trang**. Mỗi Trang được dựng bằng **khối Gutenberg**: child theme đăng ký 28 khối GGStudio (khối động, HTML vẽ bằng PHP, dùng lại code giao diện), nên mở Trang trong admin là thấy bản xem trước giống ngoài web, sửa chữ ngay trên bản xem trước hoặc ở cột phải, sắp xếp, thêm, bớt khối, chèn lại bố cục mặc định bằng mẫu khối. Không cài page builder hay plugin nào thêm; plugin duy nhất sẽ gắn là cổng thanh toán cho trang Nạp kim cương.

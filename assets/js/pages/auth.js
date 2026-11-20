@@ -2,8 +2,7 @@
  * Đăng nhập / Đăng ký (GIAO DIỆN MINH HỌA).
  * - Nút hiện/ẩn mật khẩu.
  * - Kiểm tra ô ngay trên trình duyệt, báo lỗi dưới từng ô, đưa con trỏ về ô lỗi đầu tiên.
- * Không gửi dữ liệu đi đâu: form hợp lệ thì để main.js (data-demo-form) hiện dòng "bản minh họa".
- * Bản thật phải kiểm tra lại mọi thứ (tuổi, mật khẩu...) ở máy chủ.
+ * Chỉ chặn gửi khi có ô sai; form hợp lệ được gửi thật tới admin-post.php. Máy chủ kiểm tra lại mọi thứ (inc/auth.php).
  */
 (function () {
 	'use strict';
@@ -44,9 +43,7 @@
 
 		var ok = true;
 		if (kind === 'nick') { ok = v.length >= 2 && v.length <= 20; }
-		if (kind === 'id') {
-			ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^(0|\+84)\d{9}$/.test(v.replace(/[\s.-]/g, ''));
-		}
+		if (kind === 'email') { ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 		if (kind === 'newpass') { ok = v.length >= 8 && /[A-Za-z]/.test(v) && /\d/.test(v); }
 		if (kind === 'age') { var a = age(v); ok = a >= 18 && a < 120; }
 
@@ -76,11 +73,8 @@
 			}
 		});
 
-		/* Bắt submit ở pha capture trên document để chạy trước listener data-demo-form của main.js. */
-		document.addEventListener('submit', function (e) {
-			if (e.target !== form) { return; }
+		form.addEventListener('submit', function (e) {
 			var first = null;
-			var note = form.querySelector('.tmdt-demo-note');
 			inputs.forEach(function (input) {
 				var msg = problem(input);
 				show(input, msg);
@@ -88,10 +82,8 @@
 			});
 			if (first) {
 				e.preventDefault();
-				e.stopImmediatePropagation();
-				if (note) { note.hidden = true; }
 				first.focus();
 			}
-		}, true);
+		});
 	});
 })();

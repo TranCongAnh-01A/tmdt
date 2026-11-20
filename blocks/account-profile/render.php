@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tmdt_user   = tmdt_demo_user();
+$tmdt_user   = tmdt_current_member();
 $tmdt_groups = tmdt_game_groups();
 $tmdt_games  = array();
 foreach ( array_slice( $tmdt_groups, 1 ) as $tmdt_group ) {

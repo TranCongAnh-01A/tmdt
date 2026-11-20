@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tmdt_user  = tmdt_demo_user();
+$tmdt_user  = tmdt_current_member();
 $tmdt_stats = tmdt_demo_provider_stats();
 $tmdt_rate  = (int) tmdt_option( 'tmdt_payout_rate' );
 

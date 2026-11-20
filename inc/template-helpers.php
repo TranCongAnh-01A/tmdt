@@ -949,7 +949,9 @@ if ( ! function_exists( 'tmdt_checkout_data' ) ) {
 
 		return array(
 			'people'  => $people,
-			'balance' => (int) tmdt_demo_user()['balance'],
+			'balance' => (int) tmdt_current_member()['balance'],
+			'guest'   => ! is_user_logged_in(),
+			'loginUrl' => tmdt_login_url(),
 			'fee'     => (int) tmdt_editor_connect_fee(),
 			'gem'     => tmdt_icon( 'gem', 14 ),
 			'urls'    => array(

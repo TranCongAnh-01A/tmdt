@@ -7,6 +7,19 @@
 	'use strict';
 
 	var data = window.tmdtCheckout;
+
+	/* Khách (chưa đăng nhập) bấm Thuê / Đặt lịch / Kết nối / chat / Theo dõi: chuyển tới trang Đăng nhập, xong quay lại trang này.
+	   Đăng ký trước các sự kiện khác (pha capture) để không mở popup hay chat. */
+	if (data && data.guest) {
+		document.addEventListener('click', function (e) {
+			var trigger = e.target.closest('[data-checkout], [data-chat-open], [data-follow]');
+			if (!trigger) { return; }
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			window.location.href = data.loginUrl;
+		}, true);
+		return;
+	}
 	var dialog = document.querySelector('[data-checkout-dialog]');
 	if (!data || !dialog || typeof dialog.showModal !== 'function') { return; }
 

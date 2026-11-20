@@ -14,10 +14,11 @@ defined( 'ABSPATH' ) || exit;
 $tmdt_nav     = tmdt_menu( 'tmdt-primary' );
 $tmdt_items   = $tmdt_nav ? $tmdt_nav['items'] : array();
 $tmdt_account = tmdt_menu_tree( 'tmdt-account' );
-$tmdt_user    = tmdt_demo_user();
+$tmdt_user    = tmdt_current_member();
 
-// Trang Đăng nhập / Đăng ký: hiện header của khách (chưa đăng nhập), không hiện số dư, avatar, chat.
-$tmdt_guest = is_page_template( array( 'page-templates/template-login.php', 'page-templates/template-register.php' ) );
+// Chưa đăng nhập: hiện nút Đăng nhập / Đăng ký, không hiện số dư, thông báo, chat, avatar.
+$tmdt_guest   = ! is_user_logged_in();
+$tmdt_on_auth = is_page_template( array( 'page-templates/template-login.php', 'page-templates/template-register.php' ) );
 
 // Hồ sơ Provider: sáng mục menu của dịch vụ tương ứng (Thuê Player / Thuê Coach / Dịch vụ Editor).
 if ( is_singular( 'tmdt_provider' ) ) {
@@ -75,8 +76,10 @@ if ( is_singular( 'tmdt_provider' ) ) {
 
 		<?php if ( $tmdt_guest ) : ?>
 		<div class="tmdt-tools">
-			<a class="tmdt-btn tmdt-btn--outline tmdt-btn--sm<?php echo is_page_template( 'page-templates/template-login.php' ) ? ' is-current' : ''; ?>" href="<?php echo esc_url( tmdt_url( 'login' ) ); ?>"><?php esc_html_e( 'Đăng nhập', 'woodmart-child' ); ?></a>
-			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( tmdt_url( 'register' ) ); ?>"><?php esc_html_e( 'Đăng ký', 'woodmart-child' ); ?></a>
+			<a class="tmdt-btn tmdt-btn--outline tmdt-btn--sm<?php echo is_page_template( 'page-templates/template-login.php' ) ? ' is-current' : ''; ?>" href="<?php echo esc_url( $tmdt_on_auth ? tmdt_url( 'login' ) : tmdt_login_url() ); ?>"><?php esc_html_e( 'Đăng nhập', 'woodmart-child' ); ?></a>
+			<?php if ( get_option( 'users_can_register' ) ) : // Admin tắt đăng ký thì ẩn nút. ?>
+				<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm" href="<?php echo esc_url( $tmdt_on_auth ? tmdt_url( 'register' ) : tmdt_login_url( '', 'register' ) ); ?>"><?php esc_html_e( 'Đăng ký', 'woodmart-child' ); ?></a>
+			<?php endif; ?>
 		</div>
 		<?php else : ?>
 		<div class="tmdt-tools">
@@ -115,7 +118,7 @@ if ( is_singular( 'tmdt_provider' ) ) {
 						<span class="tmdt-photo tmdt-photo--empty tmdt-avatar tmdt-avatar--lg" aria-hidden="true"><?php echo esc_html( $tmdt_user['initials'] ); ?></span>
 						<strong><?php echo esc_html( $tmdt_user['name'] ); ?></strong>
 						<span class="tmdt-idtag"><b>ID</b> <?php echo esc_html( $tmdt_user['id'] ); ?></span>
-						<a class="tmdt-userpanel__logout" href="<?php echo esc_url( tmdt_url( 'login' ) ); ?>"><?php esc_html_e( 'Đăng xuất', 'woodmart-child' ); ?></a>
+						<a class="tmdt-userpanel__logout" href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Đăng xuất', 'woodmart-child' ); ?></a>
 					</div>
 					<?php if ( $tmdt_account ) : ?>
 						<ul class="tmdt-userpanel__grid">

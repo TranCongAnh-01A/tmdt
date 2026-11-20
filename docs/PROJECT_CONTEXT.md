@@ -15,7 +15,7 @@
 ## 2. Tech Stack
 | Tầng | Công nghệ | Phiên bản | Ghi chú |
 |---|---|---|---|
-| Nền tảng | WordPress | 6.9 | Chạy local bằng Laragon, site `http://tmdt.test` |
+| Nền tảng | WordPress | 7.1.5 | Chạy local bằng Laragon, site `http://tmdt.test` |
 | Theme | Woodmart (cha) + **Woodmart Child** | 8.2.7 | Chỉ code trong child theme; không sửa theme cha |
 | Giao diện | PHP template, CSS (biến OKLCH), JavaScript thuần | — | Font Be Vietnam Pro (Google Fonts) |
 | Backend | PHP | 8.3.30 | Bản 8.3.36 trong Laragon chưa bật MySQL, không dùng để chạy script |

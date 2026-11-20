@@ -219,7 +219,7 @@ Doanh thu ghi nhận khi kim cương được tiêu và đổi ra tiền; kim c�
 ### 4.1 Công nghệ
 | Lớp | Công nghệ |
 |---|---|
-| Nền tảng | WordPress 6.9, chạy local bằng Laragon (PHP 8.3, MySQL) |
+| Nền tảng | WordPress 7.1, chạy local bằng Laragon (PHP 8.3, MySQL) |
 | Theme | Woodmart 8.2.7 (theme cha) + **Woodmart Child** (nhóm tự code toàn bộ giao diện) |
 | Giao diện | PHP template, HTML, CSS (màu gom trong biến `:root`), JavaScript thuần; font Be Vietnam Pro |
 | Quản trị | wp-admin: Trang (trình soạn thảo khối), Provider, Dịch vụ, Game, Menu, Tùy biến |

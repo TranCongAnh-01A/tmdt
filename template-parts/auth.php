@@ -1,10 +1,9 @@
 <?php
 /**
- * Khung đăng nhập / đăng ký — GIAO DIỆN MINH HỌA, chưa nối xác thực.
+ * Khung đăng nhập / đăng ký thật.
  *
- * Form không gửi đi đâu: các ô không có thuộc tính name (tắt JS cũng không có dữ liệu nào lên URL),
- * main.js chặn submit qua data-demo-form, auth.js chỉ kiểm tra ô ngay trên trình duyệt.
- * Kiểm tra tuổi, mật khẩu... ở đây chỉ để minh họa; bản thật phải kiểm tra lại ở máy chủ.
+ * Form gửi tới admin-post.php (action tmdt_login / tmdt_register, có nonce), xử lý trong inc/auth.php.
+ * auth.js kiểm tra ô ngay trên trình duyệt cho tiện; máy chủ kiểm tra lại toàn bộ và trả lỗi về đúng ô.
  *
  * $args: mode (login | register); chữ do khối "Đăng nhập / Đăng ký" (blocks/auth) truyền vào, thiếu thì dùng mặc định:
  *        title (trống = tên Trang), art_title, services ([ [ type, title, sub ] ]), wallet_title, wallet_text,
@@ -18,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
 $tmdt_register = 'register' === $args['mode'];
 $tmdt_pref     = $tmdt_register ? 'tmdt-reg-' : 'tmdt-login-';
 $tmdt_brand    = tmdt_brand_name();
+$tmdt_state    = tmdt_auth_state(); // lỗi máy chủ + dữ liệu cũ (không có mật khẩu).
+$tmdt_back     = isset( $_GET['redirect_to'] ) ? wp_validate_redirect( wp_unslash( $_GET['redirect_to'] ), '' ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 // Ngày sinh muộn nhất còn đủ 18 tuổi (gợi ý cho ô ngày; auth.js tính lại theo ngày của máy người dùng).
 $tmdt_max_birth = wp_date( 'Y-m-d', strtotime( '-18 years', current_time( 'timestamp' ) ) ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
@@ -63,15 +64,15 @@ if ( $tmdt_register ) {
 		'invalid'  => __( 'Biệt danh dài từ 2 đến 20 ký tự.', 'woodmart-child' ),
 	);
 }
-$tmdt_fields['id']   = array(
-	'label'    => __( 'Email hoặc số điện thoại', 'woodmart-child' ),
+$tmdt_fields[ $tmdt_register ? 'email' : 'log' ] = array(
+	'label'    => $tmdt_register ? __( 'Email', 'woodmart-child' ) : __( 'Email hoặc tên đăng nhập', 'woodmart-child' ),
 	'type'     => 'text',
-	'auto'     => 'username',
-	'check'    => 'id',
-	'required' => __( 'Nhập email hoặc số điện thoại.', 'woodmart-child' ),
-	'invalid'  => __( 'Email chưa đúng dạng (ten@gmail.com) hoặc số điện thoại chưa đủ 10 số.', 'woodmart-child' ),
+	'auto'     => $tmdt_register ? 'email' : 'username',
+	'check'    => $tmdt_register ? 'email' : 'login',
+	'required' => $tmdt_register ? __( 'Nhập email.', 'woodmart-child' ) : __( 'Nhập email hoặc tên đăng nhập.', 'woodmart-child' ),
+	'invalid'  => __( 'Email chưa đúng dạng (ten@gmail.com).', 'woodmart-child' ),
 );
-$tmdt_fields['pass'] = array(
+$tmdt_fields['pwd']  = array(
 	'label'    => __( 'Mật khẩu', 'woodmart-child' ),
 	'type'     => 'password',
 	'auto'     => $tmdt_register ? 'new-password' : 'current-password',
@@ -124,8 +125,17 @@ if ( $tmdt_register ) {
 		</p>
 	</aside>
 
-	<form class="tmdt-panel tmdt-auth__form tmdt-form" data-demo-form data-auth-form novalidate aria-labelledby="tmdt-auth-title">
+	<form class="tmdt-panel tmdt-auth__form tmdt-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post" data-auth-form novalidate aria-labelledby="tmdt-auth-title">
+		<input type="hidden" name="action" value="<?php echo $tmdt_register ? 'tmdt_register' : 'tmdt_login'; ?>">
+		<?php wp_nonce_field( $tmdt_register ? 'tmdt_register' : 'tmdt_login', 'tmdt_nonce', false ); ?>
+		<input type="hidden" name="redirect_to" value="<?php echo esc_attr( $tmdt_back ); ?>">
 		<h1 id="tmdt-auth-title"<?php echo tmdt_block_edit( 'title' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( '' !== trim( (string) $tmdt_text['title'] ) ? $tmdt_text['title'] : get_the_title() ); ?></h1>
+		<?php if ( $tmdt_register && ! get_option( 'users_can_register' ) && empty( $tmdt_state['errors']['form'] ) ) : ?>
+			<p class="tmdt-auth__error tmdt-auth__error--form" role="status"><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php esc_html_e( 'Đăng ký tài khoản mới đang tạm đóng.', 'woodmart-child' ); ?></span></p>
+		<?php endif; ?>
+		<?php if ( ! empty( $tmdt_state['errors']['form'] ) ) : ?>
+			<p class="tmdt-auth__error tmdt-auth__error--form" role="alert"><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $tmdt_state['errors']['form'] ); ?></span></p>
+		<?php endif; ?>
 		<div class="tmdt-auth__social">
 			<button class="tmdt-btn tmdt-btn--outline" type="button" data-demo-action><?php echo tmdt_icon( 'google', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Google</span></button>
 			<button class="tmdt-btn tmdt-btn--outline" type="button" data-demo-action><?php echo tmdt_icon( 'facebook', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span>Facebook</span></button>
@@ -137,28 +147,34 @@ if ( $tmdt_register ) {
 		foreach ( $tmdt_fields as $tmdt_key => $tmdt_f ) :
 			$tmdt_id   = $tmdt_pref . $tmdt_key;
 			$tmdt_desc = trim( ( empty( $tmdt_f['hint'] ) ? '' : $tmdt_id . '-hint ' ) . $tmdt_id . '-err' );
+			$tmdt_serr = isset( $tmdt_state['errors'][ $tmdt_key ] ) ? (string) $tmdt_state['errors'][ $tmdt_key ] : '';
 			?>
 			<div class="tmdt-field tmdt-auth__field">
 				<div class="tmdt-auth__label-row">
 					<label for="<?php echo esc_attr( $tmdt_id ); ?>"><?php echo esc_html( $tmdt_f['label'] ); ?></label>
-					<?php if ( 'pass' === $tmdt_f['check'] ) : ?>
-						<button class="tmdt-auth__forgot" type="button" data-demo-action><?php esc_html_e( 'Quên mật khẩu?', 'woodmart-child' ); ?></button>
+					<?php if ( ! $tmdt_register && 'pwd' === $tmdt_key ) : ?>
+						<a class="tmdt-auth__forgot" href="<?php echo esc_url( wp_lostpassword_url() ); ?>"><?php esc_html_e( 'Quên mật khẩu?', 'woodmart-child' ); ?></a>
 					<?php endif; ?>
 				</div>
 				<div class="tmdt-auth__control<?php echo 'password' === $tmdt_f['type'] ? ' tmdt-auth__control--pass' : ''; ?>">
 					<input
 						id="<?php echo esc_attr( $tmdt_id ); ?>"
+						name="<?php echo esc_attr( $tmdt_key ); ?>"
 						type="<?php echo esc_attr( $tmdt_f['type'] ); ?>"
 						autocomplete="<?php echo esc_attr( $tmdt_f['auto'] ); ?>"
 						aria-describedby="<?php echo esc_attr( $tmdt_desc ); ?>"
 						required
+						<?php echo $tmdt_serr ? 'aria-invalid="true"' : ''; ?>
+						<?php if ( 'password' !== $tmdt_f['type'] && isset( $tmdt_state['old'][ $tmdt_key ] ) ) : ?>
+							value="<?php echo esc_attr( $tmdt_state['old'][ $tmdt_key ] ); ?>"
+						<?php endif; ?>
 						data-check="<?php echo esc_attr( $tmdt_f['check'] ); ?>"
 						data-msg-required="<?php echo esc_attr( $tmdt_f['required'] ); ?>"
 						data-msg-invalid="<?php echo esc_attr( $tmdt_f['invalid'] ); ?>"
 						<?php if ( 'date' === $tmdt_f['type'] ) : ?>
 							max="<?php echo esc_attr( $tmdt_max_birth ); ?>"
 						<?php endif; ?>
-						<?php if ( 'id' === $tmdt_f['check'] ) : ?>
+						<?php if ( in_array( $tmdt_f['check'], array( 'email', 'login' ), true ) ) : ?>
 							inputmode="email" spellcheck="false" autocapitalize="none"
 						<?php endif; ?>
 					>
@@ -171,7 +187,7 @@ if ( $tmdt_register ) {
 				<?php if ( ! empty( $tmdt_f['hint'] ) ) : ?>
 					<p class="tmdt-auth__hint" id="<?php echo esc_attr( $tmdt_id . '-hint' ); ?>"><?php echo esc_html( $tmdt_f['hint'] ); ?></p>
 				<?php endif; ?>
-				<p class="tmdt-auth__error" id="<?php echo esc_attr( $tmdt_id . '-err' ); ?>" hidden><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span></span></p>
+				<p class="tmdt-auth__error" id="<?php echo esc_attr( $tmdt_id . '-err' ); ?>"<?php echo $tmdt_serr ? '' : ' hidden'; ?>><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( $tmdt_serr ); ?></span></p>
 			</div>
 		<?php endforeach; ?>
 
@@ -179,14 +195,14 @@ if ( $tmdt_register ) {
 			<div class="tmdt-auth__checks">
 				<div class="tmdt-auth__check">
 					<label class="tmdt-check" for="tmdt-reg-adult">
-						<input id="tmdt-reg-adult" type="checkbox" required aria-describedby="tmdt-reg-adult-err" data-check="box" data-msg-required="<?php esc_attr_e( 'Hãy xác nhận bạn đã đủ 18 tuổi.', 'woodmart-child' ); ?>">
+						<input id="tmdt-reg-adult" name="adult" value="1" type="checkbox" required aria-describedby="tmdt-reg-adult-err" data-check="box" data-msg-required="<?php esc_attr_e( 'Hãy xác nhận bạn đã đủ 18 tuổi.', 'woodmart-child' ); ?>">
 						<span><?php esc_html_e( 'Tôi xác nhận đã đủ 18 tuổi', 'woodmart-child' ); ?></span>
 					</label>
-					<p class="tmdt-auth__error" id="tmdt-reg-adult-err" hidden><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span></span></p>
+					<p class="tmdt-auth__error" id="tmdt-reg-adult-err"<?php echo empty( $tmdt_state['errors']['adult'] ) ? ' hidden' : ''; ?>><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( isset( $tmdt_state['errors']['adult'] ) ? $tmdt_state['errors']['adult'] : '' ); ?></span></p>
 				</div>
 				<div class="tmdt-auth__check">
 					<label class="tmdt-check" for="tmdt-reg-terms">
-						<input id="tmdt-reg-terms" type="checkbox" required aria-describedby="tmdt-reg-terms-err" data-check="box" data-msg-required="<?php esc_attr_e( 'Hãy đồng ý Điều khoản sử dụng để tạo tài khoản.', 'woodmart-child' ); ?>">
+						<input id="tmdt-reg-terms" name="terms" value="1" type="checkbox" required aria-describedby="tmdt-reg-terms-err" data-check="box" data-msg-required="<?php esc_attr_e( 'Hãy đồng ý Điều khoản sử dụng để tạo tài khoản.', 'woodmart-child' ); ?>">
 						<span>
 							<?php esc_html_e( 'Tôi đồng ý', 'woodmart-child' ); ?>
 							<a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'terms' ) ); ?>"><?php esc_html_e( 'Điều khoản sử dụng', 'woodmart-child' ); ?></a>
@@ -194,19 +210,22 @@ if ( $tmdt_register ) {
 							<a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'privacy' ) ); ?>"><?php esc_html_e( 'Chính sách bảo mật', 'woodmart-child' ); ?></a>
 						</span>
 					</label>
-					<p class="tmdt-auth__error" id="tmdt-reg-terms-err" hidden><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span></span></p>
+					<p class="tmdt-auth__error" id="tmdt-reg-terms-err"<?php echo empty( $tmdt_state['errors']['terms'] ) ? ' hidden' : ''; ?>><?php echo tmdt_icon( 'alert', 16 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span><?php echo esc_html( isset( $tmdt_state['errors']['terms'] ) ? $tmdt_state['errors']['terms'] : '' ); ?></span></p>
 				</div>
 			</div>
 		<?php endif; ?>
 
+		<?php if ( ! $tmdt_register ) : ?>
+			<div class="tmdt-auth__checks">
+				<label class="tmdt-check" for="tmdt-login-remember">
+					<input id="tmdt-login-remember" name="remember" value="1" type="checkbox">
+					<span><?php esc_html_e( 'Ghi nhớ đăng nhập', 'woodmart-child' ); ?></span>
+				</label>
+			</div>
+		<?php endif; ?>
+
 		<button class="tmdt-btn tmdt-btn--primary" type="submit"<?php echo tmdt_block_edit( 'submit' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_submit ); ?></button>
-		<p class="tmdt-demo-note" role="status" hidden>
-			<?php
-			echo $tmdt_register
-				? esc_html__( 'Bản minh họa: chưa nối chức năng đăng ký, không có dữ liệu nào được gửi đi.', 'woodmart-child' )
-				: esc_html__( 'Bản minh họa: chưa nối chức năng đăng nhập, không có dữ liệu nào được gửi đi.', 'woodmart-child' );
-			?>
-		</p>
+		<p class="tmdt-demo-note" role="status" hidden><?php esc_html_e( 'Đăng nhập bằng Google, Facebook, Discord: sắp có.', 'woodmart-child' ); ?></p>
 
 		<p class="tmdt-auth__safe">
 			<?php echo tmdt_icon( 'shield', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

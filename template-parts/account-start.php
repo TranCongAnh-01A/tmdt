@@ -13,7 +13,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $tmdt_tree = tmdt_menu_tree( 'tmdt-account' );
-$tmdt_user = tmdt_demo_user();
+$tmdt_user = tmdt_current_member();
 
 // Chế độ Người thuê / Provider (spec mục 3: một người có thể vừa là Client vừa là Provider).
 $tmdt_provider_mode = is_page_template( 'page-templates/template-provider-dashboard.php' );
@@ -94,4 +94,9 @@ $tmdt_modes         = array(
 					<p class="tmdt-account__desc"><?php echo esc_html( $args['desc'] ); ?></p>
 				<?php endif; ?>
 			</header>
+		<?php endif; ?>
+
+		<?php if ( ! is_page_template( array( 'page-templates/template-profile-edit.php', 'page-templates/template-topup.php' ) ) ) : ?>
+			<?php // Tên, ID và số dư là thật; đơn, tin nhắn, lịch sử ví, thu nhập Provider vẫn là dữ liệu mẫu. ?>
+			<p class="tmdt-demo-note" role="note"><?php esc_html_e( 'Dữ liệu minh họa: đơn hàng, tin nhắn, lịch sử ví và thu nhập dưới đây là số liệu mẫu. Tên, ID và số dư kim cương là của tài khoản bạn.', 'woodmart-child' ); ?></p>
 		<?php endif; ?>

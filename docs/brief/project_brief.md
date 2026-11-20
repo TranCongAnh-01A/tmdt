@@ -64,7 +64,7 @@ Tiếng Việt; font phải có đủ dấu tiếng Việt; chuỗi hiển thị
 ## Giai đoạn 3: Công nghệ & kiến trúc
 
 ### a. Nền tảng chính
-WordPress 6.9 + theme Woodmart 8.2.7, code trong child theme `woodmart-child`. Không dùng page builder (Elementor/WPBakery).
+WordPress 7.1 + theme Woodmart 8.2.7, code trong child theme `woodmart-child`. Không dùng page builder (Elementor/WPBakery).
 
 ### b. Dịch vụ & tích hợp
 Google Fonts (Be Vietnam Pro); plugin thanh toán (sau cùng).

@@ -39,12 +39,15 @@
 | `plan/bao_cao_ppt_ban_giao_20261119.md` | 2026-11-19 | Bàn giao làm báo cáo PPT: đầu vào, câu trả lời của người dùng, mô hình doanh thu đã chốt | [./plan/bao_cao_ppt_ban_giao_20261119.md](./plan/bao_cao_ppt_ban_giao_20261119.md) |
 | `misc/bao_cao_tmdt_20261119.md` | 2026-11-19 | **Nội dung báo cáo** 5 chương (8 thành phần mô hình kinh doanh, 5 mô hình doanh thu, dòng tiền, đối thủ có nguồn), đáp án ngắn **27 câu vấn đáp**, dàn ý 29 slide (Phụ lục C) | [./misc/bao_cao_tmdt_20261119.md](./misc/bao_cao_tmdt_20261119.md) |
 | `plan/bao_cao_ppt_impl_20261119.md` | 2026-11-19 | Kế hoạch dựng PPT bằng skill ppt-master: chụp 7 ảnh website, 2 bước duyệt, kiểm tra; file PPT ra ở `C:\laragon\www\tmdt\_bao_cao\` | [./plan/bao_cao_ppt_impl_20261119.md](./plan/bao_cao_ppt_impl_20261119.md) |
+| `misc/so_tay_thuyet_trinh_ggstudio_20261119.md` | 2026-11-19 | **Sổ tay thuyết trình** cho thành viên chưa mở website: từ điển thuật ngữ, 3 dịch vụ, hành trình từng vai, dòng tiền, tham quan 20 trang, sửa trong admin, cách mở web, đã làm/chưa làm, bảng 29 slide, kịch bản demo 5 phút, câu hỏi kỹ thuật | [./misc/so_tay_thuyet_trinh_ggstudio_20261119.md](./misc/so_tay_thuyet_trinh_ggstudio_20261119.md) |
 | `log/log_20261111.md` | 2026-11-11 | Khảo sát, CLAUDE.md, khung theme, spec 0.4, giao diện bản tối rồi bản sáng, gắn ảnh | [./log/log_20261111.md](./log/log_20261111.md) |
 | `log/log_20261112.md` | 2026-11-12 | Nối giao diện với admin, sắp xếp docs, bỏ lọc game ở Partner, làm đủ các trang còn thiếu | [./log/log_20261112.md](./log/log_20261112.md) |
 | `log/log_20261115.md` | 2026-11-15 | Áp bộ màu "Đêm sao" và font Be Vietnam Pro | [./log/log_20261115.md](./log/log_20261115.md) |
 | `log/log_20261116.md` | 2026-11-16 | Lập lộ trình theo trang; nạp ảnh nhân vật, icon game; đổi tên GGStudio; làm lại header, footer, thẻ, trang chủ theo mẫu người dùng | [./log/log_20261116.md](./log/log_20261116.md) |
 | `log/log_20261117.md` | 2026-11-17 | Tinh chỉnh trang Thuê Coach: dải đầu trang, thẻ ngang, tab mobile; trang chữ: mục lục, hỏi đáp, nội dung mới; khu tài khoản (trang 10–17); rà nhất quán toàn site, popup thanh toán, Partner thuê tự do, chỉnh xếp hạng/chat/hồ sơ Editor; kiểm tra toàn bộ giao diện; khối Gutenberg phase 0–4 | [./log/log_20261117.md](./log/log_20261117.md) |
 | `log/log_20261118.md` | 2026-11-18 | Khối Gutenberg phase 5: review bảo mật 28 khối, helper, template-part, sửa tại chỗ; sửa 3 lỗi nhỏ, HTML ngoài web không đổi | [./log/log_20261118.md](./log/log_20261118.md) |
+| `log/log_20261120.md` | 2026-11-20 | Đăng nhập, đăng ký thật, trạng thái khách | [./log/log_20261120.md](./log/log_20261120.md) |
+| `review/review_dang_nhap_20261120.md` | 2026-11-20 | Review bảo mật đăng nhập/đăng ký (Opus): nonce, redirect, vai trò, khoá sai mật khẩu; sửa lỗi khoá bị bỏ qua qua `wp-login.php`/XML-RPC; 8 gợi ý mức thấp | [./review/review_dang_nhap_20261120.md](./review/review_dang_nhap_20261120.md) |
 | `log/log_20261119.md` | 2026-11-19 | Đổi tên dịch vụ Partner thành Player trên code và database, chuyển hướng 301 `/thue-partner/` | [./log/log_20261119.md](./log/log_20261119.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan
@@ -74,7 +77,8 @@ docs/
 │   └── log_20261117.md
 ├── misc/                   # Tài liệu khác
 │   ├── TEMPLATE_file.md
-│   └── quyet_dinh_thiet_ke.md
+│   ├── quyet_dinh_thiet_ke.md
+│   └── so_tay_thuyet_trinh_ggstudio_20261119.md
 ├── plan/                   # Kế hoạch (Trigger: #plan)
 │   ├── TEMPLATE_analysis.md
 │   ├── TEMPLATE_plan.md

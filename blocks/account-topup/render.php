@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$tmdt_user    = tmdt_demo_user();
+$tmdt_user    = tmdt_current_member();
 $tmdt_packs   = tmdt_topup_packages();
 $tmdt_first   = $tmdt_packs ? $tmdt_packs[0] : null;
 $tmdt_methods = array();

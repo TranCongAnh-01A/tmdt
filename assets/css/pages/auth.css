@@ -333,3 +333,14 @@
 		display: none;
 	}
 }
+
+/* Lỗi chung của form (sai mật khẩu, bị khóa...) */
+.tmdt-auth__error--form {
+	padding: 10px 14px;
+	border-radius: var(--tmdt-radius-sm);
+	background: color-mix(in srgb, var(--tmdt-danger) 10%, transparent);
+}
+
+a.tmdt-auth__forgot {
+	text-decoration: none;
+}

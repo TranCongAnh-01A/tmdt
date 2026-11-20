@@ -36,6 +36,14 @@ C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-
 | 7 | `seed-page-blocks.php` | Ghi khối GGStudio vào nội dung các Trang (bố cục ở `tmdt_block_layouts()` trong `inc/blocks.php`). Chỉ ghi Trang chưa có khối GGStudio; thêm `--force` để dựng lại bố cục mặc định, thêm tên bố cục (vd `ranking`) để chỉ ghi một Trang. Bản cũ nằm trong Bản sửa đổi của Trang |
 | 8 | `rename-partner-player.php` | Đổi chữ "Partner" → "Player" trong database (Dịch vụ, Trang, nội dung khối), slug `/thue-player/`; chạy lại không đổi gì thêm |
 
+Tài khoản demo cho thuyết trình (không nằm trong thứ tự trên, tự chọn mật khẩu khi chạy, chạy lại để đổi mật khẩu):
+
+```bash
+C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-child/tools/seed-demo-user.php "<mật khẩu của bạn>"
+```
+
+Tạo user `demo` (demo@ggstudio.test), tên "Gà Mờ Leo Rank", số dư 1.910 kim cương.
+
 ## 4. Lấy code và lưu thay đổi
 Code nằm trong repo GitHub https://github.com/TranCongAnh-01A/tmdt (chỉ thư mục `woodmart-child`, gồm cả `docs/`).
 

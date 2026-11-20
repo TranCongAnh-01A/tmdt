@@ -57,6 +57,8 @@
 | 17/11 | Các danh sách viết cứng trong template (audit mục 4b) chuyển thành thuộc tính khối: 3 phương thức thanh toán (giữ `name="phuong-thuc"`, mã sửa được), 5 bước đăng ký Provider + mô tả 3 dịch vụ, tỉnh/thành, ngôn ngữ, múi giờ, kênh thông báo, ghi chú ví; khối giới thiệu Đăng nhập/Đăng ký. Chữ có tên thương hiệu viết `{thuong_hieu}` (`tmdt_brand_text()`), chỉ sửa ở cột phải | Giảng viên sửa được trong admin; tên thương hiệu đổi ở Tùy biến vẫn tự cập nhật | Giữ trong code (nhãn giao diện như tên tab trạng thái đơn vẫn để trong code) |
 | 17/11 | Tin nhắn và Đăng nhập/Đăng ký là khối gọi lại `template-parts/chat.php`, `template-parts/auth.php` (thêm tham số chữ, mặc định như cũ). Hộp chat trượt và header khách giữ nguyên | Dùng lại code, không nhân đôi HTML | — |
 | 19/11 | Đổi tên hiển thị dịch vụ "Partner" thành "Player" (người dùng Việt quen với Player, đồng bộ kiểu với Coach và Editor). Giữ mã nội bộ `partner`; đường dẫn `/thue-player/`, link cũ `/thue-partner/` chuyển 301. Script `tools/rename-partner-player.php`. |
+| 20/11 | **Đăng nhập, đăng ký dùng tài khoản WordPress sẵn có** (subscriber), không plugin. Chưa đăng nhập = khách; trang tài khoản chuyển tới đăng nhập kèm `redirect_to`. Người dùng thường không vào wp-admin. Đăng ký bằng email (không số điện thoại), đủ 18 tuổi, kiểm tra lại ở máy chủ; sai 5 lần/15 phút thì khóa 15 phút. Đơn, chat, lịch sử ví, thu nhập vẫn là dữ liệu mẫu (có nhãn); số dư là `tmdt_balance` thật. Đăng nhập Google/Facebook/Discord để "sắp có". |
+
 ## Còn để ngỏ
 - Tên thương hiệu chính thức (đang tạm là GGStudio, đổi trong Tùy biến).
 - Dark mode (spec có yêu cầu; màu đã viết bằng biến nên thêm được).
