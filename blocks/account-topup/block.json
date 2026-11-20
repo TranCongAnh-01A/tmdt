@@ -5,7 +5,7 @@
 	"title": "Tài khoản: Nạp kim cương",
 	"category": "tmdt",
 	"icon": "money-alt",
-	"description": "Form nạp: tài khoản nhận, phương thức thanh toán, gói (bảng mệnh giá ở Tùy biến), chi tiết đơn, lưu ý an toàn. Plugin thanh toán gắn vào form này.",
+	"description": "Form nạp: tài khoản nhận, phương thức thanh toán, gói (bảng mệnh giá ở Tùy biến), chi tiết đơn, lưu ý an toàn. Gửi tạo đơn WooCommerce rồi chuyển sang trang thanh toán (SePay...).",
 	"keywords": [
 		"nạp",
 		"kim cương",
@@ -36,20 +36,8 @@
 				{
 					"value": "qr",
 					"icon": "grid",
-					"title": "Quét mã QR ngân hàng",
-					"sub": "VietQR, mọi ngân hàng"
-				},
-				{
-					"value": "atm",
-					"icon": "wallet",
-					"title": "Thẻ ATM nội địa",
-					"sub": "Có Internet Banking"
-				},
-				{
-					"value": "card",
-					"icon": "coin",
-					"title": "Thẻ Visa / Mastercard",
-					"sub": "Thẻ quốc tế"
+					"title": "Chuyển khoản QR (SePay)",
+					"sub": "VietQR, mọi ngân hàng, cộng kim cương tự động"
 				}
 			]
 		},

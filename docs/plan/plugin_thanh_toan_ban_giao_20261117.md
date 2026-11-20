@@ -1,6 +1,6 @@
 # Bàn giao: plugin thanh toán nạp kim cương (trang 19)
 
-**Ngày lập:** 2026-11-17 · **Trạng thái:** chưa bắt đầu · **Đọc trước:** `CLAUDE.md` ở gốc site (mục "Quy tắc gắn plugin"), [PROJECT_CONTEXT](../PROJECT_CONTEXT.md), spec mục 4.5 (nạp, rút) và mục 7 (bảo mật).
+**Ngày lập:** 2026-11-17 · **Trạng thái:** đã làm 20/11/2026 bằng WooCommerce + SePay Gateway (không VNPay/PayOS): xem [kế hoạch](./vi_kim_cuong_nap_impl_20261120.md) và [triển khai host](../misc/trien_khai_host_sepay.md). Form Nạp giờ gửi thật tới `tmdt_topup_start`, các ghi chú bên dưới về cách gắn plugin là bản cũ · **Đọc trước:** `CLAUDE.md` ở gốc site (mục "Quy tắc gắn plugin"), [PROJECT_CONTEXT](../PROJECT_CONTEXT.md), spec mục 4.5 (nạp, rút) và mục 7 (bảo mật).
 
 ---
 

@@ -96,7 +96,7 @@ $tmdt_modes         = array(
 			</header>
 		<?php endif; ?>
 
-		<?php if ( ! is_page_template( array( 'page-templates/template-profile-edit.php', 'page-templates/template-topup.php' ) ) ) : ?>
-			<?php // Tên, ID và số dư là thật; đơn, tin nhắn, lịch sử ví, thu nhập Provider vẫn là dữ liệu mẫu. ?>
-			<p class="tmdt-demo-note" role="note"><?php esc_html_e( 'Dữ liệu minh họa: đơn hàng, tin nhắn, lịch sử ví và thu nhập dưới đây là số liệu mẫu. Tên, ID và số dư kim cương là của tài khoản bạn.', 'woodmart-child' ); ?></p>
+		<?php if ( ! is_page_template( array( 'page-templates/template-profile-edit.php', 'page-templates/template-topup.php', 'page-templates/template-wallet-history.php', 'page-templates/template-woo.php' ) ) ) : ?>
+			<?php // Tên, ID, số dư và lịch sử ví là thật; đơn, tin nhắn, chi tiêu theo dịch vụ, thu nhập Provider vẫn là dữ liệu mẫu. ?>
+			<p class="tmdt-demo-note" role="note"><?php esc_html_e( 'Dữ liệu minh họa: đơn hàng, tin nhắn, chi tiêu theo dịch vụ và thu nhập dưới đây là số liệu mẫu. Tên, ID, số dư và lịch sử ví kim cương là của tài khoản bạn.', 'woodmart-child' ); ?></p>
 		<?php endif; ?>

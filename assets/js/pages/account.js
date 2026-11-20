@@ -111,6 +111,9 @@
 		var submit = $('[data-acc-apply-submit]', form);
 		var total = $('[data-acc-apply-total]', form);
 		var list = $('[data-acc-apply-list]', form);
+		var topupLink = $('[data-acc-apply-topup]', form);
+		var shortNote = $('[data-acc-apply-short]', form);
+		var balance = Number(form.getAttribute('data-balance')) || 0;
 
 		var update = function () {
 			var sum = 0;
@@ -123,9 +126,16 @@
 					names.push(b.closest('label').querySelector('strong').textContent);
 				}
 			});
-			if (total) { total.textContent = vnd(sum); }
+			if (total) { total.textContent = num(sum) + ' kim cương'; }
 			if (list) { list.textContent = names.length ? names.join(' + ') : '—'; }
-			if (submit) { submit.disabled = !names.length || !(agree && agree.checked); }
+			// Thiếu kim cương: ẩn nút gửi, hiện nút Nạp thêm kim cương (máy chủ vẫn kiểm tra lại khi gửi).
+			var lacking = sum > balance;
+			if (shortNote) { shortNote.hidden = !lacking; }
+			if (topupLink) { topupLink.hidden = !lacking; }
+			if (submit) {
+				submit.hidden = lacking;
+				submit.disabled = !names.length || !(agree && agree.checked);
+			}
 		};
 
 		boxes.forEach(function (b) { b.addEventListener('change', update); });
@@ -187,12 +197,41 @@
 		var who = $('[data-acc-topup-who]', form);
 		var miss = $('[data-acc-topup-miss]', form);
 		var myId = idInput ? idInput.value.trim() : '';
+		var whoHtml = who ? who.innerHTML : '';
 
 		if (find && idInput) {
+			// Tìm thật: hỏi máy chủ (admin-ajax, có nonce) xem ID thuộc tài khoản nào, chỉ nhận lại tên hiển thị.
 			var search = function () {
-				var ok = idInput.value.trim() === myId;
-				if (who) { who.hidden = !ok; }
-				if (miss) { miss.hidden = ok; }
+				var id = idInput.value.trim();
+				if (id === myId || '' === id) {
+					if (who) { who.innerHTML = whoHtml; who.hidden = false; }
+					if (miss) { miss.hidden = true; }
+					return;
+				}
+				var body = new FormData();
+				body.append('action', 'tmdt_topup_find');
+				body.append('nonce', form.getAttribute('data-find-nonce') || '');
+				body.append('id', id);
+				fetch(form.getAttribute('data-ajax') || '', { method: 'POST', body: body, credentials: 'same-origin' })
+					.then(function (res) { return res.json(); })
+					.then(function (json) {
+						var ok = !!(json && json.success && json.data && json.data.found);
+						if (ok && who) {
+							who.innerHTML = whoHtml;
+							var av = who.querySelector('.tmdt-avatar');
+							var nm = who.querySelector('strong');
+							var sm = who.querySelector('small');
+							if (av) { av.textContent = json.data.initials; }
+							if (nm) { nm.textContent = json.data.name; }
+							if (sm) { sm.textContent = 'ID ' + id + ' · nạp hộ tài khoản này'; }
+						}
+						if (who) { who.hidden = !ok; }
+						if (miss) { miss.hidden = ok; }
+					})
+					.catch(function () {
+						if (who) { who.hidden = true; }
+						if (miss) { miss.hidden = false; }
+					});
 			};
 			find.addEventListener('click', search);
 			idInput.addEventListener('keydown', function (e) {

@@ -104,11 +104,12 @@ if ( ! function_exists( 'tmdt_customizer_defaults' ) ) {
 				'tmdt_editor_step3_text'  => 'Gửi footage, chốt ý tưởng và giá dựng với Editor. Hai bên tự thỏa thuận, ngoài nền tảng.',
 				'tmdt_connect_fee' => 300,
 			// Bảng mệnh giá nạp (spec mục 4.5): mỗi dòng "số tiền VNĐ | số kim cương | bonus (có/để trống)".
-			'tmdt_packages'    => "2000|7|\n20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
-			// Phí đăng ký Provider theo dịch vụ (spec mục 13: chưa chốt số tiền, đây là số minh họa).
-			'tmdt_fee_partner' => 50000,
-			'tmdt_fee_coach'   => 100000,
-			'tmdt_fee_editor'  => 50000,
+			'tmdt_packages'    => "2000|1000|\n20000|73|bonus\n50000|185|\n100000|375|bonus\n200000|755|\n500000|1910|bonus\n1000000|3830|\n2000000|7680|\n5000000|19220|\n8000000|30750|\n10000000|38450|\n20000000|76910|\n50000000|192300|\n100000000|384600|",
+			// Phí đăng ký Provider theo dịch vụ, tính bằng KIM CƯƠNG (trừ vào ví khi gửi đơn, hoàn khi bị từ chối).
+			// Gói 2.000đ = 1.000 kim cương ở dòng đầu bảng mệnh giá là gói thử nghiệm.
+			'tmdt_fee_partner' => 180,
+			'tmdt_fee_coach'   => 350,
+			'tmdt_fee_editor'  => 220,
 			// Tỷ giá quy đổi kim cương → VNĐ khi Provider rút (thấp hơn tỷ giá nạp; spec mục 13: chưa chốt).
 			'tmdt_payout_rate' => 230,
 			// Chân trang: đoạn giới thiệu ngắn dưới logo.
@@ -163,9 +164,9 @@ if ( ! function_exists( 'tmdt_customize_register' ) ) {
 			'tmdt_promo_btn'   => array( __( 'Hộp khuyến mãi: chữ trên nút (mở trang Nạp kim cương)', 'woodmart-child' ), 'text', 'sanitize_text_field' ),
 			'tmdt_connect_fee' => array( __( 'Phí kết nối Editor (kim cương/lần)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_packages'    => array( __( 'Bảng mệnh giá nạp (mỗi dòng: VNĐ | kim cương | bonus)', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
-			'tmdt_fee_partner' => array( __( 'Phí đăng ký Player (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
-			'tmdt_fee_coach'   => array( __( 'Phí đăng ký Coach (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
-			'tmdt_fee_editor'  => array( __( 'Phí đăng ký Editor (VNĐ)', 'woodmart-child' ), 'number', 'absint' ),
+			'tmdt_fee_partner' => array( __( 'Phí đăng ký Player (kim cương)', 'woodmart-child' ), 'number', 'absint' ),
+			'tmdt_fee_coach'   => array( __( 'Phí đăng ký Coach (kim cương)', 'woodmart-child' ), 'number', 'absint' ),
+			'tmdt_fee_editor'  => array( __( 'Phí đăng ký Editor (kim cương)', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_payout_rate' => array( __( 'Tỷ giá rút: 1 kim cương = ? VNĐ', 'woodmart-child' ), 'number', 'absint' ),
 			'tmdt_footer_text' => array( __( 'Chân trang: đoạn giới thiệu', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),
 			'tmdt_footer_note' => array( __( 'Chân trang: dòng bản quyền', 'woodmart-child' ), 'textarea', 'sanitize_textarea_field' ),

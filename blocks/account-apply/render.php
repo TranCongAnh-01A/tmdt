@@ -47,6 +47,11 @@ $tmdt_checked = ( ! empty( $tmdt_old['services'] ) && is_array( $tmdt_old['servi
 $tmdt_val     = function ( $key, $default = '' ) use ( $tmdt_old ) {
 	return isset( $tmdt_old[ $key ] ) && is_scalar( $tmdt_old[ $key ] ) ? (string) $tmdt_old[ $key ] : $default;
 };
+$tmdt_balance = is_user_logged_in() ? tmdt_wallet_balance() : 0;
+$tmdt_total_fee = 0;
+foreach ( $tmdt_checked as $tmdt_c ) {
+	$tmdt_total_fee += tmdt_app_fee( $tmdt_c );
+}
 $tmdt_picked  = ( ! empty( $tmdt_old['styles'] ) && is_array( $tmdt_old['styles'] ) ) ? $tmdt_old['styles'] : array();
 $tmdt_sent    = isset( $_GET['tmdt_sent'] ) ? absint( $_GET['tmdt_sent'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 $tmdt_signed  = isset( $_GET['tmdt_signed'] ) ? sanitize_key( wp_unslash( $_GET['tmdt_signed'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -170,7 +175,7 @@ $tmdt_signed  = isset( $_GET['tmdt_signed'] ) ? sanitize_key( wp_unslash( $_GET[
 	<?php if ( ! $tmdt_avail ) : ?>
 		<p class="tmdt-panel tmdt-hint"><?php esc_html_e( 'Bạn đã gửi đơn cho cả 3 dịch vụ. Theo dõi tiến độ ở phần "Đơn của bạn" phía trên.', 'woodmart-child' ); ?></p>
 	<?php else : ?>
-	<form class="tmdt-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" data-acc-apply>
+	<form class="tmdt-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" data-acc-apply data-balance="<?php echo esc_attr( $tmdt_balance ); ?>">
 	<input type="hidden" name="action" value="tmdt_apply">
 	<input type="hidden" name="tmdt_nonce" value="<?php echo esc_attr( wp_create_nonce( 'tmdt_apply' ) ); ?>">
 	<section class="tmdt-panel">
@@ -182,7 +187,7 @@ $tmdt_signed  = isset( $_GET['tmdt_signed'] ) ? sanitize_key( wp_unslash( $_GET[
 					if ( ! in_array( $tmdt_key, $tmdt_avail, true ) ) {
 						continue; // Đã có đơn chờ duyệt / đã duyệt / đã mở.
 					}
-					$tmdt_fee = (int) tmdt_option( 'tmdt_fee_' . $tmdt_key );
+					$tmdt_fee = tmdt_app_fee( $tmdt_key );
 					?>
 				<label class="tmdt-service tmdt-svc tmdt-svc--<?php echo esc_attr( $tmdt_key ); ?>">
 					<input type="checkbox" name="dich-vu[]" value="<?php echo esc_attr( $tmdt_key ); ?>" data-fee="<?php echo esc_attr( $tmdt_fee ); ?>"<?php checked( in_array( $tmdt_key, $tmdt_checked, true ) ); ?>>
@@ -194,7 +199,7 @@ $tmdt_signed  = isset( $_GET['tmdt_signed'] ) ? sanitize_key( wp_unslash( $_GET[
 						<em>
 							<?php
 							/* translators: %s: phí */
-							echo esc_html( sprintf( __( 'Phí đăng ký %s', 'woodmart-child' ), tmdt_vnd( $tmdt_fee ) ) );
+							echo esc_html( sprintf( __( 'Phí đăng ký %s kim cương', 'woodmart-child' ), number_format_i18n( $tmdt_fee ) ) );
 							?>
 						</em>
 					</span>
@@ -270,12 +275,15 @@ $tmdt_signed  = isset( $_GET['tmdt_signed'] ) ? sanitize_key( wp_unslash( $_GET[
 	<section class="tmdt-panel tmdt-applysum">
 		<div class="tmdt-applysum__row">
 			<span><?php esc_html_e( 'Phí đăng ký', 'woodmart-child' ); ?> <small data-acc-apply-list><?php echo esc_html( tmdt_service_label( $tmdt_checked ? $tmdt_checked[0] : 'partner' ) ); ?></small></span>
-			<strong data-acc-apply-total><?php echo esc_html( tmdt_vnd( tmdt_option( 'tmdt_fee_' . ( $tmdt_checked ? $tmdt_checked[0] : 'partner' ) ) ) ); ?></strong>
+			<strong data-acc-apply-total><?php echo esc_html( number_format_i18n( $tmdt_total_fee ) . ' ' . __( 'kim cương', 'woodmart-child' ) ); ?></strong>
 		</div>
+		<p class="tmdt-hint tmdt-applysum__balance"><?php esc_html_e( 'Số dư ví hiện tại:', 'woodmart-child' ); ?> <strong><?php echo esc_html( number_format_i18n( $tmdt_balance ) ); ?></strong> <?php esc_html_e( 'kim cương', 'woodmart-child' ); ?></p>
+		<p class="tmdt-hint tmdt-applysum__short" role="status" data-acc-apply-short<?php echo $tmdt_total_fee > $tmdt_balance ? '' : ' hidden'; ?>><?php esc_html_e( 'Số dư chưa đủ trả phí đăng ký. Hãy nạp thêm kim cương trước khi gửi đơn.', 'woodmart-child' ); ?></p>
 		<p class="tmdt-hint"<?php echo tmdt_block_edit( 'refundHint' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( tmdt_block_text( $attributes, 'refundHint' ) ); ?></p>
 		<label class="tmdt-check"><input type="checkbox" name="agree" value="1" data-acc-apply-agree> <span><?php esc_html_e( 'Tôi đủ 18 tuổi và đồng ý', 'woodmart-child' ); ?> <a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'terms' ) ); ?>"><?php esc_html_e( 'Điều khoản sử dụng', 'woodmart-child' ); ?></a></span></label>
 		<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="submit" disabled data-acc-apply-submit<?php echo tmdt_block_edit( 'submit' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( tmdt_block_text( $attributes, 'submit' ) ); ?></button>
-		<p class="tmdt-hint"><?php esc_html_e( 'Phí đăng ký: thanh toán sau khi tích hợp cổng thanh toán. Hiện chưa thu phí khi gửi đơn.', 'woodmart-child' ); ?></p>
+		<a class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" href="<?php echo esc_url( tmdt_url( 'topup' ) ); ?>" data-acc-apply-topup hidden><?php esc_html_e( 'Nạp thêm kim cương', 'woodmart-child' ); ?></a>
+		<p class="tmdt-hint"><?php esc_html_e( 'Phí đăng ký được trừ vào ví kim cương khi bạn gửi đơn.', 'woodmart-child' ); ?></p>
 	</section>
 	</form>
 	<?php endif; ?>

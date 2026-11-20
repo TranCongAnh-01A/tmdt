@@ -118,7 +118,7 @@ if ( ! function_exists( 'tmdt_current_member' ) ) {
 			'id'       => $id,
 			'name'     => $user->display_name,
 			'initials' => tmdt_member_initials( $user->display_name ),
-			'balance'  => max( 0, (int) get_user_meta( $user->ID, 'tmdt_balance', true ) ),
+			'balance'  => tmdt_wallet_balance( $user->ID ),
 		);
 	}
 }
@@ -514,7 +514,7 @@ if ( ! function_exists( 'tmdt_handle_register' ) ) {
 
 		set_transient( $reg_key, $reg_seen + 1, HOUR_IN_SECONDS );
 		update_user_meta( $user_id, 'tmdt_birthday', $birth_ok ? $birth : '' );
-		update_user_meta( $user_id, 'tmdt_balance', 0 );
+		// Số dư ví do inc/wallet.php quản lý (meta tmdt_balance được tạo khi có giao dịch đầu tiên), không đặt ở đây.
 		update_user_meta( $user_id, 'tmdt_member_id', tmdt_new_member_id() );
 
 		$user = wp_signon(

@@ -15,6 +15,8 @@ define( 'TMDT_CHILD_URI', get_stylesheet_directory_uri() );
 require_once TMDT_CHILD_DIR . '/inc/setup.php';
 require_once TMDT_CHILD_DIR . '/inc/customizer.php';
 require_once TMDT_CHILD_DIR . '/inc/post-types.php';
+// Ví kim cương: nạp trước data.php để tmdt_wallet_balance() thật thay hàm minh họa cũ (data.php chỉ khai báo khi chưa có).
+require_once TMDT_CHILD_DIR . '/inc/wallet.php';
 require_once TMDT_CHILD_DIR . '/inc/data.php';
 require_once TMDT_CHILD_DIR . '/inc/demo-data.php';
 require_once TMDT_CHILD_DIR . '/inc/template-helpers.php';

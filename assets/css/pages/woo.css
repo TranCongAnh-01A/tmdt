@@ -1,0 +1,189 @@
+/*
+ * Trang thanh toán đơn / đã nhận đơn của WooCommerce trong giao diện GGStudio (nạp kim cương).
+ * Chỉ tô lại các thành phần chuẩn của Woo và của cổng SePay (QR, thông tin chuyển khoản) cho hợp màu site,
+ * không ẩn hay đổi cấu trúc của chúng. Màu lấy từ :root của main.css.
+ */
+
+.tmdt-woo {
+	padding: 24px;
+	border-radius: var(--tmdt-radius);
+	background: var(--tmdt-surface);
+	box-shadow: var(--tmdt-shadow);
+	overflow-x: auto;
+}
+
+.tmdt-woo .woocommerce-notices-wrapper:empty {
+	display: none;
+}
+
+.tmdt-woo .woocommerce-error,
+.tmdt-woo .woocommerce-message,
+.tmdt-woo .woocommerce-info {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	list-style: none;
+	border-radius: 12px;
+	background: var(--tmdt-primary-soft);
+	color: var(--tmdt-chip-text);
+}
+
+.tmdt-woo .woocommerce-error {
+	background: #fdecec;
+	color: #a12626;
+}
+
+.tmdt-woo table.shop_table {
+	width: 100%;
+	margin: 0 0 20px;
+	border-collapse: collapse;
+}
+
+.tmdt-woo table.shop_table th,
+.tmdt-woo table.shop_table td {
+	padding: 12px 8px;
+	border-bottom: 1px solid var(--tmdt-p-100);
+	text-align: left;
+	vertical-align: top;
+}
+
+.tmdt-woo table.shop_table tfoot th {
+	font-weight: 600;
+}
+
+.tmdt-woo ul.order_details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 32px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.tmdt-woo ul.order_details li {
+	font-size: 13px;
+	text-transform: uppercase;
+	color: var(--tmdt-muted, #6b7280);
+}
+
+.tmdt-woo ul.order_details li strong {
+	display: block;
+	font-size: 16px;
+	text-transform: none;
+	color: var(--tmdt-heading);
+}
+
+.tmdt-woo #payment ul.wc_payment_methods {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.tmdt-woo #payment .wc_payment_method {
+	margin: 0 0 10px;
+	padding: 12px 16px;
+	border: 1px solid var(--tmdt-p-100);
+	border-radius: 12px;
+}
+
+.tmdt-woo #payment .wc_payment_method label {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tmdt-woo #payment .payment_box {
+	margin-top: 8px;
+	font-size: 14px;
+}
+
+.tmdt-woo #place_order,
+.tmdt-woo button.button.alt,
+.tmdt-woo a.button.alt {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 24px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--tmdt-grad-btn);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tmdt-woo #place_order:hover {
+	filter: brightness(1.06);
+}
+
+/* Cổng SePay: khung QR + thông tin chuyển khoản. Chỉ giãn cho vừa khung, không ẩn gì. */
+.tmdt-woo .sepay-pay-info img,
+.tmdt-woo img[src*="qr.sepay.vn"] {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Thẻ kết quả nạp (kim cương đã cộng chưa) */
+.tmdt-topupcard {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 20px;
+	padding: 16px 20px;
+	border: 1px solid var(--tmdt-p-200);
+	background: var(--tmdt-primary-soft);
+	box-shadow: none;
+}
+
+.tmdt-topupcard > strong {
+	flex: 1 1 100%;
+	font-size: 17px;
+	color: var(--tmdt-heading);
+}
+
+.tmdt-topupcard > span {
+	flex: 1 1 260px;
+	font-size: 14px;
+}
+
+.tmdt-topupcard.is-done {
+	background: #e8f8ef;
+	border-color: #9bdcb5;
+}
+
+.tmdt-topupcard.is-failed {
+	background: #fdecec;
+	border-color: #f0b4b4;
+}
+
+@media (max-width: 640px) {
+	.tmdt-woo {
+		padding: 16px;
+	}
+
+	.tmdt-woo table.shop_table th,
+	.tmdt-woo table.shop_table td {
+		padding: 10px 4px;
+		font-size: 14px;
+	}
+}
+
+/* Phân trang Lịch sử ví dùng liên kết (?trang=N): cùng kiểu với nút tròn của .tmdt-pager */
+.tmdt-pager a {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	border: 1px solid var(--tmdt-input-border);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--tmdt-primary);
+	text-decoration: none;
+}
+
+.tmdt-pager a.is-active {
+	border-color: var(--tmdt-primary);
+	background: var(--tmdt-primary);
+	color: #fff;
+}

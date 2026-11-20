@@ -45,6 +45,13 @@ C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-
 
 Tạo user `demo` (demo@ggstudio.test), tên "Gà Mờ Leo Rank", số dư 1.910 kim cương.
 
+### Ví kim cương và WooCommerce (20/11/2026)
+```bash
+php wp-content/themes/woodmart-child/tools/setup-woocommerce.php   # VND, tắt Sắp ra mắt, BACS giả lập (chỉ local), 14 sản phẩm gói
+php wp-content/themes/woodmart-child/tools/sync-topup-products.php # chỉ đồng bộ sản phẩm gói sau khi đổi bảng gói
+```
+Bảng sổ cái `wp_tmdt_ledger` tự tạo khi site chạy. Lên host: xem [misc/trien_khai_host_sepay.md](./misc/trien_khai_host_sepay.md).
+
 ## 4. Lấy code và lưu thay đổi
 Code nằm trong repo GitHub https://github.com/TranCongAnh-01A/tmdt (chỉ thư mục `woodmart-child`, gồm cả `docs/`).
 

@@ -5,7 +5,7 @@
  *
  *   php seed-demo-user.php "<mật khẩu>"
  *
- * Tạo user `demo` (email demo@ggstudio.test, vai trò subscriber, tên "Gà Mờ Leo Rank", ID 8240517, số dư 1.910).
+ * Tạo user `demo` (email demo@ggstudio.test, vai trò subscriber, tên "Gà Mờ Leo Rank", ID 8240517, số dư 1.910 qua sổ cái ví).
  * Dùng hàm WordPress; chạy lại không tạo trùng.
  *
  * @package woodmart-child
@@ -56,7 +56,15 @@ if ( $user ) {
 }
 
 update_user_meta( $user_id, 'tmdt_member_id', '8240517' );
-update_user_meta( $user_id, 'tmdt_balance', 1910 );
+// Số dư demo 1.910 kim cương ghi vào sổ cái bằng tmdt_wallet_change() (không set meta trực tiếp); chạy lại không cộng trùng.
+// Số dư cũ (đặt trực tiếp trước khi có sổ cái) được ghi nhận vào sổ cái, không đổi số dư.
+tmdt_wallet_adopt_legacy( $user_id );
+if ( tmdt_wallet_balance( $user_id ) < 1910 ) {
+	$res = tmdt_wallet_change( $user_id, 1910 - tmdt_wallet_balance( $user_id ), 'adjust', 'seed:demo', 'Số dư demo' );
+	echo 'Số dư demo: ' . $res['status'] . ', còn ' . $res['balance'] . " kim cương.\n";
+} else {
+	echo 'Số dư demo: ' . tmdt_wallet_balance( $user_id ) . " kim cương.\n";
+}
 if ( ! get_user_meta( $user_id, 'tmdt_birthday', true ) ) {
 	update_user_meta( $user_id, 'tmdt_birthday', '2000-01-01' );
 }

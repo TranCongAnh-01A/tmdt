@@ -69,6 +69,44 @@ if ( ! function_exists( 'tmdt_app_default_price' ) ) {
 	}
 }
 
+if ( ! function_exists( 'tmdt_app_fee' ) ) {
+	/**
+	 * Phí đăng ký Provider của một dịch vụ, tính bằng kim cương (Giao diện → Tùy biến → GGStudio).
+	 *
+	 * @param string $service partner | coach | editor.
+	 * @return int
+	 */
+	function tmdt_app_fee( $service ) {
+		return in_array( $service, tmdt_app_services(), true ) ? max( 0, (int) tmdt_option( 'tmdt_fee_' . $service ) ) : 0;
+	}
+}
+
+if ( ! function_exists( 'tmdt_app_refund_fee' ) ) {
+	/**
+	 * Hoàn phí đăng ký của một đơn về ví người gửi: đúng số đã trừ (meta _tmdt_app_fee), đúng một lần
+	 * (sổ cái có UNIQUE (apply_refund, app:<id>)).
+	 *
+	 * @param int    $app_id ID đơn.
+	 * @param string $note   Ghi chú trong sổ cái.
+	 * @return bool Đã hoàn (hoặc đã hoàn từ trước) hay không có gì để hoàn.
+	 */
+	function tmdt_app_refund_fee( $app_id, $note ) {
+		$app = get_post( $app_id );
+		$fee = (int) get_post_meta( $app_id, '_tmdt_app_fee', true );
+		if ( ! $app || 'tmdt_application' !== $app->post_type || $fee <= 0 ) {
+			return true;
+		}
+		$res = tmdt_wallet_change( (int) $app->post_author, $fee, 'apply_refund', 'app:' . (int) $app_id, $note );
+		if ( in_array( $res['status'], array( 'ok', 'duplicate' ), true ) ) {
+			if ( ! get_post_meta( $app_id, '_tmdt_app_refunded', true ) ) {
+				update_post_meta( $app_id, '_tmdt_app_refunded', time() );
+			}
+			return true;
+		}
+		return false;
+	}
+}
+
 if ( ! function_exists( 'tmdt_app_contract_terms' ) ) {
 	/**
 	 * Tóm tắt điều khoản "Hợp đồng cộng tác".
@@ -712,6 +750,11 @@ if ( ! function_exists( 'tmdt_save_application_review' ) ) {
 				set_transient( $err, __( 'Từ chối cần nhập lý do. Đơn chưa được lưu quyết định.', 'woodmart-child' ), MINUTE_IN_SECONDS );
 				return;
 			}
+			// Hoàn phí đăng ký (kim cương) về ví trước; hoàn không được thì chưa lưu quyết định để không mất kim cương của người dùng.
+			if ( ! tmdt_app_refund_fee( $post_id, __( 'Hoàn phí đăng ký Provider: đơn bị từ chối', 'woodmart-child' ) ) ) {
+				set_transient( $err, __( 'Chưa hoàn được phí đăng ký về ví người dùng. Đơn chưa được lưu quyết định, hãy thử lại.', 'woodmart-child' ), MINUTE_IN_SECONDS );
+				return;
+			}
 			update_post_meta( $post_id, '_tmdt_app_status', 'rejected' );
 		} elseif ( 'approve' === $decision ) {
 			$pid = tmdt_application_approve( $post_id );
@@ -730,6 +773,25 @@ if ( ! function_exists( 'tmdt_save_application_review' ) ) {
 	}
 }
 add_action( 'save_post_tmdt_application', 'tmdt_save_application_review' );
+
+// Admin bỏ vào thùng rác / xoá một đơn còn đang chờ duyệt: hoàn phí đăng ký để người dùng không mất kim cương.
+add_action(
+	'wp_trash_post',
+	function ( $post_id ) {
+		if ( 'tmdt_application' === get_post_type( $post_id ) && 'pending' === tmdt_app_status( $post_id ) ) {
+			tmdt_app_refund_fee( $post_id, __( 'Hoàn phí đăng ký Provider: đơn bị gỡ', 'woodmart-child' ) );
+		}
+	}
+);
+add_action(
+	'before_delete_post',
+	function ( $post_id ) {
+		if ( 'tmdt_application' === get_post_type( $post_id ) && 'pending' === tmdt_app_status( $post_id ) ) {
+			tmdt_app_refund_fee( $post_id, __( 'Hoàn phí đăng ký Provider: đơn bị gỡ', 'woodmart-child' ) );
+		}
+	},
+	5
+);
 
 /* ---------- Thư mục và ảnh KYC ---------- */
 
@@ -1068,6 +1130,17 @@ if ( ! function_exists( 'tmdt_handle_apply' ) ) {
 			}
 		}
 
+		// Phí đăng ký tính ở máy chủ (kim cương). Kiểm tra sớm để không lưu ảnh khi thiếu kim cương;
+		// lần trừ thật bên dưới mới là lần kiểm tra chính thức (nguyên tử, không thể âm).
+		$total_fee = 0;
+		foreach ( $services as $s ) {
+			$total_fee += tmdt_app_fee( $s );
+		}
+		if ( $services && ! isset( $errors['services'] ) && tmdt_wallet_balance( $user->ID ) < $total_fee ) {
+			/* translators: 1: phí cần, 2: số dư */
+			$errors['funds'] = sprintf( __( 'Không đủ kim cương: phí đăng ký %1$s, ví của bạn có %2$s. Hãy nạp thêm kim cương rồi gửi lại.', 'woodmart-child' ), number_format_i18n( $total_fee ), number_format_i18n( tmdt_wallet_balance( $user->ID ) ) );
+		}
+
 		if ( $errors ) {
 			tmdt_apply_back( $errors, $old );
 		}
@@ -1125,6 +1198,30 @@ if ( ! function_exists( 'tmdt_handle_apply' ) ) {
 			if ( is_wp_error( $app_id ) || ! $app_id ) {
 				continue;
 			}
+
+			// Trừ phí đăng ký ngay sau khi có ID đơn (mỗi dịch vụ một dòng sổ cái, ref app:<id>).
+			$fee = tmdt_app_fee( $s );
+			if ( $fee > 0 ) {
+				/* translators: %s: tên dịch vụ */
+				$res = tmdt_wallet_change( $user->ID, -$fee, 'apply_fee', 'app:' . (int) $app_id, sprintf( __( 'Phí đăng ký %s', 'woodmart-child' ), tmdt_service_label( $s ) ) );
+				if ( 'ok' !== $res['status'] ) {
+					// Không trừ được (hết kim cương giữa chừng hoặc lỗi): gỡ đơn này và cả các đơn đã tạo ở lần gửi này, hoàn phí đã trừ.
+					$created[ $s ] = (int) $app_id;
+					foreach ( $created as $done_id ) {
+						tmdt_app_refund_fee( $done_id, __( 'Hoàn phí đăng ký Provider: gửi đơn không thành công', 'woodmart-child' ) );
+						wp_delete_post( $done_id, true );
+					}
+					foreach ( $kyc_saved as $rel ) {
+						wp_delete_file( tmdt_kyc_base_dir() . '/' . $rel );
+					}
+					$msg = 'insufficient' === $res['status']
+						? __( 'Không đủ kim cương để trả phí đăng ký. Hãy nạp thêm rồi gửi lại.', 'woodmart-child' )
+						: __( 'Chưa gửi được đơn. Hãy thử lại sau.', 'woodmart-child' );
+					tmdt_apply_back( array( 'form' => $msg ), $old );
+				}
+				update_post_meta( $app_id, '_tmdt_app_fee', $fee );
+			}
+
 			wp_set_object_terms( $app_id, $s, 'tmdt_service' );
 			$created[ $s ] = (int) $app_id;
 		}

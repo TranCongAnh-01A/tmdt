@@ -3,7 +3,7 @@
  * Bảng giao dịch ví (trang Ví và Lịch sử ví). Trên mobile mỗi dòng thành một thẻ (account.css).
  * Dòng có data-type để tab lọc của main.js ([data-filter-table]) ẩn/hiện.
  *
- * $args: rows (mảng từ tmdt_demo_ledger()).
+ * $args: rows (mảng từ tmdt_wallet_rows() hoặc tmdt_demo_ledger()); rỗng thì hiện trạng thái trống.
  *
  * @package woodmart-child
  */
@@ -25,6 +25,10 @@ $tmdt_col   = array(
 	'date'    => __( 'Thời gian', 'woodmart-child' ),
 	'note'    => __( 'Ghi chú', 'woodmart-child' ),
 );
+if ( ! $tmdt_rows ) {
+	get_template_part( 'template-parts/empty-state', null, array( 'text' => __( 'Chưa có giao dịch kim cương nào. Nạp kim cương để bắt đầu.', 'woodmart-child' ) ) );
+	return;
+}
 ?>
 <div class="tmdt-tablewrap tmdt-ledger">
 	<table class="tmdt-table">

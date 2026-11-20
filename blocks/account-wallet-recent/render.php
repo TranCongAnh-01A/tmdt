@@ -1,7 +1,7 @@
 <?php
 /**
  * Khối "Ví: Giao dịch gần đây" (tmdt/account-wallet-recent). HTML giữ như phần cuối template-wallet.php cũ.
- * Vài giao dịch mới nhất (minh họa, tmdt_demo_ledger()) và link tới trang Lịch sử ví.
+ * Vài giao dịch mới nhất của người đang đăng nhập (sổ cái thật, tmdt_wallet_rows()) và link tới trang Lịch sử ví.
  *
  * @package woodmart-child
  *
@@ -20,5 +20,5 @@ $tmdt_more  = tmdt_block_text( $attributes, 'more' );
 			<a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'wallet_history' ) ); ?>"<?php echo tmdt_block_edit( 'more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $tmdt_more ); ?></a>
 		<?php endif; ?>
 	</div>
-	<?php get_template_part( 'template-parts/account-ledger', null, array( 'rows' => array_slice( tmdt_demo_ledger(), 0, $tmdt_count ) ) ); ?>
+	<?php get_template_part( 'template-parts/account-ledger', null, array( 'rows' => tmdt_wallet_rows( 0, $tmdt_count ) ) ); ?>
 </section>

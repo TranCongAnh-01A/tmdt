@@ -19,6 +19,7 @@
 | Brief dự án | Thông tin dự án theo từng giai đoạn (ý tưởng → kiểm thử) | [./brief/project_brief.md](./brief/project_brief.md) |
 | Quy trình làm việc với AI | Cách phối hợp với AI, công cụ, cách kiểm tra | [./brief/ai_role_workflow.md](./brief/ai_role_workflow.md) |
 | Hướng dẫn sửa nội dung trong admin | Cho giảng viên: sửa gì ở đâu, cách dùng khối GGStudio, khôi phục, trang nào có khối nào | [./misc/huong_dan_sua_noi_dung_admin.md](./misc/huong_dan_sua_noi_dung_admin.md) |
+| Triển khai host + SePay | Nạp kim cương qua WooCommerce: việc trước khi upload, cấu hình SePay, cách thử, webhook không về | [./misc/trien_khai_host_sepay.md](./misc/trien_khai_host_sepay.md) |
 | Quyết định thiết kế | Bảng các quyết định đã chốt kèm lý do, việc còn để ngỏ | [./misc/quyet_dinh_thiet_ke.md](./misc/quyet_dinh_thiet_ke.md) |
 
 ## 2. Rule Con theo Module (docs/local_instructions/rules/)
@@ -52,6 +53,7 @@
 | `review/review_dang_ky_provider_20261120.md` | 2026-11-20 | Review bảo mật đăng ký Provider + duyệt admin (Opus): tải ảnh KYC, chặn thư mục, quyền ký/duyệt, nonce, XSS; sửa lỗi ký hợp đồng xuất bản lại hồ sơ admin đã thu hồi; xoá KYC khi xoá đơn/tài khoản; `TMDT_KYC_DIR` cho host Nginx | [./review/review_dang_ky_provider_20261120.md](./review/review_dang_ky_provider_20261120.md) |
 | `review/review_sua_ho_so_provider_20261120.md` | 2026-11-20 | Review bảo mật Provider tự sửa hồ sơ + tải video/ảnh (Opus): kiểm tra kiểu file thật, giới hạn số lượng/dung lượng, IDOR attachment/bài, thu hồi, nonce, XSS; không có lỗi cao/trung bình, hồ sơ mẫu không đổi; 7 gợi ý mức thấp | [./review/review_sua_ho_so_provider_20261120.md](./review/review_sua_ho_so_provider_20261120.md) |
 | `review/review_dang_nhap_20261120.md` | 2026-11-20 | Review bảo mật đăng nhập/đăng ký (Opus): nonce, redirect, vai trò, khoá sai mật khẩu; sửa lỗi khoá bị bỏ qua qua `wp-login.php`/XML-RPC; 8 gợi ý mức thấp | [./review/review_dang_nhap_20261120.md](./review/review_dang_nhap_20261120.md) |
+| `review/review_vi_nap_20261120.md` | 2026-11-20 | Review ví kim cương, nạp qua WooCommerce (SePay), phí đăng ký Provider (Opus): cộng đúng 1 lần dù webhook lặp/song song, trừ phí nguyên tử không âm, hoàn 1 lần; sửa link Quên mật khẩu bị Woo chiếm, UPDATE số dư LIMIT 1, tự tạo lại bảng sổ cái; bổ sung tài liệu host (header Authorization, kết nối SePay trên host, thiếu/thừa tiền) | [./review/review_vi_nap_20261120.md](./review/review_vi_nap_20261120.md) |
 | `log/log_20261119.md` | 2026-11-19 | Đổi tên dịch vụ Partner thành Player trên code và database, chuyển hướng 301 `/thue-partner/` | [./log/log_20261119.md](./log/log_20261119.md) |
 
 ## 4. Cấu trúc Thư mục Tổng quan

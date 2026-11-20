@@ -3,9 +3,10 @@
  * Khối "Tài khoản: Nạp kim cương" (tmdt/account-topup). HTML giữ như template-topup.php cũ.
  *
  * Luồng nạp theo spec mục 4.5: xác nhận ID → phương thức → gói → chi tiết đơn → đồng ý → thanh toán.
- * Bảng mệnh giá ở Giao diện → Tùy biến → GGStudio. Chưa nối cổng thanh toán: plugin thanh toán (VNPay/PayOS)
- * sẽ gắn vào form này ở bước cuối. GIỮ NGUYÊN <form data-topup>, name="goi", name="phuong-thuc"
- * (mã phương thức là ô "Mã" của từng phương thức trong khối).
+ * Bảng mệnh giá ở Giao diện → Tùy biến → GGStudio. Form gửi thật tới admin-post.php?action=tmdt_topup_start
+ * (inc/plugins/woocommerce.php): tạo đơn WooCommerce đúng gói rồi chuyển sang trang thanh toán của đơn, nơi khách chọn
+ * cổng (SePay...). Ô "Phương thức" chỉ để hiển thị. GIỮ NGUYÊN <form data-topup>, name="goi", name="id-nap",
+ * name="phuong-thuc" (mã phương thức là ô "Mã" của từng phương thức trong khối).
  *
  * @package woodmart-child
  *
@@ -27,9 +28,22 @@ foreach ( tmdt_block_items( $attributes, 'methods', array( 'value' => '', 'icon'
 }
 $tmdt_method0 = $tmdt_methods ? reset( $tmdt_methods ) : array( '', '', '', '' );
 $tmdt_warns   = tmdt_block_items( $attributes, 'warns', array( 'text' => '' ) );
+$tmdt_errs    = array_filter( array_map( 'strval', (array) tmdt_auth_state()['errors'] ) );
 ?>
-<form <?php echo get_block_wrapper_attributes( array( 'class' => 'tmdt-form tmdt-topup' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> data-demo-form data-topup>
+<form <?php echo get_block_wrapper_attributes( array( 'class' => 'tmdt-form tmdt-topup' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-topup data-find-nonce="<?php echo esc_attr( wp_create_nonce( 'tmdt_topup_find' ) ); ?>" data-ajax="<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>">
+	<input type="hidden" name="action" value="tmdt_topup_start">
+	<input type="hidden" name="tmdt_nonce" value="<?php echo esc_attr( wp_create_nonce( 'tmdt_topup' ) ); ?>">
 	<div class="tmdt-topup__main">
+		<?php if ( $tmdt_errs ) : ?>
+			<div class="tmdt-apply__notice tmdt-apply__notice--error" role="alert">
+				<strong><?php esc_html_e( 'Chưa tạo được đơn nạp:', 'woodmart-child' ); ?></strong>
+				<ul>
+					<?php foreach ( $tmdt_errs as $tmdt_err ) : ?>
+						<li><?php echo esc_html( $tmdt_err ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+			</div>
+		<?php endif; ?>
 		<section class="tmdt-panel">
 			<h2 class="tmdt-panel__title tmdt-panel__title--bar"<?php echo tmdt_block_edit( 'step1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( tmdt_block_text( $attributes, 'step1' ) ); ?></h2>
 			<div class="tmdt-topup__id">
@@ -46,7 +60,7 @@ $tmdt_warns   = tmdt_block_items( $attributes, 'warns', array( 'text' => '' ) );
 				</small></span>
 				<?php echo tmdt_icon( 'check', 18 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
-			<p class="tmdt-topup__miss" role="status" hidden data-acc-topup-miss><?php esc_html_e( 'Không tìm thấy ID này (minh họa: chỉ có ID của bạn).', 'woodmart-child' ); ?></p>
+			<p class="tmdt-topup__miss" role="status" hidden data-acc-topup-miss><?php esc_html_e( 'Không tìm thấy tài khoản có ID này.', 'woodmart-child' ); ?></p>
 		</section>
 
 		<section class="tmdt-panel">
@@ -101,7 +115,7 @@ $tmdt_warns   = tmdt_block_items( $attributes, 'warns', array( 'text' => '' ) );
 			</dl>
 			<label class="tmdt-check"><input type="checkbox" required data-agree> <span><?php esc_html_e( 'Tôi đủ 18 tuổi và đồng ý Thỏa thuận nạp: giao dịch không hoàn hủy, tuân thủ', 'woodmart-child' ); ?> <a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'terms' ) ); ?>"><?php esc_html_e( 'Điều khoản sử dụng', 'woodmart-child' ); ?></a> <?php esc_html_e( 'và', 'woodmart-child' ); ?> <a class="tmdt-link" href="<?php echo esc_url( tmdt_url( 'privacy' ) ); ?>"><?php esc_html_e( 'Chính sách bảo mật', 'woodmart-child' ); ?></a>.</span></label>
 			<button class="tmdt-btn tmdt-btn--primary tmdt-btn--wide" type="submit" disabled data-agree-target<?php echo tmdt_block_edit( 'submit' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( tmdt_block_text( $attributes, 'submit' ) ); ?></button>
-			<p class="tmdt-demo-note" role="status" hidden><?php esc_html_e( 'Bản minh họa: cổng thanh toán sẽ được gắn ở bước cuối.', 'woodmart-child' ); ?></p>
+			<p class="tmdt-hint"><?php esc_html_e( 'Bấm Thanh toán ngay để tạo đơn, rồi chọn cách thanh toán ở bước tiếp theo. Kim cương được cộng tự động ngay khi nhận được tiền.', 'woodmart-child' ); ?></p>
 		</section>
 		<?php if ( $tmdt_warns ) : ?>
 			<div class="tmdt-warnbox" role="note">

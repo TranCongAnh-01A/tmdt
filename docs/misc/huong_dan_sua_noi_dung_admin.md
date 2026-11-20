@@ -78,6 +78,11 @@ Dòng "This theme requires the following plugin: Elementor" ở đầu admin là
 ### Người dùng
 Người đăng ký trên web nằm trong **wp-admin → Người dùng** (vai trò Subscriber, không vào được wp-admin). Sửa tên, email, đổi mật khẩu ở đó. Số dư, ID, ngày sinh là trường tùy chỉnh `tmdt_balance`, `tmdt_member_id`, `tmdt_birthday` (chưa có ô sửa trong admin). Tài khoản demo tạo bằng `tools/seed-demo-user.php "<mật khẩu>"`.
 
+## 6b. Ví kim cương và nạp tiền (20/11/2026)
+- **Tùy biến → GGStudio**: Bảng mệnh giá nạp (sửa xong sản phẩm gói WooCommerce tự đồng bộ) và Phí đăng ký Player/Coach/Editor (đơn vị **kim cương**, trừ vào ví khi gửi đơn, hoàn khi từ chối).
+- **WooCommerce → Đơn hàng**: mỗi lần nạp là một đơn; ghi chú đơn cho biết đã cộng kim cương chưa. Webhook không về: đổi đơn Tạm giữ sang Đang xử lý để cộng (đúng một lần). Hoàn tiền sau khi đã cộng: ghi chú "CẦN XỬ LÝ TAY" (xem [triển khai host](./trien_khai_host_sepay.md) mục 6).
+- Sản phẩm gói (SKU `tmdt-pack-<VNĐ>`) là sản phẩm ẩn, không sửa tay.
+
 ## 7. Cho người đọc code
 - Mỗi khối một thư mục `blocks/<tên>/`: `block.json` (tên, nhóm, thuộc tính và chữ mặc định, theo chuẩn WordPress), `render.php` (HTML, dùng chung cho ngoài web và bản xem trước), `fields.php` (các ô ở cột phải).
 - Mọi khối là **khối động** (dynamic block): nội dung Trang chỉ lưu thuộc tính, ví dụ `<!-- wp:tmdt/ranking {"board":"coach"} /-->`; HTML do PHP vẽ, nên trình soạn thảo và ngoài web giống hệt nhau.
