@@ -21,7 +21,8 @@
 | Player, Coach, Editor (tên, ảnh, mô tả, giá, rank, vị trí, phong cách, online, thẩm định…) | **Provider** (menu bên trái) → từng người | Khung "Thông tin Provider" dưới trình soạn thảo. Hồ sơ Provider ngoài web vẽ từ dữ liệu này |
 | Danh sách game, nhóm Game PC / Game Mobile, icon game | **Provider → Game** | Ô "Mô tả" của game là tên viết tắt |
 | 3 dịch vụ (Player, Coach, Editor) | **Provider → Dịch vụ** | Đường dẫn tĩnh phải giữ `partner`, `coach`, `editor` |
-| Ảnh, video (ảnh Provider, minh chứng rank, sản phẩm Editor) | **Thư viện** | |
+| **Duyệt đơn làm Provider** | **Đơn đăng ký Provider** (menu bên trái) → **Đơn Player / Đơn Coach / Đơn Editor** → mở đơn → xem thông tin và ảnh KYC → **Duyệt** hoặc **Từ chối** (có lý do) → Lưu | Số bên cạnh tên mục là số đơn chờ duyệt. Duyệt xong hệ thống tạo hồ sơ Provider ở dạng **nháp**; hồ sơ chỉ xuất bản khi người dùng bấm **Ký và mở hồ sơ** ở trang Trở thành Provider. Đơn đã xử lý không đổi được quyết định. Ảnh KYC chỉ admin xem được, nằm ngoài Thư viện |
+| Ảnh, video (ảnh Provider, minh chứng rank, sản phẩm Editor) | **Thư viện** | Hồ sơ mẫu chọn ảnh ở đây. Provider thật tự tải ở trang Hồ sơ Provider; file của họ cũng vào Thư viện (đính kèm bài Provider) nên admin xem và xoá được |
 | Trang nào là trang chủ | **Cài đặt → Đọc** | Trang chủ tĩnh = "Trang chủ" |
 
 ## 3. Cách sửa một trang bằng khối GGStudio
@@ -60,6 +61,7 @@ Lưu ý:
 | Nạp kim cương | `/nap-kim-cuong/` | Tiêu đề trang · Nạp kim cương | Tiêu đề các phần, **phương thức thanh toán** (mã, icon, tên), chữ nút, các dòng lưu ý. Gói nạp sửa ở Tùy biến |
 | Thông tin cá nhân | `/thong-tin-ca-nhan/` | Tiêu đề trang · Thông tin cá nhân | **Tỉnh/thành, ngôn ngữ, múi giờ, kênh thông báo** (bật sẵn hay không), tiêu đề các phần |
 | Trở thành Provider | `/dang-ky-provider/` | Tiêu đề trang · Đăng ký Provider | Banner, **5 bước đăng ký**, mô tả 3 dịch vụ, tiêu đề và gợi ý từng phần. Phí đăng ký sửa ở Tùy biến |
+| Hồ sơ Provider | `/ho-so-provider/` | Tiêu đề trang · Hồ sơ Provider | Dòng hướng dẫn đầu trang, gợi ý phần ảnh, sản phẩm (Editor), minh chứng rank (Coach), chữ nút lưu. **Provider đã ký hợp đồng tự sửa hồ sơ công khai ở đây** (mỗi dịch vụ một tab); người khác vào sẽ bị chuyển đi. Mục menu nằm trong nhóm Provider của Menu Tài khoản |
 | Điều khoản, Chính sách bảo mật, Hỗ trợ, Quy tắc cộng đồng | `/dieu-khoan/` … | Khối có sẵn của WordPress | Toàn bộ nội dung |
 
 ## 6. Những phần không nằm trong khối, và vì sao

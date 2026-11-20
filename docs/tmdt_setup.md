@@ -35,6 +35,7 @@ C:/laragon/bin/php/php-8.3.30-Win32-vs16-x64/php.exe wp-content/themes/woodmart-
 | 6 | `seed-proof-works.php "<thư mục>"` | Ảnh minh chứng rank (hồ sơ Coach) + 2 video, 3 ảnh sản phẩm (hồ sơ Editor). Cần thư mục có `hinh1..3.png`, `video1..2.mp4` (mặc định ghi trong đầu file) |
 | 7 | `seed-page-blocks.php` | Ghi khối GGStudio vào nội dung các Trang (bố cục ở `tmdt_block_layouts()` trong `inc/blocks.php`). Chỉ ghi Trang chưa có khối GGStudio; thêm `--force` để dựng lại bố cục mặc định, thêm tên bố cục (vd `ranking`) để chỉ ghi một Trang. Bản cũ nằm trong Bản sửa đổi của Trang |
 | 8 | `rename-partner-player.php` | Đổi chữ "Partner" → "Player" trong database (Dịch vụ, Trang, nội dung khối), slug `/thue-player/`; chạy lại không đổi gì thêm |
+| 9 | `seed-provider-profile-page.php` | Tạo Trang "Hồ sơ Provider" (`/ho-so-provider/`, khối GGStudio) và mục menu trong nhóm Provider của Menu Tài khoản. Chỉ thêm, chạy lại không trùng |
 
 Tài khoản demo cho thuyết trình (không nằm trong thứ tự trên, tự chọn mật khẩu khi chạy, chạy lại để đổi mật khẩu):
 

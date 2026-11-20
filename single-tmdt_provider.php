@@ -18,7 +18,15 @@ while ( have_posts() ) :
 	$tmdt_p       = tmdt_format_provider( get_post() );
 	$tmdt_stats   = tmdt_demo_profile_stats( $tmdt_p );
 	$tmdt_reviews = tmdt_demo_reviews( $tmdt_p );
-	$tmdt_gallery = tmdt_provider_gallery( $tmdt_p, 5 ); // Chỉ ảnh của chính Provider này.
+	// Hồ sơ của Provider thật (tự sửa ở "Hồ sơ Provider"): chỉ dữ liệu họ nhập, không dùng ảnh/video mẫu. Hồ sơ mẫu giữ nguyên.
+	$tmdt_own = tmdt_provider_is_real( $tmdt_p['id'] );
+	if ( $tmdt_own ) {
+		// Ảnh sản phẩm và minh chứng cũng đính kèm bài nên phải loại khỏi khung ảnh hồ sơ.
+		$tmdt_skip    = array_merge( tmdt_profile_ids( $tmdt_p['id'], '_tmdt_proofs' ), tmdt_profile_ids( $tmdt_p['id'], '_tmdt_work_ids' ) );
+		$tmdt_gallery = array_slice( array_values( array_diff( tmdt_provider_gallery( $tmdt_p, 40 ), $tmdt_skip ) ), 0, 5 );
+	} else {
+		$tmdt_gallery = tmdt_provider_gallery( $tmdt_p, 5 ); // Chỉ ảnh của chính Provider này.
+	}
 	// Đủ 5 ô: ảnh thật trước; thiếu thì lấy thêm góc nhìn khác (toàn thân, khuôn mặt...) của chính ảnh đại diện.
 	$tmdt_shots = array();
 	foreach ( $tmdt_gallery as $tmdt_img ) {
@@ -37,8 +45,12 @@ while ( have_posts() ) :
 	$tmdt_coach   = 'coach' === $tmdt_p['type'];
 	$tmdt_cta     = $tmdt_editor ? __( 'Kết nối', 'woodmart-child' ) : ( $tmdt_coach ? __( 'Đặt lịch', 'woodmart-child' ) : __( 'Đặt đơn', 'woodmart-child' ) );
 	// Minh chứng rank: ảnh chụp màn hình rank trong Thư viện (tools/seed-proof-works.php); chưa có thì dùng ảnh minh họa.
-	$tmdt_proof   = tmdt_seed_media( array( 'proof-1', 'proof-2', 'proof-3' ) );
-	$tmdt_proof   = $tmdt_proof ? $tmdt_proof : array_slice( array_reverse( tmdt_demo_gallery( $tmdt_p, 5 ) ), 0, 3 );
+	if ( $tmdt_own ) {
+		$tmdt_proof = array_slice( tmdt_profile_ids( $tmdt_p['id'], '_tmdt_proofs' ), 0, 3 );
+	} else {
+		$tmdt_proof = tmdt_seed_media( array( 'proof-1', 'proof-2', 'proof-3' ) );
+		$tmdt_proof = $tmdt_proof ? $tmdt_proof : array_slice( array_reverse( tmdt_demo_gallery( $tmdt_p, 5 ) ), 0, 3 );
+	}
 	?>
 	<div class="tmdt-wrap tmdt-profile tmdt-profile--<?php echo esc_attr( $tmdt_p['type'] ); ?>">
 		<header class="tmdt-profile__band">
@@ -199,30 +211,43 @@ while ( have_posts() ) :
 						?>
 					<?php endif; ?>
 					<dl class="tmdt-facts">
-						<?php if ( ! $tmdt_editor ) : ?>
+						<?php if ( $tmdt_own ) : // Provider thật: đúng giá trị họ nhập, chưa nhập thì "Chưa cập nhật". ?>
+							<?php
+							$tmdt_days_txt  = tmdt_profile_days_label( tmdt_profile_days( $tmdt_p['id'] ) );
+							$tmdt_hours_txt = tmdt_profile_hours_label( $tmdt_p['id'] );
+							$tmdt_none      = __( 'Chưa cập nhật', 'woodmart-child' );
+							?>
+							<div><dt><?php esc_html_e( 'Chu kỳ nhận:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( '' !== $tmdt_days_txt ? $tmdt_days_txt : $tmdt_none ); ?></dd></div>
+							<div><dt><?php esc_html_e( 'Thời gian nhận:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( '' !== $tmdt_hours_txt ? $tmdt_hours_txt : $tmdt_none ); ?></dd></div>
+						<?php elseif ( ! $tmdt_editor ) : ?>
 							<div><dt><?php esc_html_e( 'Chu kỳ nhận:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( $tmdt_stats['schedule'] ); ?></dd></div>
 							<div><dt><?php esc_html_e( 'Thời gian nhận:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( $tmdt_stats['hours'] ); ?></dd></div>
 						<?php endif; ?>
-						<?php if ( ! $tmdt_coach && $tmdt_p['rank'] ) : ?>
+						<?php if ( $tmdt_editor && $tmdt_p['rank'] ) : // Player không hiện Rank/Vị trí; Coach hiện ở dải đầu. ?>
 							<div><dt><?php esc_html_e( 'Rank:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( $tmdt_p['rank'] ); ?></dd></div>
 						<?php endif; ?>
-						<?php if ( ! $tmdt_coach && $tmdt_p['role'] ) : ?>
+						<?php if ( $tmdt_editor && $tmdt_p['role'] ) : ?>
 							<div><dt><?php esc_html_e( 'Vị trí:', 'woodmart-child' ); ?></dt><dd><?php echo esc_html( $tmdt_p['role'] ); ?></dd></div>
 						<?php endif; ?>
-						<div><dt><?php esc_html_e( 'Nhận game:', 'woodmart-child' ); ?></dt><dd class="tmdt-chips"><?php foreach ( $tmdt_p['game_names'] as $tmdt_n ) : ?><span class="tmdt-chip tmdt-chip--soft"><?php echo esc_html( $tmdt_n ); ?></span><?php endforeach; ?></dd></div>
+						<div><dt><?php esc_html_e( 'Nhận game:', 'woodmart-child' ); ?></dt><dd class="tmdt-chips"><?php foreach ( $tmdt_own ? array_values( array_intersect( $tmdt_p['game_names'], array_values( tmdt_profile_games() ) ) ) : $tmdt_p['game_names'] as $tmdt_n ) : ?><span class="tmdt-chip tmdt-chip--soft"><?php echo esc_html( $tmdt_n ); ?></span><?php endforeach; ?></dd></div>
 					</dl>
 				</section>
 
 				<?php // Player không có mục ảnh: chỉ Editor (sản phẩm đã làm) và Coach (minh chứng rank). ?>
-				<?php if ( $tmdt_editor || $tmdt_coach ) : ?>
+				<?php if ( $tmdt_editor || ( $tmdt_coach && ( ! $tmdt_own || $tmdt_proof ) ) ) : // Provider thật chưa thêm minh chứng: ẩn cả mục. ?>
 				<section class="tmdt-panel">
 					<?php if ( $tmdt_editor ) : ?>
 						<?php
 						// Sản phẩm đã làm: hiện 5 cái đầu, nút "Xem tất cả" mở phần còn lại (assets/js/pages/profile.js).
 						// 2 video + 3 ảnh trong Thư viện đứng đầu (tools/seed-proof-works.php), sau đó là ảnh minh họa, tổng 12.
-						$tmdt_works = tmdt_seed_media( array( 'work-video-1', 'work-video-2', 'proof-1', 'proof-2', 'proof-3' ) );
-						$tmdt_real  = count( $tmdt_works );
-						$tmdt_works = array_slice( array_merge( $tmdt_works, array_reverse( tmdt_demo_gallery( $tmdt_p, 12 ) ) ), 0, 12 );
+						if ( $tmdt_own ) {
+							$tmdt_works = tmdt_profile_ids( $tmdt_p['id'], '_tmdt_work_ids' );
+							$tmdt_real  = count( $tmdt_works );
+						} else {
+							$tmdt_works = tmdt_seed_media( array( 'work-video-1', 'work-video-2', 'proof-1', 'proof-2', 'proof-3' ) );
+							$tmdt_real  = count( $tmdt_works );
+							$tmdt_works = array_slice( array_merge( $tmdt_works, array_reverse( tmdt_demo_gallery( $tmdt_p, 12 ) ) ), 0, 12 );
+						}
 						$tmdt_first = 5;
 						?>
 						<div class="tmdt-panel__head tmdt-works__head">
@@ -235,7 +260,8 @@ while ( have_posts() ) :
 									?>
 								</button>
 							<?php endif; ?>
-						</div>
+						</div><?php if ( ! $tmdt_works ) : get_template_part( 'template-parts/empty-state', null, array( 'text' => __( 'Editor chưa thêm sản phẩm.', 'woodmart-child' ) ) ); else : // Provider thật chưa thêm sản phẩm nào. ?>
+
 						<div class="tmdt-skillpics tmdt-skillpics--portfolio tmdt-works" id="tmdt-works">
 							<?php
 							foreach ( $tmdt_works as $tmdt_i => $tmdt_img ) :
@@ -253,7 +279,8 @@ while ( have_posts() ) :
 									<?php endif; ?>
 								</figure>
 							<?php endforeach; ?>
-						</div>
+						</div><?php endif; ?>
+
 					<?php elseif ( $tmdt_coach ) : ?>
 						<h2 class="tmdt-panel__title"><?php esc_html_e( 'Minh chứng rank', 'woodmart-child' ); ?></h2>
 						<?php $tmdt_labels = array( __( 'Hình 1', 'woodmart-child' ), __( 'Hình 2', 'woodmart-child' ), __( 'Hình 3', 'woodmart-child' ) ); ?>

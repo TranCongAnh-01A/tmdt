@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tmdt/account-provider-profile",
+	"title": "Tài khoản: Hồ sơ Provider",
+	"category": "tmdt",
+	"icon": "id-alt",
+	"description": "Provider tự sửa hồ sơ công khai: mỗi dịch vụ đã mở một tab (ảnh, giới thiệu, giá, sản phẩm của Editor, minh chứng rank của Coach).",
+	"keywords": [
+		"provider",
+		"hồ sơ",
+		"tài khoản",
+		"GGStudio"
+	],
+	"textdomain": "woodmart-child",
+	"attributes": {
+		"intro": {
+			"type": "string",
+			"default": "Mỗi dịch vụ bạn đã mở có một hồ sơ công khai riêng. Chọn tab rồi sửa, bấm Lưu hồ sơ để cập nhật."
+		},
+		"galleryHint": {
+			"type": "string",
+			"default": "Ảnh đại diện và tối đa 4 ảnh thêm hiện ở khung ảnh đầu hồ sơ. Ảnh JPG, PNG hoặc WEBP, mỗi ảnh tối đa 5 MB."
+		},
+		"worksHint": {
+			"type": "string",
+			"default": "Video MP4/WEBM tối đa 50 MB hoặc ảnh JPG/PNG/WEBP tối đa 5 MB, được thêm tối đa 12 sản phẩm. Dùng nút mũi tên để đổi thứ tự."
+		},
+		"proofHint": {
+			"type": "string",
+			"default": "Ảnh chụp rank, lịch sử trận hoặc thành tích. Tối đa 3 ảnh, mỗi ảnh tối đa 5 MB."
+		},
+		"submit": {
+			"type": "string",
+			"default": "Lưu hồ sơ"
+		}
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "tmdt-editor-blocks",
+	"render": "file:./render.php"
+}

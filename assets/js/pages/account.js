@@ -1,5 +1,5 @@
 /*
- * JS riêng khu tài khoản (trang 10–17). Chạy sau main.js. Chỉ là giao diện minh họa, không gửi dữ liệu.
+ * JS riêng khu tài khoản (trang 10–17). Chạy sau main.js. Phần lớn là giao diện minh họa; form Trở thành Provider gửi thật (inc/provider-apply.php).
  */
 (function () {
 	'use strict';
@@ -76,7 +76,17 @@
 		var input = $('input[type="file"]', box);
 		var add = input.closest('label');
 		input.addEventListener('change', function () {
+			// Mỗi lần chọn thay cả danh sách file của ô: xóa ảnh nhỏ cũ để khớp với file sẽ gửi.
+			$$('.tmdt-uploads__thumb', box).forEach(function (old) { old.remove(); });
 			Array.prototype.slice.call(input.files || []).forEach(function (file) {
+				if (!/^image\//.test(file.type)) {
+					// Video: không xem trước được bằng <img>, hiện tên file.
+					var tile = document.createElement('span');
+					tile.className = 'tmdt-uploads__thumb tmdt-uploads__thumb--file';
+					tile.textContent = file.name;
+					box.insertBefore(tile, add);
+					return;
+				}
 				var img = document.createElement('img');
 				img.className = 'tmdt-uploads__thumb';
 				img.alt = '';
@@ -121,6 +131,53 @@
 		boxes.forEach(function (b) { b.addEventListener('change', update); });
 		if (agree) { agree.addEventListener('change', update); }
 		update();
+
+		// Gửi thật: thêm phong cách Editor đã chọn vào form; khóa nút để không gửi hai lần.
+		form.addEventListener('submit', function () {
+			$$('input[data-style-pick]', form).forEach(function (el) { el.remove(); });
+			$$('[data-pick][aria-pressed="true"]', form).forEach(function (chip) {
+				var hidden = document.createElement('input');
+				hidden.type = 'hidden';
+				hidden.name = 'editor-styles[]';
+				hidden.value = chip.textContent.trim();
+				hidden.setAttribute('data-style-pick', '');
+				form.appendChild(hidden);
+			});
+			if (submit) { setTimeout(function () { submit.disabled = true; }, 0); }
+		});
+	});
+
+	/* Hồ sơ Provider: giới hạn số ô tích, nút lên/xuống đổi thứ tự sản phẩm, khóa nút khi đang gửi */
+	$$('[data-acc-pprofile]').forEach(function (form) {
+		$$('[data-pp-max]', form).forEach(function (group) {
+			var max = parseInt(group.getAttribute('data-pp-max'), 10) || 0;
+			var boxes = $$('input[type="checkbox"]', group);
+			var sync = function () {
+				var n = boxes.filter(function (b) { return b.checked; }).length;
+				boxes.forEach(function (b) { b.disabled = max > 0 && n >= max && !b.checked; });
+			};
+			boxes.forEach(function (b) { b.addEventListener('change', sync); });
+			sync();
+		});
+
+		var list = $('[data-pp-works]', form);
+		if (list) {
+			$$('[data-pp-move-box]', list).forEach(function (box) { box.hidden = false; });
+			list.addEventListener('click', function (e) {
+				var btn = e.target.closest('[data-pp-move]');
+				var item = btn && btn.closest('[data-pp-work]');
+				if (!item) { return; }
+				var dir = parseInt(btn.getAttribute('data-pp-move'), 10);
+				var sib = dir < 0 ? item.previousElementSibling : item.nextElementSibling;
+				if (!sib) { return; }
+				if (dir < 0) { list.insertBefore(item, sib); } else { list.insertBefore(sib, item); }
+			});
+		}
+
+		form.addEventListener('submit', function () {
+			var submit = $('[data-acc-pprofile-submit]', form);
+			if (submit) { setTimeout(function () { submit.disabled = true; }, 0); }
+		});
 	});
 
 	/* Nạp kim cương: tìm ID, cập nhật chi tiết đơn hàng */

@@ -298,6 +298,14 @@ if ( ! function_exists( 'tmdt_block_layouts' ) ) {
 					array( 'tmdt/account-apply', array() ),
 				),
 			),
+			'provider_profile' => array(
+				'title'  => __( 'Hồ sơ Provider', 'woodmart-child' ),
+				'page'   => 'ho-so-provider',
+				'blocks' => array(
+					array( 'tmdt/account-head', array( 'desc' => __( 'Sửa hồ sơ công khai từng dịch vụ bạn đã mở: ảnh, giới thiệu, giá, sản phẩm (Editor), minh chứng rank (Coach).', 'woodmart-child' ) ) ),
+					array( 'tmdt/account-provider-profile', array() ),
+				),
+			),
 			'ranking' => array(
 				'title'  => __( 'Bảng xếp hạng', 'woodmart-child' ),
 				'page'   => 'bang-xep-hang',

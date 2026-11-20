@@ -16,10 +16,10 @@ $tmdt_tree = tmdt_menu_tree( 'tmdt-account' );
 $tmdt_user = tmdt_current_member();
 
 // Chế độ Người thuê / Provider (spec mục 3: một người có thể vừa là Client vừa là Provider).
-$tmdt_provider_mode = is_page_template( 'page-templates/template-provider-dashboard.php' );
+$tmdt_provider_mode = is_page_template( array( 'page-templates/template-provider-dashboard.php', 'page-templates/template-provider-profile.php' ) );
 $tmdt_modes         = array(
 	'client'   => array( __( 'Người thuê', 'woodmart-child' ), tmdt_url( 'orders' ), ! $tmdt_provider_mode ),
-	'provider' => array( __( 'Provider', 'woodmart-child' ), tmdt_url( 'dashboard' ), $tmdt_provider_mode ),
+	'provider' => array( __( 'Provider', 'woodmart-child' ), tmdt_url( tmdt_member_is_provider() ? 'dashboard' : 'apply' ), $tmdt_provider_mode ),
 );
 ?>
 <div class="tmdt-account">

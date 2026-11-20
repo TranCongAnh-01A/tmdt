@@ -101,9 +101,10 @@ if ( is_singular( 'tmdt_provider' ) ) {
 				<span class="screen-reader-text"><?php esc_html_e( 'Mở hộp trò chuyện', 'woodmart-child' ); ?></span>
 			</button>
 
-			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-header__cta" href="<?php echo esc_url( tmdt_url( 'apply' ) ); ?>">
+			<?php $tmdt_is_provider = tmdt_member_is_provider(); ?>
+			<a class="tmdt-btn tmdt-btn--primary tmdt-btn--sm tmdt-header__cta" href="<?php echo esc_url( tmdt_url( $tmdt_is_provider ? 'dashboard' : 'apply' ) ); ?>">
 				<?php echo tmdt_icon( 'bolt', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<span><?php esc_html_e( 'Trở thành Provider', 'woodmart-child' ); ?></span>
+				<span><?php echo $tmdt_is_provider ? esc_html__( 'Kênh Provider', 'woodmart-child' ) : esc_html__( 'Trở thành Provider', 'woodmart-child' ); ?></span>
 			</a>
 
 			<div class="tmdt-usermenu" data-dropdown>

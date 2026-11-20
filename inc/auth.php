@@ -134,6 +134,11 @@ add_action(
 				wp_safe_redirect( $to );
 				exit;
 			}
+			// Kênh Provider chỉ dành cho người đã có hồ sơ Provider được mở; người khác về trang đăng ký.
+			if ( is_page_template( array( 'page-templates/template-provider-dashboard.php', 'page-templates/template-provider-profile.php' ) ) && function_exists( 'tmdt_member_is_provider' ) && ! tmdt_member_is_provider() ) {
+				wp_safe_redirect( tmdt_url( 'apply' ) );
+				exit;
+			}
 			return;
 		}
 
@@ -145,6 +150,7 @@ add_action(
 			'page-templates/template-profile-edit.php',
 			'page-templates/template-provider-apply.php',
 			'page-templates/template-provider-dashboard.php',
+			'page-templates/template-provider-profile.php',
 			'page-templates/template-topup.php',
 			'page-templates/template-wallet.php',
 			'page-templates/template-wallet-history.php',

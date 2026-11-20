@@ -86,6 +86,7 @@ if ( ! function_exists( 'tmdt_url' ) ) {
 			'register'       => 'dang-ky',
 			'apply'          => 'dang-ky-provider',
 			'dashboard'      => 'kenh-provider',
+			'provider_profile' => 'ho-so-provider',
 			'orders'         => 'don-cua-toi',
 			'profile'        => 'thong-tin-ca-nhan',
 			'following'      => 'theo-doi',
